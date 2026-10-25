@@ -1,6 +1,7 @@
 """Sign-in, task waiting and paging on top of the generated client."""
 
 import time
+import warnings
 from collections.abc import Callable, Iterator
 from types import TracebackType
 from typing import Any, Self
@@ -59,7 +60,17 @@ class Uru:
 
         A failed response raises the UruError for its status.
         """
-        response = operation(*args, client=self.client, **kwargs)
+        # A generated operation warns about a deprecation from inside the SDK, which Python's default filters
+        # hide. Its warnings are shown again from the caller's line, even if the operation then fails.
+        # catch_warnings is not thread-safe.
+        caught: list[warnings.WarningMessage] = []
+        try:
+            with warnings.catch_warnings(record=True) as caught:
+                warnings.simplefilter("always")
+                response = operation(*args, client=self.client, **kwargs)
+        finally:
+            for warning in caught:
+                warnings.warn(warning.message, warning.category, stacklevel=2)
         if response.status_code >= 400:
             raise error_for(int(response.status_code), response.content)
         return getattr(response.parsed, "data", response.parsed)
