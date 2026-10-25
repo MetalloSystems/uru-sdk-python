@@ -1,0 +1,209 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..models.disk_input_bus import DiskInputBus
+from ..models.disk_input_format import DiskInputFormat
+from ..models.disk_input_type import DiskInputType
+from ..types import UNSET, Unset
+
+T = TypeVar("T", bound="DiskInput")
+
+
+@_attrs_define
+class DiskInput:
+    """
+    Attributes:
+        bus (DiskInputBus | Unset): How the guest sees the disk: virtio, scsi, sata or ide. Empty means scsi, or sata
+            for a cdrom. The node reads any value other than virtio, ide or sata as scsi, so a misspelled bus attaches the
+            disk on scsi. A cdrom is on sata or ide, and a UEFI VM has no ide.
+        datastore_id (str | Unset): The datastore a volume is created on, or the one holding a cdrom's ISO. Its id is in
+            the datastore list.
+        format_ (DiskInputFormat | Unset): The image format of a file or block disk: qcow2 or raw. Empty, or any other
+            value, is read as raw.
+        id (str | Unset): The platform's id of an existing disk. Leave it out when creating.
+        rbd_auth_username (str | Unset): The Ceph user name an rbd disk connects as.
+        rbd_hosts (list[str] | Unset): The Ceph monitors of an rbd disk, each as "host:port".
+        rbd_secret_uuid (str | Unset): The UUID of the Ceph secret, already defined on the node, that holds the key of
+            rbd_auth_username. Used by rbd disks only.
+        read_only (bool | Unset): Attaches the disk read-only to the guest. Omitted is false (read-write).
+        serial (str | Unset): Names the disk within its VM, and is how a reconfigure tells which disk is which. It must
+            be unique in the VM.
+        size_gb (int | Unset): The size of a volume in GiB (1 GiB is 1024 MiB), which must be above 0 on a create. A
+            reconfigure grows a kept volume with a larger value, and 0 keeps its size. It is ignored for the other types.
+        source (str | Unset): What the disk opens, by type: a cdrom's ISO path relative to the root of its datastore
+            (such as iso/debian.iso), or /usr/share/uru/media/uru-tools.iso with no datastore_id for the Uru Tools disc with
+            the Windows VirtIO drivers (/usr/share/uru/media/virtio-win.iso, their older path, is still accepted), the
+            absolute path of a file or block disk on the node, or the image of an rbd disk. Empty for a volume.
+        type_ (DiskInputType | Unset): What the disk is: volume, cdrom, file, block or rbd. It decides which of the
+            other fields apply.
+        volume_id (str | Unset): Takes over a disk no VM uses on datastore_id, an lvmthin or SAN datastore (as GET
+            /datastores/{id}/volumes lists it), instead of creating one: the disk keeps its id, its size and what it holds.
+            Only a volume disk takes one over, on create or as a disk a reconfigure adds, and only one with no snapshots.
+            size_gb may be left out.
+    """
+
+    bus: DiskInputBus | Unset = UNSET
+    datastore_id: str | Unset = UNSET
+    format_: DiskInputFormat | Unset = UNSET
+    id: str | Unset = UNSET
+    rbd_auth_username: str | Unset = UNSET
+    rbd_hosts: list[str] | Unset = UNSET
+    rbd_secret_uuid: str | Unset = UNSET
+    read_only: bool | Unset = UNSET
+    serial: str | Unset = UNSET
+    size_gb: int | Unset = UNSET
+    source: str | Unset = UNSET
+    type_: DiskInputType | Unset = UNSET
+    volume_id: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        bus: str | Unset = UNSET
+        if not isinstance(self.bus, Unset):
+            bus = self.bus.value
+
+        datastore_id = self.datastore_id
+
+        format_: str | Unset = UNSET
+        if not isinstance(self.format_, Unset):
+            format_ = self.format_.value
+
+        id = self.id
+
+        rbd_auth_username = self.rbd_auth_username
+
+        rbd_hosts: list[str] | Unset = UNSET
+        if not isinstance(self.rbd_hosts, Unset):
+            rbd_hosts = self.rbd_hosts
+
+        rbd_secret_uuid = self.rbd_secret_uuid
+
+        read_only = self.read_only
+
+        serial = self.serial
+
+        size_gb = self.size_gb
+
+        source = self.source
+
+        type_: str | Unset = UNSET
+        if not isinstance(self.type_, Unset):
+            type_ = self.type_.value
+
+        volume_id = self.volume_id
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({})
+        if bus is not UNSET:
+            field_dict["bus"] = bus
+        if datastore_id is not UNSET:
+            field_dict["datastore_id"] = datastore_id
+        if format_ is not UNSET:
+            field_dict["format"] = format_
+        if id is not UNSET:
+            field_dict["id"] = id
+        if rbd_auth_username is not UNSET:
+            field_dict["rbd_auth_username"] = rbd_auth_username
+        if rbd_hosts is not UNSET:
+            field_dict["rbd_hosts"] = rbd_hosts
+        if rbd_secret_uuid is not UNSET:
+            field_dict["rbd_secret_uuid"] = rbd_secret_uuid
+        if read_only is not UNSET:
+            field_dict["read_only"] = read_only
+        if serial is not UNSET:
+            field_dict["serial"] = serial
+        if size_gb is not UNSET:
+            field_dict["size_gb"] = size_gb
+        if source is not UNSET:
+            field_dict["source"] = source
+        if type_ is not UNSET:
+            field_dict["type"] = type_
+        if volume_id is not UNSET:
+            field_dict["volume_id"] = volume_id
+
+        return field_dict
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
+        _bus = d.pop("bus", UNSET)
+        bus: DiskInputBus | Unset
+        if isinstance(_bus, Unset):
+            bus = UNSET
+        else:
+            bus = DiskInputBus(_bus)
+
+        datastore_id = d.pop("datastore_id", UNSET)
+
+        _format_ = d.pop("format", UNSET)
+        format_: DiskInputFormat | Unset
+        if isinstance(_format_, Unset):
+            format_ = UNSET
+        else:
+            format_ = DiskInputFormat(_format_)
+
+        id = d.pop("id", UNSET)
+
+        rbd_auth_username = d.pop("rbd_auth_username", UNSET)
+
+        rbd_hosts = cast(list[str], d.pop("rbd_hosts", UNSET))
+
+        rbd_secret_uuid = d.pop("rbd_secret_uuid", UNSET)
+
+        read_only = d.pop("read_only", UNSET)
+
+        serial = d.pop("serial", UNSET)
+
+        size_gb = d.pop("size_gb", UNSET)
+
+        source = d.pop("source", UNSET)
+
+        _type_ = d.pop("type", UNSET)
+        type_: DiskInputType | Unset
+        if isinstance(_type_, Unset):
+            type_ = UNSET
+        else:
+            type_ = DiskInputType(_type_)
+
+        volume_id = d.pop("volume_id", UNSET)
+
+        disk_input = cls(
+            bus=bus,
+            datastore_id=datastore_id,
+            format_=format_,
+            id=id,
+            rbd_auth_username=rbd_auth_username,
+            rbd_hosts=rbd_hosts,
+            rbd_secret_uuid=rbd_secret_uuid,
+            read_only=read_only,
+            serial=serial,
+            size_gb=size_gb,
+            source=source,
+            type_=type_,
+            volume_id=volume_id,
+        )
+
+        disk_input.additional_properties = d
+        return disk_input
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

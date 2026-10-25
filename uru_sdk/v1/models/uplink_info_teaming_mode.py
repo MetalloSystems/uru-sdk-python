@@ -1,0 +1,10 @@
+from enum import Enum
+
+
+class UplinkInfoTeamingMode(str, Enum):
+    FAILOVER = "failover"
+    LACP = "lacp"
+    LOAD_BALANCE = "load_balance"
+
+    def __str__(self) -> str:
+        return str(self.value)
