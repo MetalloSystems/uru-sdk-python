@@ -41,6 +41,7 @@ sed -i.bak "s/^version = .*/version = \"$pyversion\"/" pyproject.toml
 rm pyproject.toml.bak
 
 scripts/validate.sh
+scripts/test.sh 3.11
 scripts/test.sh
 
 # The heading goes above the newest older one, or at the end of the file.
