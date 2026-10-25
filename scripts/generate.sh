@@ -25,9 +25,10 @@ if [ $# -eq 2 ]; then
 	out=$(cd "$2" && pwd)
 fi
 
-gen=$root/build/generated
-rm -rf "$gen"
-mkdir -p "$gen"
+# A directory of its own, so two runs in one checkout never share files.
+mkdir -p "$root/build"
+gen=$(mktemp -d "$root/build/generated.XXXXXX")
+trap 'rm -rf "$gen"' EXIT
 run -v "$spec:/spec/openapi.json:ro" \
 	-v "$root/scripts:/scripts:ro" \
 	-v "$gen:/out" \
@@ -49,4 +50,3 @@ mkdir -p "$out/uru_sdk"
 rm -rf "$out/uru_sdk/v1"
 mv "$gen/pkg/v1" "$out/uru_sdk/v1"
 cp "$gen/pkg/pyproject.toml" "$root/build/generator-pyproject.toml"
-rm -rf "$gen"
