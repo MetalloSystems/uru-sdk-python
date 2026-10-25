@@ -271,7 +271,14 @@ def test_paginate_loses_nothing_when_the_server_clamps_the_page_size():
 def test_paginate_gives_up_on_a_server_that_ignores_offset():
     server = Server()
     first_page = [{"uuid": "a", "name": "x"}, {"uuid": "b", "name": "y"}]
-    server.routes[("GET", "/api/v1/vms")] = lambda request: envelope(first_page)
+    asked = []
+
+    def ignoring_offset(request):
+        asked.append(request)
+        assert len(asked) < 50, "paginate kept asking a server that ignores offset"
+        return envelope(first_page)
+
+    server.routes[("GET", "/api/v1/vms")] = ignoring_offset
     pages = server.connect().paginate(list_v_ms.sync_detailed, page_size=2)
     with pytest.raises(errors.UruError, match="ignored offset"):
         list(pages)
