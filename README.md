@@ -57,6 +57,12 @@ The layer in `uru_sdk`:
 
 Every error is a `uru_sdk.errors.UruError` with `status`, `message` and `body`. `UnauthorizedError` (401), `UnlicensedError` (402), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `InvalidError` (422) and `LockedError` (423) say what went wrong. Other failures, 400 and 5xx, are a plain `UruError`. `TaskFailedError` has the failed task in `task`. A task still running after its timeout raises the built-in `TimeoutError`.
 
+## Supported Uru versions
+
+Each release states in its CHANGELOG entry the Uru versions it supports. Until Uru 2 that is the release line the SDK was built from (for example Uru 0.6.x). From Uru 2 on it is the two newest Uru majors, N and N-1. An SDK release follows every Uru release, patches of a supported line included.
+
+An endpoint or field that Uru deprecates is flagged in this SDK: its docstring says "Deprecated.", calling a deprecated endpoint emits a `DeprecationWarning`, and the CHANGELOG entry lists it under Deprecations. It stays for at least one more release before it is removed. The CHANGELOG entry of each release lists what changed in the API since the previous one, so reading the entries between two versions shows what changed between them.
+
 ## Generated, not edited
 
 `uru_sdk/v1/` is generated from `spec/openapi.json` by `scripts/generate.sh` and is never edited by hand. Everything else here is hand-written. Uru pushes a new spec on each of its releases, and this repository then regenerates, tests, commits and tags its own code. See CONTRIBUTING.md.

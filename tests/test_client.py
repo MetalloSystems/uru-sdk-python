@@ -1,4 +1,6 @@
 import json
+import warnings
+from types import SimpleNamespace
 
 import httpx
 import pytest
@@ -332,3 +334,39 @@ def test_the_generated_client_is_exposed_for_calls_the_layer_does_not_wrap():
     response = get_task.sync_detailed(TASK_ID, client=uru.client)
     assert response.parsed.data.status == "done"
     assert json.loads(response.content)["data"]["id"] == TASK_ID
+
+
+def _kwargs_that_warn():
+    warnings.warn("GET /vms is deprecated and will be removed from the API", DeprecationWarning, stacklevel=3)
+
+
+def _operation_that_warns(*, client):
+    # The shape of a generated operation: its _get_kwargs warns one frame down from it.
+    _kwargs_that_warn()
+    return SimpleNamespace(status_code=200, content=b"", parsed=SimpleNamespace(data="ok"))
+
+
+def test_call_shows_a_deprecation_warning_of_the_operation_at_the_callers_line():
+    uru = Server().connect()
+    with pytest.warns(DeprecationWarning, match="GET /vms is deprecated") as record:
+        assert uru.call(_operation_that_warns) == "ok"
+    assert [w.filename for w in record] == [__file__]
+
+
+def test_call_without_a_warning_emits_none():
+    uru = Server().connect()
+    quiet = lambda *, client: SimpleNamespace(status_code=200, content=b"", parsed=SimpleNamespace(data=1))  # noqa: E731
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert uru.call(quiet) == 1
+
+
+def test_call_shows_the_deprecation_warning_even_when_the_operation_fails():
+    uru = Server().connect()
+
+    def fails(*, client):
+        _kwargs_that_warn()
+        raise httpx.ConnectError("refused")
+
+    with pytest.warns(DeprecationWarning, match="GET /vms is deprecated"), pytest.raises(httpx.ConnectError):
+        uru.call(fails)
