@@ -41,14 +41,13 @@ cp "$4" "$work/old.json"
 run -v "$work:/s:ro" "$oasdiff_image" changelog /s/old.json /s/new.json -f markdown >"$work/oasdiff.md"
 
 # oasdiff's own title and its Info footer are noise here. Its endpoint headings
-# move down a level to sit under ours.
+# move down a level to sit under ours, and blank lines at its ends and doubled go.
 awk '
 	/^## Info/ { skip = 1 }
 	skip || /^# / || /^## API Changes/ { next }
 	/^### / { sub(/^### /, "#### ") }
-	NF == 0 && (!started || blank++) { next }
-	NF { started = 1; blank = 0 }
-	{ sub(/^- +/, "- "); print }
+	NF == 0 { if (started) pending = 1; next }
+	{ if (pending) print ""; pending = 0; started = 1; sub(/^- +/, "- "); print }
 ' "$work/oasdiff.md" >"$work/body.md"
 
 # What the diff marks deprecated, with its endpoint.
