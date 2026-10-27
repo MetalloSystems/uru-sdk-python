@@ -13,7 +13,7 @@ T = TypeVar("T", bound="SupportGrantType0")
 
 @_attrs_define
 class SupportGrantType0:
-    """The request it concerns, when it concerns one.
+    """The accepted request while state is granted; null otherwise.
 
     Attributes:
         accepted_at (None | str | Unset): When the customer accepted, as an RFC 3339 timestamp.

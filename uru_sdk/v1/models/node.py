@@ -13,7 +13,6 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.ha_protection import HAProtection
-    from ..models.node_support_summary import NodeSupportSummary
     from ..models.reported_nic import ReportedNIC
 
 
@@ -90,8 +89,6 @@ class Node:
         ssh_host_key (str | Unset): The node's SSH host public key, as one line of the form "<key type> <base64 key>".
             Empty until the node reports it.
         status (NodeStatus | Unset): Online while the node's heartbeats arrive, and offline once they stop.
-        support (NodeSupportSummary | Unset): What Metallo Support Access is doing on the node. Omitted while it is off,
-            and where nothing derived it.
         system_model (str | Unset): The product name of the node's server, free text, e.g. "ProLiant DL365 Gen10 Plus".
             Empty as for cpu_model.
         system_vendor (str | Unset): The vendor of the node's server (from its firmware tables), free text, e.g. "HPE".
@@ -159,7 +156,6 @@ class Node:
     ram_used: int | Unset = UNSET
     ssh_host_key: str | Unset = UNSET
     status: NodeStatus | Unset = UNSET
-    support: NodeSupportSummary | Unset = UNSET
     system_model: str | Unset = UNSET
     system_vendor: str | Unset = UNSET
     tools_build: int | Unset = UNSET
@@ -291,10 +287,6 @@ class Node:
         if not isinstance(self.status, Unset):
             status = self.status.value
 
-        support: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.support, Unset):
-            support = self.support.to_dict()
-
         system_model = self.system_model
 
         system_vendor = self.system_vendor
@@ -408,8 +400,6 @@ class Node:
             field_dict["ssh_host_key"] = ssh_host_key
         if status is not UNSET:
             field_dict["status"] = status
-        if support is not UNSET:
-            field_dict["support"] = support
         if system_model is not UNSET:
             field_dict["system_model"] = system_model
         if system_vendor is not UNSET:
@@ -440,7 +430,6 @@ class Node:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.ha_protection import HAProtection
-        from ..models.node_support_summary import NodeSupportSummary
         from ..models.reported_nic import ReportedNIC
 
         d = dict(src_dict)
@@ -597,13 +586,6 @@ class Node:
         else:
             status = NodeStatus(_status)
 
-        _support = d.pop("support", UNSET)
-        support: NodeSupportSummary | Unset
-        if isinstance(_support, Unset):
-            support = UNSET
-        else:
-            support = NodeSupportSummary.from_dict(_support)
-
         system_model = d.pop("system_model", UNSET)
 
         system_vendor = d.pop("system_vendor", UNSET)
@@ -682,7 +664,6 @@ class Node:
             ram_used=ram_used,
             ssh_host_key=ssh_host_key,
             status=status,
-            support=support,
             system_model=system_model,
             system_vendor=system_vendor,
             tools_build=tools_build,

@@ -1,5 +1,6 @@
 """Contains all the data models used in inputs/outputs"""
 
+from .accept_node_support_request_body_type_0 import AcceptNodeSupportRequestBodyType0
 from .accept_terms_body import AcceptTermsBody
 from .accept_terms_body_type_0 import AcceptTermsBodyType0
 from .add_datastore_disks_request import AddDatastoreDisksRequest
@@ -64,6 +65,7 @@ from .cluster_vm_metrics_envelope import ClusterVMMetricsEnvelope
 from .cluster_vm_metrics_result import ClusterVMMetricsResult
 from .create_backup_request import CreateBackupRequest
 from .create_backup_request_mode import CreateBackupRequestMode
+from .create_cluster_body import CreateClusterBody
 from .create_datastore_request import CreateDatastoreRequest
 from .create_datastore_request_type import CreateDatastoreRequestType
 from .create_first_admin_body import CreateFirstAdminBody
@@ -252,8 +254,6 @@ from .node_summary_stats import NodeSummaryStats
 from .node_support import NodeSupport
 from .node_support_envelope import NodeSupportEnvelope
 from .node_support_state import NodeSupportState
-from .node_support_summary import NodeSupportSummary
-from .node_support_summary_state import NodeSupportSummaryState
 from .node_tep_info import NodeTEPInfo
 from .node_tep_info_state import NodeTEPInfoState
 from .node_tep_list_envelope import NodeTEPListEnvelope
@@ -378,9 +378,15 @@ from .storage_network_result_envelope import StorageNetworkResultEnvelope
 from .storage_path import StoragePath
 from .storage_path_addressing import StoragePathAddressing
 from .summary_stat import SummaryStat
+from .support_accept_request import SupportAcceptRequest
 from .support_event import SupportEvent
 from .support_event_type import SupportEventType
 from .support_grant_type_0 import SupportGrantType0
+from .support_password_key import SupportPasswordKey
+from .support_password_key_envelope import SupportPasswordKeyEnvelope
+from .support_request_type_0 import SupportRequestType0
+from .support_sealed_password import SupportSealedPassword
+from .support_turn_on_request import SupportTurnOnRequest
 from .task import Task
 from .task_envelope import TaskEnvelope
 from .task_list_envelope import TaskListEnvelope
@@ -392,6 +398,7 @@ from .task_result_type_0 import TaskResultType0
 from .task_status import TaskStatus
 from .trust_setup_key_body_type_0 import TrustSetupKeyBodyType0
 from .trust_setup_token_body import TrustSetupTokenBody
+from .turn_on_node_support_body_type_0 import TurnOnNodeSupportBodyType0
 from .update_catalog import UpdateCatalog
 from .update_catalog_envelope import UpdateCatalogEnvelope
 from .update_cluster_body import UpdateClusterBody
@@ -499,6 +506,7 @@ from .windows_setup_step_name import WindowsSetupStepName
 from .wipe_leftover_request import WipeLeftoverRequest
 
 __all__ = (
+    "AcceptNodeSupportRequestBodyType0",
     "AcceptTermsBody",
     "AcceptTermsBodyType0",
     "AddDatastoreDisksRequest",
@@ -563,6 +571,7 @@ __all__ = (
     "ClusterVMMetricsResult",
     "CreateBackupRequest",
     "CreateBackupRequestMode",
+    "CreateClusterBody",
     "CreateDatastoreRequest",
     "CreateDatastoreRequestType",
     "CreatedSetupToken",
@@ -751,8 +760,6 @@ __all__ = (
     "NodeSupport",
     "NodeSupportEnvelope",
     "NodeSupportState",
-    "NodeSupportSummary",
-    "NodeSupportSummaryState",
     "NodeTEPInfo",
     "NodeTEPInfoState",
     "NodeTEPListEnvelope",
@@ -877,9 +884,15 @@ __all__ = (
     "StoragePath",
     "StoragePathAddressing",
     "SummaryStat",
+    "SupportAcceptRequest",
     "SupportEvent",
     "SupportEventType",
     "SupportGrantType0",
+    "SupportPasswordKey",
+    "SupportPasswordKeyEnvelope",
+    "SupportRequestType0",
+    "SupportSealedPassword",
+    "SupportTurnOnRequest",
     "Task",
     "TaskEnvelope",
     "TaskListEnvelope",
@@ -891,6 +904,7 @@ __all__ = (
     "TaskStatus",
     "TrustSetupKeyBodyType0",
     "TrustSetupTokenBody",
+    "TurnOnNodeSupportBodyType0",
     "UpdateCatalog",
     "UpdateCatalogEnvelope",
     "UpdateClusterBody",

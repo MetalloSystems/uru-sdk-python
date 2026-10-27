@@ -12,6 +12,7 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.support_event import SupportEvent
     from ..models.support_grant_type_0 import SupportGrantType0
+    from ..models.support_request_type_0 import SupportRequestType0
 
 
 T = TypeVar("T", bound="NodeSupport")
@@ -21,26 +22,37 @@ T = TypeVar("T", bound="NodeSupport")
 class NodeSupport:
     """
     Attributes:
-        current (bool | Unset): False while the node is offline, so the state is its last word.
-        events (list[SupportEvent] | Unset): The node's record, newest first, at most the last 200 events.
-        grant (None | SupportGrantType0 | Unset): The request it concerns, when it concerns one.
-        reported_at (None | str | Unset): When the node last reported a change; null if it never has.
-        state (NodeSupportState | Unset): off, or what Support Access is doing, as for NodeSupportSummary.
+        company (str | Unset): The customer Metallo listed the node for, by the Support Access code it was turned on
+            with; empty until Metallo did.
+        error (str | Unset): Why the node cannot reach Metallo, or why Metallo refused it; empty when nothing is wrong.
+        events (list[SupportEvent] | Unset): What happened since Support Access was turned on, newest first; empty while
+            it is off, since the node's journal stays on the node.
+        grant (None | SupportGrantType0 | Unset): The accepted request while state is granted; null otherwise.
+        metallo_connected (bool | Unset): Whether the node is connected to Metallo now.
+        pending (None | SupportRequestType0 | Unset): The request it concerns, when it concerns one.
+        state (NodeSupportState | Unset): What Support Access is doing on the node: off, starting (it is being turned
+            on), connecting (to Metallo), waiting (for a request), pending (a request waits for the customer's answer) or
+            granted (a Metallo engineer may connect).
         window_end (None | str | Unset): When Support Access turns itself off; null while it is off.
     """
 
-    current: bool | Unset = UNSET
+    company: str | Unset = UNSET
+    error: str | Unset = UNSET
     events: list[SupportEvent] | Unset = UNSET
     grant: None | SupportGrantType0 | Unset = UNSET
-    reported_at: None | str | Unset = UNSET
+    metallo_connected: bool | Unset = UNSET
+    pending: None | SupportRequestType0 | Unset = UNSET
     state: NodeSupportState | Unset = UNSET
     window_end: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.support_grant_type_0 import SupportGrantType0
+        from ..models.support_request_type_0 import SupportRequestType0
 
-        current = self.current
+        company = self.company
+
+        error = self.error
 
         events: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.events, Unset):
@@ -57,11 +69,15 @@ class NodeSupport:
         else:
             grant = self.grant
 
-        reported_at: None | str | Unset
-        if isinstance(self.reported_at, Unset):
-            reported_at = UNSET
+        metallo_connected = self.metallo_connected
+
+        pending: dict[str, Any] | None | Unset
+        if isinstance(self.pending, Unset):
+            pending = UNSET
+        elif isinstance(self.pending, SupportRequestType0):
+            pending = self.pending.to_dict()
         else:
-            reported_at = self.reported_at
+            pending = self.pending
 
         state: str | Unset = UNSET
         if not isinstance(self.state, Unset):
@@ -76,14 +92,18 @@ class NodeSupport:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if current is not UNSET:
-            field_dict["current"] = current
+        if company is not UNSET:
+            field_dict["company"] = company
+        if error is not UNSET:
+            field_dict["error"] = error
         if events is not UNSET:
             field_dict["events"] = events
         if grant is not UNSET:
             field_dict["grant"] = grant
-        if reported_at is not UNSET:
-            field_dict["reported_at"] = reported_at
+        if metallo_connected is not UNSET:
+            field_dict["metallo_connected"] = metallo_connected
+        if pending is not UNSET:
+            field_dict["pending"] = pending
         if state is not UNSET:
             field_dict["state"] = state
         if window_end is not UNSET:
@@ -95,9 +115,12 @@ class NodeSupport:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.support_event import SupportEvent
         from ..models.support_grant_type_0 import SupportGrantType0
+        from ..models.support_request_type_0 import SupportRequestType0
 
         d = dict(src_dict)
-        current = d.pop("current", UNSET)
+        company = d.pop("company", UNSET)
+
+        error = d.pop("error", UNSET)
 
         _events = d.pop("events", UNSET)
         events: list[SupportEvent] | Unset = UNSET
@@ -125,14 +148,24 @@ class NodeSupport:
 
         grant = _parse_grant(d.pop("grant", UNSET))
 
-        def _parse_reported_at(data: object) -> None | str | Unset:
+        metallo_connected = d.pop("metallo_connected", UNSET)
+
+        def _parse_pending(data: object) -> None | SupportRequestType0 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(None | str | Unset, data)
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_support_request_type_0 = SupportRequestType0.from_dict(data)
 
-        reported_at = _parse_reported_at(d.pop("reported_at", UNSET))
+                return componentsschemas_support_request_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | SupportRequestType0 | Unset, data)
+
+        pending = _parse_pending(d.pop("pending", UNSET))
 
         _state = d.pop("state", UNSET)
         state: NodeSupportState | Unset
@@ -151,10 +184,12 @@ class NodeSupport:
         window_end = _parse_window_end(d.pop("window_end", UNSET))
 
         node_support = cls(
-            current=current,
+            company=company,
+            error=error,
             events=events,
             grant=grant,
-            reported_at=reported_at,
+            metallo_connected=metallo_connected,
+            pending=pending,
             state=state,
             window_end=window_end,
         )

@@ -103,10 +103,11 @@ def sync_detailed(
 ) -> Response[ClusterEnvelope | ErrorResponse]:
     """Update cluster
 
-     Changes the name, the color or both, and at least one is required. The bootstrap cluster starts out
-    named after config's cluster_name, which only seeds it, and a rename survives restarts. Names are 1
-    to 64 characters, surrounding whitespace trimmed, and unique. A color is a palette name such as red
-    or teal-soft, and an empty one clears it so the cluster falls back to its default.
+     Changes the name, the color, the description or any combination of them, and at least one is
+    required. The bootstrap cluster starts out named after config's cluster_name, which only seeds it,
+    and a rename survives restarts. Names are 1 to 64 characters, surrounding whitespace trimmed, and
+    unique. A color is a palette name such as red or teal-soft, and an empty one clears it so the
+    cluster falls back to its default. An empty description clears it.
 
     Args:
         id (UUID):
@@ -140,10 +141,11 @@ def sync(
 ) -> ClusterEnvelope | ErrorResponse | None:
     """Update cluster
 
-     Changes the name, the color or both, and at least one is required. The bootstrap cluster starts out
-    named after config's cluster_name, which only seeds it, and a rename survives restarts. Names are 1
-    to 64 characters, surrounding whitespace trimmed, and unique. A color is a palette name such as red
-    or teal-soft, and an empty one clears it so the cluster falls back to its default.
+     Changes the name, the color, the description or any combination of them, and at least one is
+    required. The bootstrap cluster starts out named after config's cluster_name, which only seeds it,
+    and a rename survives restarts. Names are 1 to 64 characters, surrounding whitespace trimmed, and
+    unique. A color is a palette name such as red or teal-soft, and an empty one clears it so the
+    cluster falls back to its default. An empty description clears it.
 
     Args:
         id (UUID):
@@ -172,10 +174,11 @@ async def asyncio_detailed(
 ) -> Response[ClusterEnvelope | ErrorResponse]:
     """Update cluster
 
-     Changes the name, the color or both, and at least one is required. The bootstrap cluster starts out
-    named after config's cluster_name, which only seeds it, and a rename survives restarts. Names are 1
-    to 64 characters, surrounding whitespace trimmed, and unique. A color is a palette name such as red
-    or teal-soft, and an empty one clears it so the cluster falls back to its default.
+     Changes the name, the color, the description or any combination of them, and at least one is
+    required. The bootstrap cluster starts out named after config's cluster_name, which only seeds it,
+    and a rename survives restarts. Names are 1 to 64 characters, surrounding whitespace trimmed, and
+    unique. A color is a palette name such as red or teal-soft, and an empty one clears it so the
+    cluster falls back to its default. An empty description clears it.
 
     Args:
         id (UUID):
@@ -207,10 +210,11 @@ async def asyncio(
 ) -> ClusterEnvelope | ErrorResponse | None:
     """Update cluster
 
-     Changes the name, the color or both, and at least one is required. The bootstrap cluster starts out
-    named after config's cluster_name, which only seeds it, and a rename survives restarts. Names are 1
-    to 64 characters, surrounding whitespace trimmed, and unique. A color is a palette name such as red
-    or teal-soft, and an empty one clears it so the cluster falls back to its default.
+     Changes the name, the color, the description or any combination of them, and at least one is
+    required. The bootstrap cluster starts out named after config's cluster_name, which only seeds it,
+    and a rename survives restarts. Names are 1 to 64 characters, surrounding whitespace trimmed, and
+    unique. A color is a palette name such as red or teal-soft, and an empty one clears it so the
+    cluster falls back to its default. An empty description clears it.
 
     Args:
         id (UUID):
