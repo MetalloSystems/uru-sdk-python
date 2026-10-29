@@ -77,7 +77,7 @@ def sync_detailed(
 ) -> Response[Any | ErrorResponse]:
     """Revoke a setup key
 
-     Nodes already enrolled with the key are unaffected.
+     Nodes already enrolled with the key are unaffected. Needs setup_token.manage on the key's cluster.
 
     Args:
         id (UUID):
@@ -108,7 +108,7 @@ def sync(
 ) -> Any | ErrorResponse | None:
     """Revoke a setup key
 
-     Nodes already enrolled with the key are unaffected.
+     Nodes already enrolled with the key are unaffected. Needs setup_token.manage on the key's cluster.
 
     Args:
         id (UUID):
@@ -134,7 +134,7 @@ async def asyncio_detailed(
 ) -> Response[Any | ErrorResponse]:
     """Revoke a setup key
 
-     Nodes already enrolled with the key are unaffected.
+     Nodes already enrolled with the key are unaffected. Needs setup_token.manage on the key's cluster.
 
     Args:
         id (UUID):
@@ -163,7 +163,7 @@ async def asyncio(
 ) -> Any | ErrorResponse | None:
     """Revoke a setup key
 
-     Nodes already enrolled with the key are unaffected.
+     Nodes already enrolled with the key are unaffected. Needs setup_token.manage on the key's cluster.
 
     Args:
         id (UUID):

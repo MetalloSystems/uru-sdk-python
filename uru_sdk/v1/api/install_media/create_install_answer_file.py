@@ -98,8 +98,9 @@ def sync_detailed(
 
      Builds the answer file (uru-install.json) an unattended install reads. answers is the file without
     its secrets: root_password is hashed by control, and setup_key mints the setup key
-    answers.enrollment carries, so it leaves that out. The file is checked as the installer checks it,
-    and a file that fails is a 422.
+    answers.enrollment carries, so it leaves that out. The servers join setup_key.cluster_id, as with a
+    setup key made on its own, and minting it needs setup_token.manage on that cluster. The file is
+    checked as the installer checks it, and a file that fails is a 422.
 
     Args:
         body (AnswerFileRequest | CreateInstallAnswerFileBodyType0):
@@ -132,8 +133,9 @@ def sync(
 
      Builds the answer file (uru-install.json) an unattended install reads. answers is the file without
     its secrets: root_password is hashed by control, and setup_key mints the setup key
-    answers.enrollment carries, so it leaves that out. The file is checked as the installer checks it,
-    and a file that fails is a 422.
+    answers.enrollment carries, so it leaves that out. The servers join setup_key.cluster_id, as with a
+    setup key made on its own, and minting it needs setup_token.manage on that cluster. The file is
+    checked as the installer checks it, and a file that fails is a 422.
 
     Args:
         body (AnswerFileRequest | CreateInstallAnswerFileBodyType0):
@@ -161,8 +163,9 @@ async def asyncio_detailed(
 
      Builds the answer file (uru-install.json) an unattended install reads. answers is the file without
     its secrets: root_password is hashed by control, and setup_key mints the setup key
-    answers.enrollment carries, so it leaves that out. The file is checked as the installer checks it,
-    and a file that fails is a 422.
+    answers.enrollment carries, so it leaves that out. The servers join setup_key.cluster_id, as with a
+    setup key made on its own, and minting it needs setup_token.manage on that cluster. The file is
+    checked as the installer checks it, and a file that fails is a 422.
 
     Args:
         body (AnswerFileRequest | CreateInstallAnswerFileBodyType0):
@@ -193,8 +196,9 @@ async def asyncio(
 
      Builds the answer file (uru-install.json) an unattended install reads. answers is the file without
     its secrets: root_password is hashed by control, and setup_key mints the setup key
-    answers.enrollment carries, so it leaves that out. The file is checked as the installer checks it,
-    and a file that fails is a 422.
+    answers.enrollment carries, so it leaves that out. The servers join setup_key.cluster_id, as with a
+    setup key made on its own, and minting it needs setup_token.manage on that cluster. The file is
+    checked as the installer checks it, and a file that fails is a 422.
 
     Args:
         body (AnswerFileRequest | CreateInstallAnswerFileBodyType0):

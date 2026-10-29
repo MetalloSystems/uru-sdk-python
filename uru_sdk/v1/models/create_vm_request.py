@@ -25,7 +25,9 @@ class CreateVMRequest:
         memory_mb (int): The VM's memory in MiB (1024 is 1 GiB), at least 1.
         name (str): The VM's display name. It is not required to be unique.
         vcpus (int): The number of virtual CPUs, at least 1.
-        cluster_id (str | Unset): Places the VM in that cluster; empty is the deployment's first cluster.
+        cluster_id (str | Unset): Places the VM in that cluster. Empty is the cluster of its NICs' networks, else the
+            deployment's only cluster: with two or more clusters, a VM on no network but Management (which is in every
+            cluster), or on none at all, must name one (422).
         disks (list[DiskInput] | Unset): The VM's disks and CD-ROM drives. To add a new empty disk use type volume with
             size_gb and datastore_id. An ISO is a cdrom disk with datastore_id and source.
         efi (bool | Unset): Boots the VM with UEFI firmware instead of BIOS. A UEFI VM has no ide bus. Omitted is off.

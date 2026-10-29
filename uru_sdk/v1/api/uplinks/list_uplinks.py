@@ -1,5 +1,6 @@
 from http import HTTPStatus
 from typing import Any
+from uuid import UUID
 
 import httpx
 
@@ -7,14 +8,27 @@ from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
 from ...models.uplink_list_envelope import UplinkListEnvelope
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
-def _get_kwargs() -> dict[str, Any]:
+def _get_kwargs(
+    *,
+    cluster_id: UUID | Unset = UNSET,
+) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    json_cluster_id: str | Unset = UNSET
+    if not isinstance(cluster_id, Unset):
+        json_cluster_id = str(cluster_id)
+    params["cluster_id"] = json_cluster_id
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/uplinks",
+        "params": params,
     }
 
     return _kwargs
@@ -27,6 +41,11 @@ def _parse_response(
         response_200 = UplinkListEnvelope.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = ErrorResponse.from_dict(response.json())
+
+        return response_400
 
     if response.status_code == 401:
         response_401 = ErrorResponse.from_dict(response.json())
@@ -63,8 +82,12 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    cluster_id: UUID | Unset = UNSET,
 ) -> Response[ErrorResponse | UplinkListEnvelope]:
     """List uplinks
+
+    Args:
+        cluster_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -74,7 +97,9 @@ def sync_detailed(
         Response[ErrorResponse | UplinkListEnvelope]
     """
 
-    kwargs = _get_kwargs()
+    kwargs = _get_kwargs(
+        cluster_id=cluster_id,
+    )
 
     response = client.get_httpx_client().request(
         **kwargs,
@@ -86,8 +111,12 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
+    cluster_id: UUID | Unset = UNSET,
 ) -> ErrorResponse | UplinkListEnvelope | None:
     """List uplinks
+
+    Args:
+        cluster_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -99,14 +128,19 @@ def sync(
 
     return sync_detailed(
         client=client,
+        cluster_id=cluster_id,
     ).parsed
 
 
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    cluster_id: UUID | Unset = UNSET,
 ) -> Response[ErrorResponse | UplinkListEnvelope]:
     """List uplinks
+
+    Args:
+        cluster_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -116,7 +150,9 @@ async def asyncio_detailed(
         Response[ErrorResponse | UplinkListEnvelope]
     """
 
-    kwargs = _get_kwargs()
+    kwargs = _get_kwargs(
+        cluster_id=cluster_id,
+    )
 
     response = await client.get_async_httpx_client().request(**kwargs)
 
@@ -126,8 +162,12 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    cluster_id: UUID | Unset = UNSET,
 ) -> ErrorResponse | UplinkListEnvelope | None:
     """List uplinks
+
+    Args:
+        cluster_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -140,5 +180,6 @@ async def asyncio(
     return (
         await asyncio_detailed(
             client=client,
+            cluster_id=cluster_id,
         )
     ).parsed

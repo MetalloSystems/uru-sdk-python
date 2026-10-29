@@ -25,7 +25,7 @@ class CreateDatastoreRequest:
             network file share), rbd (a Ceph block pool), lvmthin (thin-provisioned volumes on disks of one node) or san (a
             shared volume group on one iSCSI LUN).
         cluster_id (str | Unset): The cluster this datastore is attached to, not part of its identity. Empty means the
-            deployment's only cluster.
+            deployment's only cluster, and is refused (422) once the deployment has two or more.
         config (DatastoreConfigRequest | Unset): Holds the settings that depend on the datastore type, as when it was
             created. Only the config changes, never the type.
         import_id (str | Unset): Takes back the datastore a deleted one of this id left, as a node's disk list reports

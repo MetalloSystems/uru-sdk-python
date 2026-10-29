@@ -87,6 +87,7 @@ from .create_service_account_request import CreateServiceAccountRequest
 from .create_setup_key_body_type_0 import CreateSetupKeyBodyType0
 from .create_setup_token_request import CreateSetupTokenRequest
 from .create_snapshot_request import CreateSnapshotRequest
+from .create_storage_endpoint_body_type_0 import CreateStorageEndpointBodyType0
 from .create_uplink_request import CreateUplinkRequest
 from .create_uplink_request_lacp_rate import CreateUplinkRequestLacpRate
 from .create_uplink_request_teaming_mode import CreateUplinkRequestTeamingMode
@@ -371,6 +372,23 @@ from .snapshot_record_status import SnapshotRecordStatus
 from .static_route_envelope import StaticRouteEnvelope
 from .static_route_info import StaticRouteInfo
 from .static_route_list_envelope import StaticRouteListEnvelope
+from .storage_endpoint import StorageEndpoint
+from .storage_endpoint_capabilities import StorageEndpointCapabilities
+from .storage_endpoint_capabilities_object_lock import StorageEndpointCapabilitiesObjectLock
+from .storage_endpoint_capabilities_versioning import StorageEndpointCapabilitiesVersioning
+from .storage_endpoint_check import StorageEndpointCheck
+from .storage_endpoint_check_name import StorageEndpointCheckName
+from .storage_endpoint_check_status import StorageEndpointCheckStatus
+from .storage_endpoint_credential_mode import StorageEndpointCredentialMode
+from .storage_endpoint_envelope import StorageEndpointEnvelope
+from .storage_endpoint_list_envelope import StorageEndpointListEnvelope
+from .storage_endpoint_lock_default import StorageEndpointLockDefault
+from .storage_endpoint_lock_default_mode import StorageEndpointLockDefaultMode
+from .storage_endpoint_request import StorageEndpointRequest
+from .storage_endpoint_request_credential_mode import StorageEndpointRequestCredentialMode
+from .storage_endpoint_test_result import StorageEndpointTestResult
+from .storage_endpoint_test_result_envelope import StorageEndpointTestResultEnvelope
+from .storage_endpoint_web_identity import StorageEndpointWebIdentity
 from .storage_network import StorageNetwork
 from .storage_network_envelope import StorageNetworkEnvelope
 from .storage_network_result import StorageNetworkResult
@@ -414,6 +432,7 @@ from .update_release import UpdateRelease
 from .update_release_envelope import UpdateReleaseEnvelope
 from .update_reserved_ip_request import UpdateReservedIPRequest
 from .update_security_group_request import UpdateSecurityGroupRequest
+from .update_storage_endpoint_body_type_0 import UpdateStorageEndpointBodyType0
 from .update_uplink_request import UpdateUplinkRequest
 from .update_uplink_request_lacp_rate import UpdateUplinkRequestLacpRate
 from .update_uplink_request_teaming_mode import UpdateUplinkRequestTeamingMode
@@ -594,6 +613,7 @@ __all__ = (
     "CreateSetupKeyBodyType0",
     "CreateSetupTokenRequest",
     "CreateSnapshotRequest",
+    "CreateStorageEndpointBodyType0",
     "CreateUplinkRequest",
     "CreateUplinkRequestLacpRate",
     "CreateUplinkRequestTeamingMode",
@@ -877,6 +897,23 @@ __all__ = (
     "StaticRouteEnvelope",
     "StaticRouteInfo",
     "StaticRouteListEnvelope",
+    "StorageEndpoint",
+    "StorageEndpointCapabilities",
+    "StorageEndpointCapabilitiesObjectLock",
+    "StorageEndpointCapabilitiesVersioning",
+    "StorageEndpointCheck",
+    "StorageEndpointCheckName",
+    "StorageEndpointCheckStatus",
+    "StorageEndpointCredentialMode",
+    "StorageEndpointEnvelope",
+    "StorageEndpointListEnvelope",
+    "StorageEndpointLockDefault",
+    "StorageEndpointLockDefaultMode",
+    "StorageEndpointRequest",
+    "StorageEndpointRequestCredentialMode",
+    "StorageEndpointTestResult",
+    "StorageEndpointTestResultEnvelope",
+    "StorageEndpointWebIdentity",
     "StorageNetwork",
     "StorageNetworkEnvelope",
     "StorageNetworkResult",
@@ -921,6 +958,7 @@ __all__ = (
     "UpdateReservedIPRequest",
     "UpdatesCheck",
     "UpdateSecurityGroupRequest",
+    "UpdateStorageEndpointBodyType0",
     "UpdateUplinkRequest",
     "UpdateUplinkRequestLacpRate",
     "UpdateUplinkRequestTeamingMode",

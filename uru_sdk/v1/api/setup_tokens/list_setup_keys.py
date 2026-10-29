@@ -66,8 +66,9 @@ def sync_detailed(
 ) -> Response[ErrorResponse | SetupKeyListEnvelope]:
     """List setup keys
 
-     Never includes the keys themselves. A key that stopped working stays listed for a week, with its
-    status saying why.
+     Never includes the keys themselves. Lists the keys of every cluster the caller holds
+    setup_token.manage on. A key that stopped working stays listed for a week, with its status saying
+    why.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -92,8 +93,9 @@ def sync(
 ) -> ErrorResponse | SetupKeyListEnvelope | None:
     """List setup keys
 
-     Never includes the keys themselves. A key that stopped working stays listed for a week, with its
-    status saying why.
+     Never includes the keys themselves. Lists the keys of every cluster the caller holds
+    setup_token.manage on. A key that stopped working stays listed for a week, with its status saying
+    why.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -114,8 +116,9 @@ async def asyncio_detailed(
 ) -> Response[ErrorResponse | SetupKeyListEnvelope]:
     """List setup keys
 
-     Never includes the keys themselves. A key that stopped working stays listed for a week, with its
-    status saying why.
+     Never includes the keys themselves. Lists the keys of every cluster the caller holds
+    setup_token.manage on. A key that stopped working stays listed for a week, with its status saying
+    why.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -138,8 +141,9 @@ async def asyncio(
 ) -> ErrorResponse | SetupKeyListEnvelope | None:
     """List setup keys
 
-     Never includes the keys themselves. A key that stopped working stays listed for a week, with its
-    status saying why.
+     Never includes the keys themselves. Lists the keys of every cluster the caller holds
+    setup_token.manage on. A key that stopped working stays listed for a week, with its status saying
+    why.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

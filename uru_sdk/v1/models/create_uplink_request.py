@@ -19,7 +19,7 @@ class CreateUplinkRequest:
     Attributes:
         name (str): The uplink's display name.
         cluster_id (str | Unset): The cluster this uplink is attached to, not part of its identity. Empty means the
-            deployment's only cluster.
+            deployment's only cluster, and is refused (422) once the deployment has two or more.
         lacp_rate (CreateUplinkRequestLacpRate | Unset): Slow (the default) or fast.
         teaming_mode (CreateUplinkRequestTeamingMode | Unset): Failover (the default), load_balance or lacp. The physnet
             is derived from the bridge name and is never sent.

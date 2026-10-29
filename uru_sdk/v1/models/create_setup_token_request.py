@@ -16,18 +16,23 @@ class CreateSetupTokenRequest:
     """Mints the file's setup key, for answers.enrollment, which then leaves its setup_key out.
 
     Attributes:
+        cluster_id (str | Unset): The cluster (UUID) the nodes the key enrolls join. Required once the deployment has
+            more than one cluster. Empty means its only cluster.
         label (str | Unset): A free-text name that helps tell the key from others in the list.
         lifetime_seconds (int | Unset): How long the key stays valid, in seconds. From 300 (5 minutes) to 2592000 (30
             days). Defaults to 900 (15 minutes).
         max_uses (int | Unset): How many nodes the key may enroll, from 1 to 1000. Defaults to 1.
     """
 
+    cluster_id: str | Unset = UNSET
     label: str | Unset = UNSET
     lifetime_seconds: int | Unset = UNSET
     max_uses: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        cluster_id = self.cluster_id
+
         label = self.label
 
         lifetime_seconds = self.lifetime_seconds
@@ -37,6 +42,8 @@ class CreateSetupTokenRequest:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if cluster_id is not UNSET:
+            field_dict["cluster_id"] = cluster_id
         if label is not UNSET:
             field_dict["label"] = label
         if lifetime_seconds is not UNSET:
@@ -49,6 +56,8 @@ class CreateSetupTokenRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        cluster_id = d.pop("cluster_id", UNSET)
+
         label = d.pop("label", UNSET)
 
         lifetime_seconds = d.pop("lifetime_seconds", UNSET)
@@ -56,6 +65,7 @@ class CreateSetupTokenRequest:
         max_uses = d.pop("max_uses", UNSET)
 
         create_setup_token_request = cls(
+            cluster_id=cluster_id,
             label=label,
             lifetime_seconds=lifetime_seconds,
             max_uses=max_uses,

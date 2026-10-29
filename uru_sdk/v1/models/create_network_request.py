@@ -18,9 +18,9 @@ class CreateNetworkRequest:
     Attributes:
         name (str): The network's display name.
         cidr (str | Unset): Required for an overlay network (the default) and optional for a VLAN network, whose ports
-            carry a MAC only without one (an external one needs it).
+            carry a MAC only without one (an external one needs it). An IPv4 subnet of /30 or wider.
         cluster_id (str | Unset): The cluster this network is attached to, not part of its identity. Empty means the
-            deployment's only cluster.
+            deployment's only cluster, and is refused (422) once the deployment has two or more.
         dhcp_guard (bool | Unset): Drops every DHCP server reply a VM on the network sends, so only the network's own
             DHCP answers its vms. Overlay networks only.
         dns_servers (list[str] | Unset): IPv4 addresses handed out through DHCP.

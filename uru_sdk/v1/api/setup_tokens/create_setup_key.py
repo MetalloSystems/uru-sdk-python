@@ -97,7 +97,9 @@ def sync_detailed(
     """Create a setup key
 
      The key is in the response's token and is shown only once: control keeps only its hash. Without
-    lifetime_seconds the key lasts 15 minutes, and without max_uses it enrolls one node.
+    lifetime_seconds the key lasts 15 minutes, and without max_uses it enrolls one node. The nodes it
+    enrolls join cluster_id, which a deployment of more than one cluster requires (422 without it), and
+    which needs setup_token.manage on that cluster.
 
     Args:
         body (CreateSetupKeyBodyType0 | CreateSetupTokenRequest):
@@ -129,7 +131,9 @@ def sync(
     """Create a setup key
 
      The key is in the response's token and is shown only once: control keeps only its hash. Without
-    lifetime_seconds the key lasts 15 minutes, and without max_uses it enrolls one node.
+    lifetime_seconds the key lasts 15 minutes, and without max_uses it enrolls one node. The nodes it
+    enrolls join cluster_id, which a deployment of more than one cluster requires (422 without it), and
+    which needs setup_token.manage on that cluster.
 
     Args:
         body (CreateSetupKeyBodyType0 | CreateSetupTokenRequest):
@@ -156,7 +160,9 @@ async def asyncio_detailed(
     """Create a setup key
 
      The key is in the response's token and is shown only once: control keeps only its hash. Without
-    lifetime_seconds the key lasts 15 minutes, and without max_uses it enrolls one node.
+    lifetime_seconds the key lasts 15 minutes, and without max_uses it enrolls one node. The nodes it
+    enrolls join cluster_id, which a deployment of more than one cluster requires (422 without it), and
+    which needs setup_token.manage on that cluster.
 
     Args:
         body (CreateSetupKeyBodyType0 | CreateSetupTokenRequest):
@@ -186,7 +192,9 @@ async def asyncio(
     """Create a setup key
 
      The key is in the response's token and is shown only once: control keeps only its hash. Without
-    lifetime_seconds the key lasts 15 minutes, and without max_uses it enrolls one node.
+    lifetime_seconds the key lasts 15 minutes, and without max_uses it enrolls one node. The nodes it
+    enrolls join cluster_id, which a deployment of more than one cluster requires (422 without it), and
+    which needs setup_token.manage on that cluster.
 
     Args:
         body (CreateSetupKeyBodyType0 | CreateSetupTokenRequest):

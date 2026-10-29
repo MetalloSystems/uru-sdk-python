@@ -16,6 +16,7 @@ T = TypeVar("T", bound="SetupToken")
 class SetupToken:
     """
     Attributes:
+        cluster_id (str | Unset): The cluster (UUID) the nodes the key enrolls join.
         created_at (str | Unset): When the key was created.
         expires_at (str | Unset): When the key stops working.
         id (str | Unset): The key's id (UUID).
@@ -28,6 +29,7 @@ class SetupToken:
         uses (int | Unset): How many nodes the key has enrolled so far.
     """
 
+    cluster_id: str | Unset = UNSET
     created_at: str | Unset = UNSET
     expires_at: str | Unset = UNSET
     id: str | Unset = UNSET
@@ -40,6 +42,8 @@ class SetupToken:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        cluster_id = self.cluster_id
+
         created_at = self.created_at
 
         expires_at = self.expires_at
@@ -63,6 +67,8 @@ class SetupToken:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if cluster_id is not UNSET:
+            field_dict["cluster_id"] = cluster_id
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
         if expires_at is not UNSET:
@@ -87,6 +93,8 @@ class SetupToken:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        cluster_id = d.pop("cluster_id", UNSET)
+
         created_at = d.pop("created_at", UNSET)
 
         expires_at = d.pop("expires_at", UNSET)
@@ -111,6 +119,7 @@ class SetupToken:
         uses = d.pop("uses", UNSET)
 
         setup_token = cls(
+            cluster_id=cluster_id,
             created_at=created_at,
             expires_at=expires_at,
             id=id,

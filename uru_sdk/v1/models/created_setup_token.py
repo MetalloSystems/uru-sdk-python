@@ -16,6 +16,7 @@ class CreatedSetupToken:
     """The setup key that was minted and put in the file. Absent when none was requested. Its secret is shown only here.
 
     Attributes:
+        cluster_id (str | Unset): The cluster (UUID) the nodes the key enrolls join.
         expires_at (str | Unset): When the key stops working.
         id (str | Unset): The key's id (UUID), used to list or revoke it.
         label (str | Unset): The label the key was created with.
@@ -23,6 +24,7 @@ class CreatedSetupToken:
         token (str | Unset): The key itself, which a node sends to enroll. It is shown only in this response.
     """
 
+    cluster_id: str | Unset = UNSET
     expires_at: str | Unset = UNSET
     id: str | Unset = UNSET
     label: str | Unset = UNSET
@@ -31,6 +33,8 @@ class CreatedSetupToken:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        cluster_id = self.cluster_id
+
         expires_at = self.expires_at
 
         id = self.id
@@ -44,6 +48,8 @@ class CreatedSetupToken:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if cluster_id is not UNSET:
+            field_dict["cluster_id"] = cluster_id
         if expires_at is not UNSET:
             field_dict["expires_at"] = expires_at
         if id is not UNSET:
@@ -60,6 +66,8 @@ class CreatedSetupToken:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        cluster_id = d.pop("cluster_id", UNSET)
+
         expires_at = d.pop("expires_at", UNSET)
 
         id = d.pop("id", UNSET)
@@ -71,6 +79,7 @@ class CreatedSetupToken:
         token = d.pop("token", UNSET)
 
         created_setup_token = cls(
+            cluster_id=cluster_id,
             expires_at=expires_at,
             id=id,
             label=label,

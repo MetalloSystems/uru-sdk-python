@@ -17,7 +17,7 @@ class CreateRouterRequest:
     Attributes:
         name (str): The router's display name.
         cluster_id (str | Unset): The cluster this router is attached to, not part of its identity. Empty means the
-            deployment's only cluster.
+            deployment's only cluster, and is refused (422) once the deployment has two or more.
     """
 
     name: str
