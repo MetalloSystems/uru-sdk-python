@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -22,7 +22,10 @@ T = TypeVar("T", bound="DatastoreResponse")
 class DatastoreResponse:
     """
     Attributes:
-        cluster_id (str | Unset): The UUID of the cluster the datastore belongs to.
+        cluster_id (str | Unset): Deprecated, read cluster_ids instead. One cluster of cluster_ids: the datastore's
+            primary cluster when the caller can read it, else the first of cluster_ids.
+        cluster_ids (list[str] | Unset): The clusters the datastore is available in that the caller can read. Its vms
+            run in any of them.
         config (DatastoreConfigResponse | Unset): Holds the settings of a datastore that depend on its type. Secrets are
             never included.
         folder_id (str | Unset): The UUID of the datastore folder that holds it. Omitted when it is not in a folder.
@@ -30,8 +33,11 @@ class DatastoreResponse:
         name (str | Unset): The datastore's display name.
         node_id (str | Unset): The node an lvmthin datastore lives on, the only node its vms run on. Omitted for every
             other type.
-        nodes (list[DatastoreNode] | Unset): The datastore's state on each node that serves it: every node of its
-            cluster, or its own node alone for an lvmthin one. Only a list or a get of datastores carries it.
+        nodes (list[DatastoreNode] | Unset): The datastore's state on each node that serves it, of the clusters the
+            caller can read: every node of each cluster it is in, or its own node alone for an lvmthin one. Only a list or a
+            get of datastores carries it.
+        other_cluster_count (int | Unset): How many more clusters the datastore is available in, which the caller cannot
+            read and are not named.
         task (DatastoreTask | Unset): The work running on the datastore (building, growing, rebuilding or removing it),
             as far as it got. Omitted when none runs. Only a list or a get of datastores carries it.
         type_ (DatastoreResponseType | Unset): The kind of storage: dir, nfs, rbd, lvmthin or san, as when it was
@@ -39,18 +45,24 @@ class DatastoreResponse:
     """
 
     cluster_id: str | Unset = UNSET
+    cluster_ids: list[str] | Unset = UNSET
     config: DatastoreConfigResponse | Unset = UNSET
     folder_id: str | Unset = UNSET
     id: str | Unset = UNSET
     name: str | Unset = UNSET
     node_id: str | Unset = UNSET
     nodes: list[DatastoreNode] | Unset = UNSET
+    other_cluster_count: int | Unset = UNSET
     task: DatastoreTask | Unset = UNSET
     type_: DatastoreResponseType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         cluster_id = self.cluster_id
+
+        cluster_ids: list[str] | Unset = UNSET
+        if not isinstance(self.cluster_ids, Unset):
+            cluster_ids = self.cluster_ids
 
         config: dict[str, Any] | Unset = UNSET
         if not isinstance(self.config, Unset):
@@ -71,6 +83,8 @@ class DatastoreResponse:
                 nodes_item = nodes_item_data.to_dict()
                 nodes.append(nodes_item)
 
+        other_cluster_count = self.other_cluster_count
+
         task: dict[str, Any] | Unset = UNSET
         if not isinstance(self.task, Unset):
             task = self.task.to_dict()
@@ -84,6 +98,8 @@ class DatastoreResponse:
         field_dict.update({})
         if cluster_id is not UNSET:
             field_dict["cluster_id"] = cluster_id
+        if cluster_ids is not UNSET:
+            field_dict["cluster_ids"] = cluster_ids
         if config is not UNSET:
             field_dict["config"] = config
         if folder_id is not UNSET:
@@ -96,6 +112,8 @@ class DatastoreResponse:
             field_dict["node_id"] = node_id
         if nodes is not UNSET:
             field_dict["nodes"] = nodes
+        if other_cluster_count is not UNSET:
+            field_dict["other_cluster_count"] = other_cluster_count
         if task is not UNSET:
             field_dict["task"] = task
         if type_ is not UNSET:
@@ -111,6 +129,8 @@ class DatastoreResponse:
 
         d = dict(src_dict)
         cluster_id = d.pop("cluster_id", UNSET)
+
+        cluster_ids = cast(list[str], d.pop("cluster_ids", UNSET))
 
         _config = d.pop("config", UNSET)
         config: DatastoreConfigResponse | Unset
@@ -136,6 +156,8 @@ class DatastoreResponse:
 
                 nodes.append(nodes_item)
 
+        other_cluster_count = d.pop("other_cluster_count", UNSET)
+
         _task = d.pop("task", UNSET)
         task: DatastoreTask | Unset
         if isinstance(_task, Unset):
@@ -152,12 +174,14 @@ class DatastoreResponse:
 
         datastore_response = cls(
             cluster_id=cluster_id,
+            cluster_ids=cluster_ids,
             config=config,
             folder_id=folder_id,
             id=id,
             name=name,
             node_id=node_id,
             nodes=nodes,
+            other_cluster_count=other_cluster_count,
             task=task,
             type_=type_,
         )

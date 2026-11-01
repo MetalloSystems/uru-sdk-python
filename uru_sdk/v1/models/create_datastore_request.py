@@ -24,10 +24,14 @@ class CreateDatastoreRequest:
         type_ (CreateDatastoreRequestType): The kind of storage: dir (a directory on one node's own file system), nfs (a
             network file share), rbd (a Ceph block pool), lvmthin (thin-provisioned volumes on disks of one node) or san (a
             shared volume group on one iSCSI LUN).
-        cluster_id (str | Unset): The cluster this datastore is attached to, not part of its identity. Empty means the
+        cluster_id (str | Unset): Deprecated, name the clusters in cluster_ids instead. With cluster_ids, the
+            datastore's primary cluster, one of them (422 otherwise). Alone, the datastore's one cluster. Neither means the
             deployment's only cluster, and is refused (422) once the deployment has two or more.
+        cluster_ids (list[str] | Unset): The clusters the datastore is available in, one or more: vms in any of them can
+            have disks on it. A dir, nfs or rbd datastore can be in several, an lvmthin or san one is in one only (422). The
+            caller must manage datastores in every one.
         config (DatastoreConfigRequest | Unset): Holds the settings that depend on the datastore type, as when it was
-            created. Only the config changes, never the type.
+            created. Only the config changes, never the type. Omitted leaves the config as it is.
         import_id (str | Unset): Takes back the datastore a deleted one of this id left, as a node's disk list reports
             it (leftover_datastore_id), keeping that id and every VM disk on it. Nothing is erased: an lvmthin datastore's
             disks and RAID level are read off node_id's disks, so config.devices, config.raid_level and wipe_devices are
@@ -44,6 +48,7 @@ class CreateDatastoreRequest:
     name: str
     type_: CreateDatastoreRequestType
     cluster_id: str | Unset = UNSET
+    cluster_ids: list[str] | Unset = UNSET
     config: DatastoreConfigRequest | Unset = UNSET
     import_id: str | Unset = UNSET
     node_id: str | Unset = UNSET
@@ -57,6 +62,10 @@ class CreateDatastoreRequest:
         type_ = self.type_.value
 
         cluster_id = self.cluster_id
+
+        cluster_ids: list[str] | Unset = UNSET
+        if not isinstance(self.cluster_ids, Unset):
+            cluster_ids = self.cluster_ids
 
         config: dict[str, Any] | Unset = UNSET
         if not isinstance(self.config, Unset):
@@ -82,6 +91,8 @@ class CreateDatastoreRequest:
         )
         if cluster_id is not UNSET:
             field_dict["cluster_id"] = cluster_id
+        if cluster_ids is not UNSET:
+            field_dict["cluster_ids"] = cluster_ids
         if config is not UNSET:
             field_dict["config"] = config
         if import_id is not UNSET:
@@ -106,6 +117,8 @@ class CreateDatastoreRequest:
 
         cluster_id = d.pop("cluster_id", UNSET)
 
+        cluster_ids = cast(list[str], d.pop("cluster_ids", UNSET))
+
         _config = d.pop("config", UNSET)
         config: DatastoreConfigRequest | Unset
         if isinstance(_config, Unset):
@@ -125,6 +138,7 @@ class CreateDatastoreRequest:
             name=name,
             type_=type_,
             cluster_id=cluster_id,
+            cluster_ids=cluster_ids,
             config=config,
             import_id=import_id,
             node_id=node_id,

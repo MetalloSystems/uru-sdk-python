@@ -61,6 +61,8 @@ from .cluster_list_envelope import ClusterListEnvelope
 from .cluster_settings import ClusterSettings
 from .cluster_settings_envelope import ClusterSettingsEnvelope
 from .cluster_settings_tools_update import ClusterSettingsToolsUpdate
+from .cluster_uplink import ClusterUplink
+from .cluster_uplink_request import ClusterUplinkRequest
 from .cluster_vm_metrics_envelope import ClusterVMMetricsEnvelope
 from .cluster_vm_metrics_result import ClusterVMMetricsResult
 from .create_backup_request import CreateBackupRequest
@@ -384,6 +386,8 @@ from .storage_endpoint_envelope import StorageEndpointEnvelope
 from .storage_endpoint_list_envelope import StorageEndpointListEnvelope
 from .storage_endpoint_lock_default import StorageEndpointLockDefault
 from .storage_endpoint_lock_default_mode import StorageEndpointLockDefaultMode
+from .storage_endpoint_name import StorageEndpointName
+from .storage_endpoint_name_list_envelope import StorageEndpointNameListEnvelope
 from .storage_endpoint_request import StorageEndpointRequest
 from .storage_endpoint_request_credential_mode import StorageEndpointRequestCredentialMode
 from .storage_endpoint_test_result import StorageEndpointTestResult
@@ -414,6 +418,8 @@ from .task_ref_envelope import TaskRefEnvelope
 from .task_resource_type import TaskResourceType
 from .task_result_type_0 import TaskResultType0
 from .task_status import TaskStatus
+from .test_backup_location_body_type_0 import TestBackupLocationBodyType0
+from .test_backup_location_request import TestBackupLocationRequest
 from .trust_setup_key_body_type_0 import TrustSetupKeyBodyType0
 from .trust_setup_token_body import TrustSetupTokenBody
 from .turn_on_node_support_body_type_0 import TurnOnNodeSupportBodyType0
@@ -522,6 +528,7 @@ from .windows_setup_phase import WindowsSetupPhase
 from .windows_setup_request import WindowsSetupRequest
 from .windows_setup_step import WindowsSetupStep
 from .windows_setup_step_name import WindowsSetupStepName
+from .wipe_leftover_lun_request import WipeLeftoverLUNRequest
 from .wipe_leftover_request import WipeLeftoverRequest
 
 __all__ = (
@@ -586,6 +593,8 @@ __all__ = (
     "ClusterSettings",
     "ClusterSettingsEnvelope",
     "ClusterSettingsToolsUpdate",
+    "ClusterUplink",
+    "ClusterUplinkRequest",
     "ClusterVMMetricsEnvelope",
     "ClusterVMMetricsResult",
     "CreateBackupRequest",
@@ -909,6 +918,8 @@ __all__ = (
     "StorageEndpointListEnvelope",
     "StorageEndpointLockDefault",
     "StorageEndpointLockDefaultMode",
+    "StorageEndpointName",
+    "StorageEndpointNameListEnvelope",
     "StorageEndpointRequest",
     "StorageEndpointRequestCredentialMode",
     "StorageEndpointTestResult",
@@ -939,6 +950,8 @@ __all__ = (
     "TaskResourceType",
     "TaskResultType0",
     "TaskStatus",
+    "TestBackupLocationBodyType0",
+    "TestBackupLocationRequest",
     "TrustSetupKeyBodyType0",
     "TrustSetupTokenBody",
     "TurnOnNodeSupportBodyType0",
@@ -1047,5 +1060,6 @@ __all__ = (
     "WindowsSetupRequest",
     "WindowsSetupStep",
     "WindowsSetupStepName",
+    "WipeLeftoverLUNRequest",
     "WipeLeftoverRequest",
 )

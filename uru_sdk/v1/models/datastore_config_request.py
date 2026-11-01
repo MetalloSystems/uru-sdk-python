@@ -15,7 +15,7 @@ T = TypeVar("T", bound="DatastoreConfigRequest")
 @_attrs_define
 class DatastoreConfigRequest:
     """Holds the settings that depend on the datastore type, as when it was created. Only the config changes, never the
-    type.
+    type. Omitted leaves the config as it is.
 
         Attributes:
             ceph_secret (str | Unset): The key of ceph_username, for rbd. It is stored encrypted and never returned.

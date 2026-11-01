@@ -16,25 +16,33 @@ T = TypeVar("T", bound="CreateBackupRequest")
 class CreateBackupRequest:
     """
     Attributes:
-        datastore_id (str): The UUID of the datastore the backup is stored in.
         name (str): The backup's display name.
+        datastore_id (str | Unset): The UUID of the datastore the backup is stored in. Exactly one of datastore_id and
+            storage_endpoint_id is required.
         description (str | Unset): Free text about the backup. Optional.
         mode (CreateBackupRequestMode | Unset): How the backup is built. auto (the default when empty) is incremental
             when a usable chain exists, else full. full reads the whole disk again and ends the existing chain.
-            synthetic_full merges the existing chain without reading the guest. A VM with a disk on an lvmthin datastore
-            only backs up in full, so auto becomes full and synthetic_full is refused.
+            synthetic_full merges the existing chain without reading the guest. A VM with a disk on an lvmthin datastore,
+            and a backup to a storage endpoint, are only taken in full, so auto becomes full and synthetic_full is refused.
+        prefix (str | Unset): The key prefix the backup's objects go under in the endpoint's bucket, as <prefix>/<backup
+            id>/. Only with storage_endpoint_id. At most 512 bytes of printable ASCII, no leading slash, and no empty, "."
+            or ".." segment. A trailing slash is dropped.
+        storage_endpoint_id (str | Unset): The UUID of the storage endpoint whose bucket the backup is stored in. Needs
+            the fleet privilege storage_endpoint.use on top of backup.manage on the VM.
     """
 
-    datastore_id: str
     name: str
+    datastore_id: str | Unset = UNSET
     description: str | Unset = UNSET
     mode: CreateBackupRequestMode | Unset = UNSET
+    prefix: str | Unset = UNSET
+    storage_endpoint_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        datastore_id = self.datastore_id
-
         name = self.name
+
+        datastore_id = self.datastore_id
 
         description = self.description
 
@@ -42,27 +50,36 @@ class CreateBackupRequest:
         if not isinstance(self.mode, Unset):
             mode = self.mode.value
 
+        prefix = self.prefix
+
+        storage_endpoint_id = self.storage_endpoint_id
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "datastore_id": datastore_id,
                 "name": name,
             }
         )
+        if datastore_id is not UNSET:
+            field_dict["datastore_id"] = datastore_id
         if description is not UNSET:
             field_dict["description"] = description
         if mode is not UNSET:
             field_dict["mode"] = mode
+        if prefix is not UNSET:
+            field_dict["prefix"] = prefix
+        if storage_endpoint_id is not UNSET:
+            field_dict["storage_endpoint_id"] = storage_endpoint_id
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        datastore_id = d.pop("datastore_id")
-
         name = d.pop("name")
+
+        datastore_id = d.pop("datastore_id", UNSET)
 
         description = d.pop("description", UNSET)
 
@@ -73,11 +90,17 @@ class CreateBackupRequest:
         else:
             mode = CreateBackupRequestMode(_mode)
 
+        prefix = d.pop("prefix", UNSET)
+
+        storage_endpoint_id = d.pop("storage_endpoint_id", UNSET)
+
         create_backup_request = cls(
-            datastore_id=datastore_id,
             name=name,
+            datastore_id=datastore_id,
             description=description,
             mode=mode,
+            prefix=prefix,
+            storage_endpoint_id=storage_endpoint_id,
         )
 
         create_backup_request.additional_properties = d

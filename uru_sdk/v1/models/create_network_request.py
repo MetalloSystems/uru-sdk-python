@@ -1,13 +1,17 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.create_network_request_kind import CreateNetworkRequestKind
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.cluster_uplink_request import ClusterUplinkRequest
+
 
 T = TypeVar("T", bound="CreateNetworkRequest")
 
@@ -19,8 +23,15 @@ class CreateNetworkRequest:
         name (str): The network's display name.
         cidr (str | Unset): Required for an overlay network (the default) and optional for a VLAN network, whose ports
             carry a MAC only without one (an external one needs it). An IPv4 subnet of /30 or wider.
-        cluster_id (str | Unset): The cluster this network is attached to, not part of its identity. Empty means the
-            deployment's only cluster, and is refused (422) once the deployment has two or more.
+        cluster_id (str | Unset): Deprecated, name the clusters in cluster_ids instead. With cluster_ids, the network's
+            primary cluster, one of them (422 otherwise). Alone, the network's one cluster. Neither means the deployment's
+            only cluster, and is refused (422) once the deployment has two or more.
+        cluster_ids (list[str] | Unset): The clusters the network is available in, one or more: vms in any of them can
+            be on it. The caller must manage networks in every one.
+        cluster_uplinks (list[ClusterUplinkRequest] | Unset): For a VLAN network, the uplink it rides in each cluster of
+            cluster_ids that uplink_id does not cover: each one of that cluster's uplinks, or the built-in Management
+            uplink, which a network rides in every one of its clusters or in none. uplink_id is the uplink of the network's
+            primary cluster, and of every cluster when it is Management.
         dhcp_guard (bool | Unset): Drops every DHCP server reply a VM on the network sends, so only the network's own
             DHCP answers its vms. Overlay networks only.
         dns_servers (list[str] | Unset): IPv4 addresses handed out through DHCP.
@@ -47,6 +58,8 @@ class CreateNetworkRequest:
     name: str
     cidr: str | Unset = UNSET
     cluster_id: str | Unset = UNSET
+    cluster_ids: list[str] | Unset = UNSET
+    cluster_uplinks: list[ClusterUplinkRequest] | Unset = UNSET
     dhcp_guard: bool | Unset = UNSET
     dns_servers: list[str] | Unset = UNSET
     enable_dhcp: bool | Unset = UNSET
@@ -67,6 +80,17 @@ class CreateNetworkRequest:
         cidr = self.cidr
 
         cluster_id = self.cluster_id
+
+        cluster_ids: list[str] | Unset = UNSET
+        if not isinstance(self.cluster_ids, Unset):
+            cluster_ids = self.cluster_ids
+
+        cluster_uplinks: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.cluster_uplinks, Unset):
+            cluster_uplinks = []
+            for cluster_uplinks_item_data in self.cluster_uplinks:
+                cluster_uplinks_item = cluster_uplinks_item_data.to_dict()
+                cluster_uplinks.append(cluster_uplinks_item)
 
         dhcp_guard = self.dhcp_guard
 
@@ -107,6 +131,10 @@ class CreateNetworkRequest:
             field_dict["cidr"] = cidr
         if cluster_id is not UNSET:
             field_dict["cluster_id"] = cluster_id
+        if cluster_ids is not UNSET:
+            field_dict["cluster_ids"] = cluster_ids
+        if cluster_uplinks is not UNSET:
+            field_dict["cluster_uplinks"] = cluster_uplinks
         if dhcp_guard is not UNSET:
             field_dict["dhcp_guard"] = dhcp_guard
         if dns_servers is not UNSET:
@@ -136,12 +164,25 @@ class CreateNetworkRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.cluster_uplink_request import ClusterUplinkRequest
+
         d = dict(src_dict)
         name = d.pop("name")
 
         cidr = d.pop("cidr", UNSET)
 
         cluster_id = d.pop("cluster_id", UNSET)
+
+        cluster_ids = cast(list[str], d.pop("cluster_ids", UNSET))
+
+        _cluster_uplinks = d.pop("cluster_uplinks", UNSET)
+        cluster_uplinks: list[ClusterUplinkRequest] | Unset = UNSET
+        if _cluster_uplinks is not UNSET:
+            cluster_uplinks = []
+            for cluster_uplinks_item_data in _cluster_uplinks:
+                cluster_uplinks_item = ClusterUplinkRequest.from_dict(cluster_uplinks_item_data)
+
+                cluster_uplinks.append(cluster_uplinks_item)
 
         dhcp_guard = d.pop("dhcp_guard", UNSET)
 
@@ -176,6 +217,8 @@ class CreateNetworkRequest:
             name=name,
             cidr=cidr,
             cluster_id=cluster_id,
+            cluster_ids=cluster_ids,
+            cluster_uplinks=cluster_uplinks,
             dhcp_guard=dhcp_guard,
             dns_servers=dns_servers,
             enable_dhcp=enable_dhcp,
