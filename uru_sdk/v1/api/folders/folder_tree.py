@@ -1,6 +1,5 @@
 from http import HTTPStatus
 from typing import Any
-from uuid import UUID
 
 import httpx
 
@@ -14,15 +13,11 @@ from ...types import UNSET, Response
 def _get_kwargs(
     *,
     resource_type: str,
-    cluster_id: UUID,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
     params["resource_type"] = resource_type
-
-    json_cluster_id = str(cluster_id)
-    params["cluster_id"] = json_cluster_id
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -84,13 +79,11 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     resource_type: str,
-    cluster_id: UUID,
 ) -> Response[ErrorResponse | FolderTreeEnvelope]:
     """Get the folder tree
 
     Args:
         resource_type (str):
-        cluster_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -102,7 +95,6 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         resource_type=resource_type,
-        cluster_id=cluster_id,
     )
 
     response = client.get_httpx_client().request(
@@ -116,13 +108,11 @@ def sync(
     *,
     client: AuthenticatedClient,
     resource_type: str,
-    cluster_id: UUID,
 ) -> ErrorResponse | FolderTreeEnvelope | None:
     """Get the folder tree
 
     Args:
         resource_type (str):
-        cluster_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -135,7 +125,6 @@ def sync(
     return sync_detailed(
         client=client,
         resource_type=resource_type,
-        cluster_id=cluster_id,
     ).parsed
 
 
@@ -143,13 +132,11 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     resource_type: str,
-    cluster_id: UUID,
 ) -> Response[ErrorResponse | FolderTreeEnvelope]:
     """Get the folder tree
 
     Args:
         resource_type (str):
-        cluster_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -161,7 +148,6 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         resource_type=resource_type,
-        cluster_id=cluster_id,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -173,13 +159,11 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     resource_type: str,
-    cluster_id: UUID,
 ) -> ErrorResponse | FolderTreeEnvelope | None:
     """Get the folder tree
 
     Args:
         resource_type (str):
-        cluster_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -193,6 +177,5 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             resource_type=resource_type,
-            cluster_id=cluster_id,
         )
     ).parsed

@@ -24,6 +24,10 @@ class ClusterSettings:
     Attributes:
         balancer (BalancerSettings | Unset): The workload-balancing policy to set.
         cluster_id (str | Unset): The UUID of the cluster these settings belong to.
+        cpu_baseline (str | Unset): The CPU the cluster's vms boot with: host (each vm gets its node's own CPU, the
+            default) or the model of one of the cluster's CPU baselines (GET /clusters/{id}/cpu-baselines), which every node
+            of the cluster runs, so vms live-migrate between nodes of different CPUs. A vm takes it when it next starts from
+            off. Example: EPYC-Rome.
         ha (HASettings | Unset): The cluster's high-availability policy: whether and how vms of a failed node are
             restarted on other nodes.
         host_memory_reserve_mb (int | Unset): The memory in MiB held back on every node for the hypervisor itself.
@@ -38,6 +42,7 @@ class ClusterSettings:
 
     balancer: BalancerSettings | Unset = UNSET
     cluster_id: str | Unset = UNSET
+    cpu_baseline: str | Unset = UNSET
     ha: HASettings | Unset = UNSET
     host_memory_reserve_mb: int | Unset = UNSET
     licensed: LicensedFeatures | Unset = UNSET
@@ -51,6 +56,8 @@ class ClusterSettings:
             balancer = self.balancer.to_dict()
 
         cluster_id = self.cluster_id
+
+        cpu_baseline = self.cpu_baseline
 
         ha: dict[str, Any] | Unset = UNSET
         if not isinstance(self.ha, Unset):
@@ -75,6 +82,8 @@ class ClusterSettings:
             field_dict["balancer"] = balancer
         if cluster_id is not UNSET:
             field_dict["cluster_id"] = cluster_id
+        if cpu_baseline is not UNSET:
+            field_dict["cpu_baseline"] = cpu_baseline
         if ha is not UNSET:
             field_dict["ha"] = ha
         if host_memory_reserve_mb is not UNSET:
@@ -104,6 +113,8 @@ class ClusterSettings:
 
         cluster_id = d.pop("cluster_id", UNSET)
 
+        cpu_baseline = d.pop("cpu_baseline", UNSET)
+
         _ha = d.pop("ha", UNSET)
         ha: HASettings | Unset
         if isinstance(_ha, Unset):
@@ -132,6 +143,7 @@ class ClusterSettings:
         cluster_settings = cls(
             balancer=balancer,
             cluster_id=cluster_id,
+            cpu_baseline=cpu_baseline,
             ha=ha,
             host_memory_reserve_mb=host_memory_reserve_mb,
             licensed=licensed,

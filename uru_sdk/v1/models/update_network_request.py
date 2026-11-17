@@ -1,12 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.cluster_uplink_request import ClusterUplinkRequest
+
 
 T = TypeVar("T", bound="UpdateNetworkRequest")
 
@@ -15,13 +19,19 @@ T = TypeVar("T", bound="UpdateNetworkRequest")
 class UpdateNetworkRequest:
     """
     Attributes:
+        cluster_ids (list[str] | Unset): Replaces the clusters the network is available in, one or more. A cluster taken
+            out must have no vm with a NIC on the network, router attached to it or reserved IP on it (409, naming them).
+            Every cluster added or taken out needs cluster.attach.
+        cluster_uplinks (list[ClusterUplinkRequest] | Unset): For a VLAN network, the uplink it rides in each cluster
+            cluster_ids adds, as on create. A cluster it is in already keeps its uplink: changing it is a 422. A network on
+            the Management uplink rides it in a cluster added without one.
         dhcp_guard (bool | Unset): Turns the DHCP guard on or off; overlay networks only.
         dns_servers (list[str] | Unset): Replaces the IPv4 addresses handed out through DHCP. An empty list clears them.
         enable_dhcp (bool | Unset): Turns DHCP on or off for the network.
-        external (bool | Unset): Marks a VLAN network with a cidr as a router gateway and reserved IP pool. It can be
-            turned off only while no router gateway or reserved IP uses the network.
-        gateway (str | Unset): The new gateway IPv4 address, inside the subnet. An empty string clears it. Refused while
-            a router is attached, since its interface holds that address.
+        external (bool | Unset): Marks a VLAN network with a cidr and a gateway as a router gateway and reserved IP
+            pool. It can be turned off only while no router gateway or reserved IP uses the network.
+        gateway (str | Unset): The new gateway IPv4 address, inside the subnet. An empty string clears it, which an
+            external network refuses (422). Refused while a router is attached, since its interface holds that address.
         ip_range_end (str | Unset): The last address vms may be given. Set it together with ip_range_start. Both empty
             means the whole subnet.
         ip_range_start (str | Unset): The first address vms may be given. Set it together with ip_range_end. Both empty
@@ -31,6 +41,8 @@ class UpdateNetworkRequest:
         vlan_id (int | Unset): Retags a VLAN network; 0 makes it untagged.
     """
 
+    cluster_ids: list[str] | Unset = UNSET
+    cluster_uplinks: list[ClusterUplinkRequest] | Unset = UNSET
     dhcp_guard: bool | Unset = UNSET
     dns_servers: list[str] | Unset = UNSET
     enable_dhcp: bool | Unset = UNSET
@@ -44,6 +56,17 @@ class UpdateNetworkRequest:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        cluster_ids: list[str] | Unset = UNSET
+        if not isinstance(self.cluster_ids, Unset):
+            cluster_ids = self.cluster_ids
+
+        cluster_uplinks: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.cluster_uplinks, Unset):
+            cluster_uplinks = []
+            for cluster_uplinks_item_data in self.cluster_uplinks:
+                cluster_uplinks_item = cluster_uplinks_item_data.to_dict()
+                cluster_uplinks.append(cluster_uplinks_item)
+
         dhcp_guard = self.dhcp_guard
 
         dns_servers: list[str] | Unset = UNSET
@@ -69,6 +92,10 @@ class UpdateNetworkRequest:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if cluster_ids is not UNSET:
+            field_dict["cluster_ids"] = cluster_ids
+        if cluster_uplinks is not UNSET:
+            field_dict["cluster_uplinks"] = cluster_uplinks
         if dhcp_guard is not UNSET:
             field_dict["dhcp_guard"] = dhcp_guard
         if dns_servers is not UNSET:
@@ -94,7 +121,20 @@ class UpdateNetworkRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.cluster_uplink_request import ClusterUplinkRequest
+
         d = dict(src_dict)
+        cluster_ids = cast(list[str], d.pop("cluster_ids", UNSET))
+
+        _cluster_uplinks = d.pop("cluster_uplinks", UNSET)
+        cluster_uplinks: list[ClusterUplinkRequest] | Unset = UNSET
+        if _cluster_uplinks is not UNSET:
+            cluster_uplinks = []
+            for cluster_uplinks_item_data in _cluster_uplinks:
+                cluster_uplinks_item = ClusterUplinkRequest.from_dict(cluster_uplinks_item_data)
+
+                cluster_uplinks.append(cluster_uplinks_item)
+
         dhcp_guard = d.pop("dhcp_guard", UNSET)
 
         dns_servers = cast(list[str], d.pop("dns_servers", UNSET))
@@ -116,6 +156,8 @@ class UpdateNetworkRequest:
         vlan_id = d.pop("vlan_id", UNSET)
 
         update_network_request = cls(
+            cluster_ids=cluster_ids,
+            cluster_uplinks=cluster_uplinks,
             dhcp_guard=dhcp_guard,
             dns_servers=dns_servers,
             enable_dhcp=enable_dhcp,

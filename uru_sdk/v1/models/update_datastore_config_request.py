@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,14 +19,23 @@ T = TypeVar("T", bound="UpdateDatastoreConfigRequest")
 class UpdateDatastoreConfigRequest:
     """
     Attributes:
+        cluster_ids (list[str] | Unset): Replaces the clusters the datastore is available in, one or more. An lvmthin or
+            san datastore stays in its one cluster (422). A cluster taken out must have no vm with a disk or an ISO on the
+            datastore (409, naming them). Every cluster added or taken out needs cluster.attach. Omitted leaves them as they
+            are.
         config (DatastoreConfigRequest | Unset): Holds the settings that depend on the datastore type, as when it was
-            created. Only the config changes, never the type.
+            created. Only the config changes, never the type. Omitted leaves the config as it is.
     """
 
+    cluster_ids: list[str] | Unset = UNSET
     config: DatastoreConfigRequest | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        cluster_ids: list[str] | Unset = UNSET
+        if not isinstance(self.cluster_ids, Unset):
+            cluster_ids = self.cluster_ids
+
         config: dict[str, Any] | Unset = UNSET
         if not isinstance(self.config, Unset):
             config = self.config.to_dict()
@@ -34,6 +43,8 @@ class UpdateDatastoreConfigRequest:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if cluster_ids is not UNSET:
+            field_dict["cluster_ids"] = cluster_ids
         if config is not UNSET:
             field_dict["config"] = config
 
@@ -44,6 +55,8 @@ class UpdateDatastoreConfigRequest:
         from ..models.datastore_config_request import DatastoreConfigRequest
 
         d = dict(src_dict)
+        cluster_ids = cast(list[str], d.pop("cluster_ids", UNSET))
+
         _config = d.pop("config", UNSET)
         config: DatastoreConfigRequest | Unset
         if isinstance(_config, Unset):
@@ -52,6 +65,7 @@ class UpdateDatastoreConfigRequest:
             config = DatastoreConfigRequest.from_dict(_config)
 
         update_datastore_config_request = cls(
+            cluster_ids=cluster_ids,
             config=config,
         )
 

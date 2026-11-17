@@ -33,12 +33,22 @@ class Node:
             until the node has been issued a certificate.
         cluster_id (None | str | Unset): Null for a node that has not been placed in a cluster.
         cpu_cores (int | Unset): The number of physical CPU cores. 0 when the node does not report its topology.
+        cpu_features (list[str] | None | Unset): The features of the node's CPU a migratable guest can see, as its
+            hypervisor names them, e.g. "avx2". A running VM live-migrates only to a node whose CPU has every feature of the
+            node it runs on. Empty as for cpu_vendor.
+        cpu_mhz (int | Unset): The clock of one of the node's CPU cores in MHz: its nominal frequency where the node can
+            tell, else the highest or the current one. A VM's cpu_limit_mhz is measured against it on this node. 0 until the
+            node's agent reports it on join, or where the node cannot tell.
         cpu_model (str | Unset): The model name of the node's first processor, free text, e.g. "AMD EPYC 7543 32-Core
             Processor". Empty until the node's agent reports it on join, or where the node cannot tell.
+        cpu_models (list[str] | None | Unset): The named CPU models a guest can boot with on the node, e.g. "EPYC-Rome":
+            the cluster CPU baselines it can run. Empty as for cpu_vendor.
         cpu_pct (float | Unset): The node's CPU use in percent (0 to 100), from its last heartbeat.
         cpu_sockets (int | Unset): The number of physical CPU packages. 0 when the node does not report its topology.
         cpu_threads (int | Unset): The node's logical CPUs, what a VM's vCPUs run on and so how far a running VM on it
             can grow its vCPUs; 0 until the node's agent reports it.
+        cpu_vendor (str | Unset): The vendor of the node's CPU as its hypervisor reports it, e.g. "AMD" or "Intel".
+            Empty until the node's agent reports it on join, or where the node could not read it.
         created_at (str | Unset): When the node was first registered, as an RFC 3339 timestamp.
         data_inodes_total (int | Unset): The inodes that partition holds in all. 0 until the node reports it.
         data_inodes_used (int | Unset): The inodes in use on that partition. It can refuse writes with bytes free once
@@ -63,6 +73,9 @@ class Node:
         image_version (str | Unset): The release label of the image the node runs.
         interfaces (list[ReportedNIC] | None | Unset): The node's nics exactly as the node last reported them; null only
             when it never has.
+        iscsi_error (str | Unset): Why the node's iSCSI failed as a whole, as its last heartbeat said: it could not read
+            its sessions, or its last sync failed. Empty when nothing is wrong. GET /nodes/{id}/iscsi shows it with the
+            sessions.
         last_seen (str | Unset): When the node's last heartbeat arrived, as an RFC 3339 timestamp.
         lock_host_id (int | None | Unset): The id the node takes part in its cluster's SAN datastores' locking under
             (sanlock's host_id), given at its first join and kept. Null for a node that has not joined, or once all 2000 are
@@ -115,6 +128,10 @@ class Node:
             on an image without one, where no VM holding that ISO can run.
         vpn_appliance_build (str | Unset): The build of the VPN appliance the node's image carries; empty on an image
             without one, where no VPN gateway's appliance can run.
+        wg_address (None | str | Unset): The node's address in its WireGuard tunnel to the control plane, null with
+            wg_public_key.
+        wg_public_key (None | str | Unset): The WireGuard public key the node enrolled with, where it reaches the
+            control plane over WireGuard. Null for a node that dials the control plane directly.
     """
 
     address: str | Unset = UNSET
@@ -124,10 +141,14 @@ class Node:
     cert_not_after: None | str | Unset = UNSET
     cluster_id: None | str | Unset = UNSET
     cpu_cores: int | Unset = UNSET
+    cpu_features: list[str] | None | Unset = UNSET
+    cpu_mhz: int | Unset = UNSET
     cpu_model: str | Unset = UNSET
+    cpu_models: list[str] | None | Unset = UNSET
     cpu_pct: float | Unset = UNSET
     cpu_sockets: int | Unset = UNSET
     cpu_threads: int | Unset = UNSET
+    cpu_vendor: str | Unset = UNSET
     created_at: str | Unset = UNSET
     data_inodes_total: int | Unset = UNSET
     data_inodes_used: int | Unset = UNSET
@@ -143,6 +164,7 @@ class Node:
     image_build: int | Unset = UNSET
     image_version: str | Unset = UNSET
     interfaces: list[ReportedNIC] | None | Unset = UNSET
+    iscsi_error: str | Unset = UNSET
     last_seen: str | Unset = UNSET
     lock_host_id: int | None | Unset = UNSET
     maintenance_mode: bool | Unset = UNSET
@@ -168,6 +190,8 @@ class Node:
     updated_at: str | Unset = UNSET
     virtio_win_version: str | Unset = UNSET
     vpn_appliance_build: str | Unset = UNSET
+    wg_address: None | str | Unset = UNSET
+    wg_public_key: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -193,13 +217,35 @@ class Node:
 
         cpu_cores = self.cpu_cores
 
+        cpu_features: list[str] | None | Unset
+        if isinstance(self.cpu_features, Unset):
+            cpu_features = UNSET
+        elif isinstance(self.cpu_features, list):
+            cpu_features = self.cpu_features
+
+        else:
+            cpu_features = self.cpu_features
+
+        cpu_mhz = self.cpu_mhz
+
         cpu_model = self.cpu_model
+
+        cpu_models: list[str] | None | Unset
+        if isinstance(self.cpu_models, Unset):
+            cpu_models = UNSET
+        elif isinstance(self.cpu_models, list):
+            cpu_models = self.cpu_models
+
+        else:
+            cpu_models = self.cpu_models
 
         cpu_pct = self.cpu_pct
 
         cpu_sockets = self.cpu_sockets
 
         cpu_threads = self.cpu_threads
+
+        cpu_vendor = self.cpu_vendor
 
         created_at = self.created_at
 
@@ -248,6 +294,8 @@ class Node:
 
         else:
             interfaces = self.interfaces
+
+        iscsi_error = self.iscsi_error
 
         last_seen = self.last_seen
 
@@ -319,6 +367,18 @@ class Node:
 
         vpn_appliance_build = self.vpn_appliance_build
 
+        wg_address: None | str | Unset
+        if isinstance(self.wg_address, Unset):
+            wg_address = UNSET
+        else:
+            wg_address = self.wg_address
+
+        wg_public_key: None | str | Unset
+        if isinstance(self.wg_public_key, Unset):
+            wg_public_key = UNSET
+        else:
+            wg_public_key = self.wg_public_key
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -336,14 +396,22 @@ class Node:
             field_dict["cluster_id"] = cluster_id
         if cpu_cores is not UNSET:
             field_dict["cpu_cores"] = cpu_cores
+        if cpu_features is not UNSET:
+            field_dict["cpu_features"] = cpu_features
+        if cpu_mhz is not UNSET:
+            field_dict["cpu_mhz"] = cpu_mhz
         if cpu_model is not UNSET:
             field_dict["cpu_model"] = cpu_model
+        if cpu_models is not UNSET:
+            field_dict["cpu_models"] = cpu_models
         if cpu_pct is not UNSET:
             field_dict["cpu_pct"] = cpu_pct
         if cpu_sockets is not UNSET:
             field_dict["cpu_sockets"] = cpu_sockets
         if cpu_threads is not UNSET:
             field_dict["cpu_threads"] = cpu_threads
+        if cpu_vendor is not UNSET:
+            field_dict["cpu_vendor"] = cpu_vendor
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
         if data_inodes_total is not UNSET:
@@ -374,6 +442,8 @@ class Node:
             field_dict["image_version"] = image_version
         if interfaces is not UNSET:
             field_dict["interfaces"] = interfaces
+        if iscsi_error is not UNSET:
+            field_dict["iscsi_error"] = iscsi_error
         if last_seen is not UNSET:
             field_dict["last_seen"] = last_seen
         if lock_host_id is not UNSET:
@@ -424,6 +494,10 @@ class Node:
             field_dict["virtio_win_version"] = virtio_win_version
         if vpn_appliance_build is not UNSET:
             field_dict["vpn_appliance_build"] = vpn_appliance_build
+        if wg_address is not UNSET:
+            field_dict["wg_address"] = wg_address
+        if wg_public_key is not UNSET:
+            field_dict["wg_public_key"] = wg_public_key
 
         return field_dict
 
@@ -461,13 +535,51 @@ class Node:
 
         cpu_cores = d.pop("cpu_cores", UNSET)
 
+        def _parse_cpu_features(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                cpu_features_type_0 = cast(list[str], data)
+
+                return cpu_features_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        cpu_features = _parse_cpu_features(d.pop("cpu_features", UNSET))
+
+        cpu_mhz = d.pop("cpu_mhz", UNSET)
+
         cpu_model = d.pop("cpu_model", UNSET)
+
+        def _parse_cpu_models(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                cpu_models_type_0 = cast(list[str], data)
+
+                return cpu_models_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        cpu_models = _parse_cpu_models(d.pop("cpu_models", UNSET))
 
         cpu_pct = d.pop("cpu_pct", UNSET)
 
         cpu_sockets = d.pop("cpu_sockets", UNSET)
 
         cpu_threads = d.pop("cpu_threads", UNSET)
+
+        cpu_vendor = d.pop("cpu_vendor", UNSET)
 
         created_at = d.pop("created_at", UNSET)
 
@@ -535,6 +647,8 @@ class Node:
             return cast(list[ReportedNIC] | None | Unset, data)
 
         interfaces = _parse_interfaces(d.pop("interfaces", UNSET))
+
+        iscsi_error = d.pop("iscsi_error", UNSET)
 
         last_seen = d.pop("last_seen", UNSET)
 
@@ -624,6 +738,24 @@ class Node:
 
         vpn_appliance_build = d.pop("vpn_appliance_build", UNSET)
 
+        def _parse_wg_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        wg_address = _parse_wg_address(d.pop("wg_address", UNSET))
+
+        def _parse_wg_public_key(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        wg_public_key = _parse_wg_public_key(d.pop("wg_public_key", UNSET))
+
         node = cls(
             address=address,
             boot_slot=boot_slot,
@@ -632,10 +764,14 @@ class Node:
             cert_not_after=cert_not_after,
             cluster_id=cluster_id,
             cpu_cores=cpu_cores,
+            cpu_features=cpu_features,
+            cpu_mhz=cpu_mhz,
             cpu_model=cpu_model,
+            cpu_models=cpu_models,
             cpu_pct=cpu_pct,
             cpu_sockets=cpu_sockets,
             cpu_threads=cpu_threads,
+            cpu_vendor=cpu_vendor,
             created_at=created_at,
             data_inodes_total=data_inodes_total,
             data_inodes_used=data_inodes_used,
@@ -651,6 +787,7 @@ class Node:
             image_build=image_build,
             image_version=image_version,
             interfaces=interfaces,
+            iscsi_error=iscsi_error,
             last_seen=last_seen,
             lock_host_id=lock_host_id,
             maintenance_mode=maintenance_mode,
@@ -676,6 +813,8 @@ class Node:
             updated_at=updated_at,
             virtio_win_version=virtio_win_version,
             vpn_appliance_build=vpn_appliance_build,
+            wg_address=wg_address,
+            wg_public_key=wg_public_key,
         )
 
         node.additional_properties = d

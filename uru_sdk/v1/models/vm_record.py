@@ -26,6 +26,11 @@ class VMRecord:
     """
     Attributes:
         balancer_enabled (bool | Unset): False when the VM is excluded from workload balancing.
+        cpu_baseline (str | Unset): The CPU the VM booted with when it last started from off: host (its node's own CPU)
+            or the model of the cluster CPU baseline it took then. It keeps it until it next starts from off, so a running
+            VM may still have another than its cluster's cpu_baseline. Example: host.
+        cpu_limit_mhz (int | Unset): The most CPU the whole VM may use, in MHz of its node's CPU clock, shared by all
+            its vCPUs. 0 is no limit.
         created_at (str | Unset): When the VM was created, as an RFC 3339 timestamp.
         disks (list[DiskRecord] | Unset): The VM's disks and CD-ROM drives.
         efi (bool | Unset): True when the VM boots with UEFI firmware instead of BIOS.
@@ -40,6 +45,8 @@ class VMRecord:
         hotplug (bool | Unset): CPU and memory hot-plug: with it on, the VM can grow its vCPUs and memory while it runs,
             up to max_vcpus and max_memory_mb.
         interfaces (list[IfaceRecord] | Unset): The VM's network interfaces.
+        max_cpu_mhz (int | Unset): The most CPU the VM's vCPUs can use on its node without a limit, in MHz: its vCPUs
+            times its node's CPU clock, 0 until the node has reported its clock. Read-only, from the node.
         max_memory_mb (int | Unset): The memory the VM can grow to while it runs with hot-plug on, in MiB: its node's
             memory in the 128 MiB steps a running VM grows by, 0 until the node has reported it. Read-only, from the node.
         max_vcpus (int | Unset): How many vCPUs the VM can grow to while it runs, with hot-plug on: its node's logical
@@ -64,6 +71,8 @@ class VMRecord:
     """
 
     balancer_enabled: bool | Unset = UNSET
+    cpu_baseline: str | Unset = UNSET
+    cpu_limit_mhz: int | Unset = UNSET
     created_at: str | Unset = UNSET
     disks: list[DiskRecord] | Unset = UNSET
     efi: bool | Unset = UNSET
@@ -74,6 +83,7 @@ class VMRecord:
     has_host_devices: bool | Unset = UNSET
     hotplug: bool | Unset = UNSET
     interfaces: list[IfaceRecord] | Unset = UNSET
+    max_cpu_mhz: int | Unset = UNSET
     max_memory_mb: int | Unset = UNSET
     max_vcpus: int | Unset = UNSET
     memory_mb: int | Unset = UNSET
@@ -93,6 +103,10 @@ class VMRecord:
 
     def to_dict(self) -> dict[str, Any]:
         balancer_enabled = self.balancer_enabled
+
+        cpu_baseline = self.cpu_baseline
+
+        cpu_limit_mhz = self.cpu_limit_mhz
 
         created_at = self.created_at
 
@@ -129,6 +143,8 @@ class VMRecord:
             for interfaces_item_data in self.interfaces:
                 interfaces_item = interfaces_item_data.to_dict()
                 interfaces.append(interfaces_item)
+
+        max_cpu_mhz = self.max_cpu_mhz
 
         max_memory_mb = self.max_memory_mb
 
@@ -169,6 +185,10 @@ class VMRecord:
         field_dict.update({})
         if balancer_enabled is not UNSET:
             field_dict["balancer_enabled"] = balancer_enabled
+        if cpu_baseline is not UNSET:
+            field_dict["cpu_baseline"] = cpu_baseline
+        if cpu_limit_mhz is not UNSET:
+            field_dict["cpu_limit_mhz"] = cpu_limit_mhz
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
         if disks is not UNSET:
@@ -189,6 +209,8 @@ class VMRecord:
             field_dict["hotplug"] = hotplug
         if interfaces is not UNSET:
             field_dict["interfaces"] = interfaces
+        if max_cpu_mhz is not UNSET:
+            field_dict["max_cpu_mhz"] = max_cpu_mhz
         if max_memory_mb is not UNSET:
             field_dict["max_memory_mb"] = max_memory_mb
         if max_vcpus is not UNSET:
@@ -230,6 +252,10 @@ class VMRecord:
 
         d = dict(src_dict)
         balancer_enabled = d.pop("balancer_enabled", UNSET)
+
+        cpu_baseline = d.pop("cpu_baseline", UNSET)
+
+        cpu_limit_mhz = d.pop("cpu_limit_mhz", UNSET)
 
         created_at = d.pop("created_at", UNSET)
 
@@ -280,6 +306,8 @@ class VMRecord:
 
                 interfaces.append(interfaces_item)
 
+        max_cpu_mhz = d.pop("max_cpu_mhz", UNSET)
+
         max_memory_mb = d.pop("max_memory_mb", UNSET)
 
         max_vcpus = d.pop("max_vcpus", UNSET)
@@ -322,6 +350,8 @@ class VMRecord:
 
         vm_record = cls(
             balancer_enabled=balancer_enabled,
+            cpu_baseline=cpu_baseline,
+            cpu_limit_mhz=cpu_limit_mhz,
             created_at=created_at,
             disks=disks,
             efi=efi,
@@ -332,6 +362,7 @@ class VMRecord:
             has_host_devices=has_host_devices,
             hotplug=hotplug,
             interfaces=interfaces,
+            max_cpu_mhz=max_cpu_mhz,
             max_memory_mb=max_memory_mb,
             max_vcpus=max_vcpus,
             memory_mb=memory_mb,

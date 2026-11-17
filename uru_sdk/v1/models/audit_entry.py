@@ -23,6 +23,8 @@ class AuditEntry:
     Attributes:
         action (str | Unset): Names what was done, as a dotted name such as vm.create, snapshot.revert or access.denied.
         actor (AuditActor | Unset): Who performed the action.
+        cluster_id (str | Unset): The UUID of the cluster the action happened in. Absent for an action on the whole
+            fleet, such as a change to a person or the license, and for a refused request with no target.
         credential_id (str | Unset): The credential the action used or targeted, such as the service account secret a
             token was issued from.
         error (str | Unset): Why the action failed. Absent unless Outcome is "failed".
@@ -36,6 +38,7 @@ class AuditEntry:
 
     action: str | Unset = UNSET
     actor: AuditActor | Unset = UNSET
+    cluster_id: str | Unset = UNSET
     credential_id: str | Unset = UNSET
     error: str | Unset = UNSET
     id: str | Unset = UNSET
@@ -51,6 +54,8 @@ class AuditEntry:
         actor: dict[str, Any] | Unset = UNSET
         if not isinstance(self.actor, Unset):
             actor = self.actor.to_dict()
+
+        cluster_id = self.cluster_id
 
         credential_id = self.credential_id
 
@@ -77,6 +82,8 @@ class AuditEntry:
             field_dict["action"] = action
         if actor is not UNSET:
             field_dict["actor"] = actor
+        if cluster_id is not UNSET:
+            field_dict["cluster_id"] = cluster_id
         if credential_id is not UNSET:
             field_dict["credential_id"] = credential_id
         if error is not UNSET:
@@ -109,6 +116,8 @@ class AuditEntry:
         else:
             actor = AuditActor.from_dict(_actor)
 
+        cluster_id = d.pop("cluster_id", UNSET)
+
         credential_id = d.pop("credential_id", UNSET)
 
         error = d.pop("error", UNSET)
@@ -136,6 +145,7 @@ class AuditEntry:
         audit_entry = cls(
             action=action,
             actor=actor,
+            cluster_id=cluster_id,
             credential_id=credential_id,
             error=error,
             id=id,

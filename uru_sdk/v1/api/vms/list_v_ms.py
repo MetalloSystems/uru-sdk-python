@@ -1,5 +1,6 @@
 from http import HTTPStatus
 from typing import Any
+from uuid import UUID
 
 import httpx
 
@@ -15,6 +16,7 @@ def _get_kwargs(
     include_system: bool | Unset = UNSET,
     limit: int | Unset = UNSET,
     offset: int | Unset = UNSET,
+    cluster_id: UUID | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -24,6 +26,11 @@ def _get_kwargs(
     params["limit"] = limit
 
     params["offset"] = offset
+
+    json_cluster_id: str | Unset = UNSET
+    if not isinstance(cluster_id, Unset):
+        json_cluster_id = str(cluster_id)
+    params["cluster_id"] = json_cluster_id
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -43,6 +50,11 @@ def _parse_response(
         response_200 = VMListEnvelope.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = ErrorResponse.from_dict(response.json())
+
+        return response_400
 
     if response.status_code == 401:
         response_401 = ErrorResponse.from_dict(response.json())
@@ -87,6 +99,7 @@ def sync_detailed(
     include_system: bool | Unset = UNSET,
     limit: int | Unset = UNSET,
     offset: int | Unset = UNSET,
+    cluster_id: UUID | Unset = UNSET,
 ) -> Response[ErrorResponse | VMListEnvelope]:
     """List VMs
 
@@ -94,6 +107,7 @@ def sync_detailed(
         include_system (bool | Unset):
         limit (int | Unset):
         offset (int | Unset):
+        cluster_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -107,6 +121,7 @@ def sync_detailed(
         include_system=include_system,
         limit=limit,
         offset=offset,
+        cluster_id=cluster_id,
     )
 
     response = client.get_httpx_client().request(
@@ -122,6 +137,7 @@ def sync(
     include_system: bool | Unset = UNSET,
     limit: int | Unset = UNSET,
     offset: int | Unset = UNSET,
+    cluster_id: UUID | Unset = UNSET,
 ) -> ErrorResponse | VMListEnvelope | None:
     """List VMs
 
@@ -129,6 +145,7 @@ def sync(
         include_system (bool | Unset):
         limit (int | Unset):
         offset (int | Unset):
+        cluster_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -143,6 +160,7 @@ def sync(
         include_system=include_system,
         limit=limit,
         offset=offset,
+        cluster_id=cluster_id,
     ).parsed
 
 
@@ -152,6 +170,7 @@ async def asyncio_detailed(
     include_system: bool | Unset = UNSET,
     limit: int | Unset = UNSET,
     offset: int | Unset = UNSET,
+    cluster_id: UUID | Unset = UNSET,
 ) -> Response[ErrorResponse | VMListEnvelope]:
     """List VMs
 
@@ -159,6 +178,7 @@ async def asyncio_detailed(
         include_system (bool | Unset):
         limit (int | Unset):
         offset (int | Unset):
+        cluster_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -172,6 +192,7 @@ async def asyncio_detailed(
         include_system=include_system,
         limit=limit,
         offset=offset,
+        cluster_id=cluster_id,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -185,6 +206,7 @@ async def asyncio(
     include_system: bool | Unset = UNSET,
     limit: int | Unset = UNSET,
     offset: int | Unset = UNSET,
+    cluster_id: UUID | Unset = UNSET,
 ) -> ErrorResponse | VMListEnvelope | None:
     """List VMs
 
@@ -192,6 +214,7 @@ async def asyncio(
         include_system (bool | Unset):
         limit (int | Unset):
         offset (int | Unset):
+        cluster_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -207,5 +230,6 @@ async def asyncio(
             include_system=include_system,
             limit=limit,
             offset=offset,
+            cluster_id=cluster_id,
         )
     ).parsed

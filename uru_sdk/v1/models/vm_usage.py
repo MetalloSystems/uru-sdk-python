@@ -22,37 +22,44 @@ class VMUsage:
     """
     Attributes:
         advice (SizingAdvice | Unset): An advisory resize for an oversized VM. Omitted when nothing is oversized.
+        at_cpu_limit (bool | Unset): True when the VM is running and spent the window at its CPU limit, so it may need
+            more CPU than the limit lets it use. See thresholds.at_cpu_limit_ratio. Such a VM is never idle or CPU-
+            oversized: its use shows its limit, not what it needs.
         coverage (float | Unset): The share of the window (0 to 1) the VM reported usage in. A VM created or started
             part-way through has less than 1.
-        cpu_ratio (UsageStat | Unset): Each summarize one measurement over the window as avg, p95 and max: the CPU time
-            used as a share of the VM's allocated vCPUs (0 to 1), the guest's memory in use (bytes), the bytes read plus
-            written per second over all disks, and the bytes received plus sent per second over all nics. Omitted with no
-            data. Memory also needs the guest's balloon driver to report it, and without it memory cannot be judged.
+        cpu_limit_mhz (int | Unset): The most CPU the whole VM may use now, in MHz of its node's CPU clock. Omitted for
+            a VM with no limit.
+        cpu_limit_ratio (UsageStat | Unset): The CPU time the VM cost its node, as a share of what its CPU limit lets it
+            use (0 to 1, where 1 is at the limit), summarized as avg, p95 and max. It is read against the limit and the node
+            the VM has now. Omitted without a limit, with a limit its vCPUs could not reach anyway, while its node has not
+            reported its CPU clock, or with no data.
+        cpu_ratio (UsageStat | Unset): The CPU time the VM cost its node, as a share of what its CPU limit lets it use
+            (0 to 1, where 1 is at the limit), summarized as avg, p95 and max. It is read against the limit and the node the
+            VM has now. Omitted without a limit, with a limit its vCPUs could not reach anyway, while its node has not
+            reported its CPU clock, or with no data.
         disk_allocated_bytes (float | Unset): The host storage the VM's disks take now, in bytes, over all disks.
             Omitted for disks the hypervisor cannot measure, such as network-backed ones.
         disk_capacity_bytes (float | Unset): The total size of the VM's disks as the guest sees it, in bytes. The space
             used inside the guest's file systems is not measured.
-        disk_io_bytes_per_second (UsageStat | Unset): Each summarize one measurement over the window as avg, p95 and
-            max: the CPU time used as a share of the VM's allocated vCPUs (0 to 1), the guest's memory in use (bytes), the
-            bytes read plus written per second over all disks, and the bytes received plus sent per second over all nics.
-            Omitted with no data. Memory also needs the guest's balloon driver to report it, and without it memory cannot be
-            judged.
+        disk_io_bytes_per_second (UsageStat | Unset): The CPU time the VM cost its node, as a share of what its CPU
+            limit lets it use (0 to 1, where 1 is at the limit), summarized as avg, p95 and max. It is read against the
+            limit and the node the VM has now. Omitted without a limit, with a limit its vCPUs could not reach anyway, while
+            its node has not reported its CPU clock, or with no data.
         idle (bool | Unset): True when the VM is running and used almost nothing over the window. See the idle_*
             thresholds.
         insufficient_data (bool | Unset): True when the VM reported in too little of the window (see
             thresholds.min_coverage) or not at all. No idle or oversized verdict is given then, and its figures, if any,
             should be read with care.
         memory_mb (int | Unset): The memory allocated to the VM, in MiB.
-        memory_used_bytes (UsageStat | Unset): Each summarize one measurement over the window as avg, p95 and max: the
-            CPU time used as a share of the VM's allocated vCPUs (0 to 1), the guest's memory in use (bytes), the bytes read
-            plus written per second over all disks, and the bytes received plus sent per second over all nics. Omitted with
-            no data. Memory also needs the guest's balloon driver to report it, and without it memory cannot be judged.
+        memory_used_bytes (UsageStat | Unset): The CPU time the VM cost its node, as a share of what its CPU limit lets
+            it use (0 to 1, where 1 is at the limit), summarized as avg, p95 and max. It is read against the limit and the
+            node the VM has now. Omitted without a limit, with a limit its vCPUs could not reach anyway, while its node has
+            not reported its CPU clock, or with no data.
         name (str | Unset): The VM's name.
-        network_bytes_per_second (UsageStat | Unset): Each summarize one measurement over the window as avg, p95 and
-            max: the CPU time used as a share of the VM's allocated vCPUs (0 to 1), the guest's memory in use (bytes), the
-            bytes read plus written per second over all disks, and the bytes received plus sent per second over all nics.
-            Omitted with no data. Memory also needs the guest's balloon driver to report it, and without it memory cannot be
-            judged.
+        network_bytes_per_second (UsageStat | Unset): The CPU time the VM cost its node, as a share of what its CPU
+            limit lets it use (0 to 1, where 1 is at the limit), summarized as avg, p95 and max. It is read against the
+            limit and the node the VM has now. Omitted without a limit, with a limit its vCPUs could not reach anyway, while
+            its node has not reported its CPU clock, or with no data.
         node_id (str | Unset): The UUID of the node the VM is placed on now.
         oversized_cpu (bool | Unset): True when the VM is running and its vCPUs are more than it needed. See
             thresholds.oversized_cpu_ratio.
@@ -64,7 +71,10 @@ class VMUsage:
     """
 
     advice: SizingAdvice | Unset = UNSET
+    at_cpu_limit: bool | Unset = UNSET
     coverage: float | Unset = UNSET
+    cpu_limit_mhz: int | Unset = UNSET
+    cpu_limit_ratio: UsageStat | Unset = UNSET
     cpu_ratio: UsageStat | Unset = UNSET
     disk_allocated_bytes: float | Unset = UNSET
     disk_capacity_bytes: float | Unset = UNSET
@@ -88,7 +98,15 @@ class VMUsage:
         if not isinstance(self.advice, Unset):
             advice = self.advice.to_dict()
 
+        at_cpu_limit = self.at_cpu_limit
+
         coverage = self.coverage
+
+        cpu_limit_mhz = self.cpu_limit_mhz
+
+        cpu_limit_ratio: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.cpu_limit_ratio, Unset):
+            cpu_limit_ratio = self.cpu_limit_ratio.to_dict()
 
         cpu_ratio: dict[str, Any] | Unset = UNSET
         if not isinstance(self.cpu_ratio, Unset):
@@ -137,8 +155,14 @@ class VMUsage:
         field_dict.update({})
         if advice is not UNSET:
             field_dict["advice"] = advice
+        if at_cpu_limit is not UNSET:
+            field_dict["at_cpu_limit"] = at_cpu_limit
         if coverage is not UNSET:
             field_dict["coverage"] = coverage
+        if cpu_limit_mhz is not UNSET:
+            field_dict["cpu_limit_mhz"] = cpu_limit_mhz
+        if cpu_limit_ratio is not UNSET:
+            field_dict["cpu_limit_ratio"] = cpu_limit_ratio
         if cpu_ratio is not UNSET:
             field_dict["cpu_ratio"] = cpu_ratio
         if disk_allocated_bytes is not UNSET:
@@ -187,7 +211,18 @@ class VMUsage:
         else:
             advice = SizingAdvice.from_dict(_advice)
 
+        at_cpu_limit = d.pop("at_cpu_limit", UNSET)
+
         coverage = d.pop("coverage", UNSET)
+
+        cpu_limit_mhz = d.pop("cpu_limit_mhz", UNSET)
+
+        _cpu_limit_ratio = d.pop("cpu_limit_ratio", UNSET)
+        cpu_limit_ratio: UsageStat | Unset
+        if isinstance(_cpu_limit_ratio, Unset):
+            cpu_limit_ratio = UNSET
+        else:
+            cpu_limit_ratio = UsageStat.from_dict(_cpu_limit_ratio)
 
         _cpu_ratio = d.pop("cpu_ratio", UNSET)
         cpu_ratio: UsageStat | Unset
@@ -248,7 +283,10 @@ class VMUsage:
 
         vm_usage = cls(
             advice=advice,
+            at_cpu_limit=at_cpu_limit,
             coverage=coverage,
+            cpu_limit_mhz=cpu_limit_mhz,
+            cpu_limit_ratio=cpu_limit_ratio,
             cpu_ratio=cpu_ratio,
             disk_allocated_bytes=disk_allocated_bytes,
             disk_capacity_bytes=disk_capacity_bytes,

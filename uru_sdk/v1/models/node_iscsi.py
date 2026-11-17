@@ -19,18 +19,24 @@ T = TypeVar("T", bound="NodeISCSI")
 class NodeISCSI:
     """
     Attributes:
+        error (str | Unset): Why the node's iSCSI failed as a whole, as it last reported: it could not read its sessions
+            (which are then the ones it last reported), or its last sync failed. Omitted when nothing is wrong.
         initiator_name (str | Unset): Iqn.2026-10.systems.metallo:uru:<node-id>, one per node and shared by both storage
             paths.
         node_id (str | Unset): The UUID of the node.
-        sessions (list[ISCSISession] | Unset): The node's iSCSI sessions as it last reported them.
+        sessions (list[ISCSISession] | Unset): The node's iSCSI sessions as it last reported them: each one it holds,
+            and each one it should hold and does not, in state not_logged_in.
     """
 
+    error: str | Unset = UNSET
     initiator_name: str | Unset = UNSET
     node_id: str | Unset = UNSET
     sessions: list[ISCSISession] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        error = self.error
+
         initiator_name = self.initiator_name
 
         node_id = self.node_id
@@ -45,6 +51,8 @@ class NodeISCSI:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if error is not UNSET:
+            field_dict["error"] = error
         if initiator_name is not UNSET:
             field_dict["initiator_name"] = initiator_name
         if node_id is not UNSET:
@@ -59,6 +67,8 @@ class NodeISCSI:
         from ..models.iscsi_session import ISCSISession
 
         d = dict(src_dict)
+        error = d.pop("error", UNSET)
+
         initiator_name = d.pop("initiator_name", UNSET)
 
         node_id = d.pop("node_id", UNSET)
@@ -73,6 +83,7 @@ class NodeISCSI:
                 sessions.append(sessions_item)
 
         node_iscsi = cls(
+            error=error,
             initiator_name=initiator_name,
             node_id=node_id,
             sessions=sessions,

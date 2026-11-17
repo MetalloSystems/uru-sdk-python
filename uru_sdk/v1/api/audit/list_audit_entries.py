@@ -1,5 +1,6 @@
 from http import HTTPStatus
 from typing import Any
+from uuid import UUID
 
 import httpx
 
@@ -19,6 +20,7 @@ def _get_kwargs(
     action: str | Unset = UNSET,
     limit: int | Unset = UNSET,
     cursor: str | Unset = UNSET,
+    cluster_id: UUID | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -36,6 +38,11 @@ def _get_kwargs(
     params["limit"] = limit
 
     params["cursor"] = cursor
+
+    json_cluster_id: str | Unset = UNSET
+    if not isinstance(cluster_id, Unset):
+        json_cluster_id = str(cluster_id)
+    params["cluster_id"] = json_cluster_id
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -55,6 +62,11 @@ def _parse_response(
         response_200 = AuditPageEnvelope.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = ErrorResponse.from_dict(response.json())
+
+        return response_400
 
     if response.status_code == 401:
         response_401 = ErrorResponse.from_dict(response.json())
@@ -103,6 +115,7 @@ def sync_detailed(
     action: str | Unset = UNSET,
     limit: int | Unset = UNSET,
     cursor: str | Unset = UNSET,
+    cluster_id: UUID | Unset = UNSET,
 ) -> Response[AuditPageEnvelope | ErrorResponse]:
     """List audit entries
 
@@ -117,6 +130,7 @@ def sync_detailed(
         action (str | Unset):
         limit (int | Unset):
         cursor (str | Unset):
+        cluster_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -134,6 +148,7 @@ def sync_detailed(
         action=action,
         limit=limit,
         cursor=cursor,
+        cluster_id=cluster_id,
     )
 
     response = client.get_httpx_client().request(
@@ -153,6 +168,7 @@ def sync(
     action: str | Unset = UNSET,
     limit: int | Unset = UNSET,
     cursor: str | Unset = UNSET,
+    cluster_id: UUID | Unset = UNSET,
 ) -> AuditPageEnvelope | ErrorResponse | None:
     """List audit entries
 
@@ -167,6 +183,7 @@ def sync(
         action (str | Unset):
         limit (int | Unset):
         cursor (str | Unset):
+        cluster_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -185,6 +202,7 @@ def sync(
         action=action,
         limit=limit,
         cursor=cursor,
+        cluster_id=cluster_id,
     ).parsed
 
 
@@ -198,6 +216,7 @@ async def asyncio_detailed(
     action: str | Unset = UNSET,
     limit: int | Unset = UNSET,
     cursor: str | Unset = UNSET,
+    cluster_id: UUID | Unset = UNSET,
 ) -> Response[AuditPageEnvelope | ErrorResponse]:
     """List audit entries
 
@@ -212,6 +231,7 @@ async def asyncio_detailed(
         action (str | Unset):
         limit (int | Unset):
         cursor (str | Unset):
+        cluster_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -229,6 +249,7 @@ async def asyncio_detailed(
         action=action,
         limit=limit,
         cursor=cursor,
+        cluster_id=cluster_id,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -246,6 +267,7 @@ async def asyncio(
     action: str | Unset = UNSET,
     limit: int | Unset = UNSET,
     cursor: str | Unset = UNSET,
+    cluster_id: UUID | Unset = UNSET,
 ) -> AuditPageEnvelope | ErrorResponse | None:
     """List audit entries
 
@@ -260,6 +282,7 @@ async def asyncio(
         action (str | Unset):
         limit (int | Unset):
         cursor (str | Unset):
+        cluster_id (UUID | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -279,5 +302,6 @@ async def asyncio(
             action=action,
             limit=limit,
             cursor=cursor,
+            cluster_id=cluster_id,
         )
     ).parsed

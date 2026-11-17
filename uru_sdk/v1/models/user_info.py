@@ -1,13 +1,17 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.user_info_source import UserInfoSource
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.password_link_state import PasswordLinkState
+
 
 T = TypeVar("T", bound="UserInfo")
 
@@ -26,6 +30,9 @@ class UserInfo:
         idp_name (str | Unset): That identity provider's name. Absent for a local user.
         label (str | Unset): The display name of the user's highest role, such as "Viewer", or "No access" while the
             user has no role binding.
+        mfa_enrolled (bool | Unset): True when the user has a second factor. Set in the user list only.
+        password_link (PasswordLinkState | Unset): The user's set-password link, absent when they have none and have set
+            a password. Set in the user list only.
         source (UserInfoSource | Unset): Where the user signs in: local for a password stored here, idp for an external
             identity provider.
         terms_version (str | Unset): The version of the terms of use the user accepted, empty until they accept.
@@ -40,6 +47,8 @@ class UserInfo:
     idp_id: str | Unset = UNSET
     idp_name: str | Unset = UNSET
     label: str | Unset = UNSET
+    mfa_enrolled: bool | Unset = UNSET
+    password_link: PasswordLinkState | Unset = UNSET
     source: UserInfoSource | Unset = UNSET
     terms_version: str | Unset = UNSET
     username: str | Unset = UNSET
@@ -61,6 +70,12 @@ class UserInfo:
         idp_name = self.idp_name
 
         label = self.label
+
+        mfa_enrolled = self.mfa_enrolled
+
+        password_link: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.password_link, Unset):
+            password_link = self.password_link.to_dict()
 
         source: str | Unset = UNSET
         if not isinstance(self.source, Unset):
@@ -89,6 +104,10 @@ class UserInfo:
             field_dict["idp_name"] = idp_name
         if label is not UNSET:
             field_dict["label"] = label
+        if mfa_enrolled is not UNSET:
+            field_dict["mfa_enrolled"] = mfa_enrolled
+        if password_link is not UNSET:
+            field_dict["password_link"] = password_link
         if source is not UNSET:
             field_dict["source"] = source
         if terms_version is not UNSET:
@@ -100,6 +119,8 @@ class UserInfo:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.password_link_state import PasswordLinkState
+
         d = dict(src_dict)
         active = d.pop("active", UNSET)
 
@@ -116,6 +137,15 @@ class UserInfo:
         idp_name = d.pop("idp_name", UNSET)
 
         label = d.pop("label", UNSET)
+
+        mfa_enrolled = d.pop("mfa_enrolled", UNSET)
+
+        _password_link = d.pop("password_link", UNSET)
+        password_link: PasswordLinkState | Unset
+        if isinstance(_password_link, Unset):
+            password_link = UNSET
+        else:
+            password_link = PasswordLinkState.from_dict(_password_link)
 
         _source = d.pop("source", UNSET)
         source: UserInfoSource | Unset
@@ -137,6 +167,8 @@ class UserInfo:
             idp_id=idp_id,
             idp_name=idp_name,
             label=label,
+            mfa_enrolled=mfa_enrolled,
+            password_link=password_link,
             source=source,
             terms_version=terms_version,
             username=username,

@@ -33,11 +33,6 @@ def _parse_response(
 
         return response_401
 
-    if response.status_code == 403:
-        response_403 = ErrorResponse.from_dict(response.json())
-
-        return response_403
-
     if response.status_code == 500:
         response_500 = ErrorResponse.from_dict(response.json())
 
@@ -66,6 +61,9 @@ def sync_detailed(
 ) -> Response[ClusterListEnvelope | ErrorResponse]:
     """List clusters
 
+     The clusters the caller may read, and with access path, its id and name alone, each cluster it may
+    not read that holds something it reads.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -89,6 +87,9 @@ def sync(
 ) -> ClusterListEnvelope | ErrorResponse | None:
     """List clusters
 
+     The clusters the caller may read, and with access path, its id and name alone, each cluster it may
+    not read that holds something it reads.
+
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
@@ -107,6 +108,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
 ) -> Response[ClusterListEnvelope | ErrorResponse]:
     """List clusters
+
+     The clusters the caller may read, and with access path, its id and name alone, each cluster it may
+    not read that holds something it reads.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -128,6 +132,9 @@ async def asyncio(
     client: AuthenticatedClient,
 ) -> ClusterListEnvelope | ErrorResponse | None:
     """List clusters
+
+     The clusters the caller may read, and with access path, its id and name alone, each cluster it may
+    not read that holds something it reads.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

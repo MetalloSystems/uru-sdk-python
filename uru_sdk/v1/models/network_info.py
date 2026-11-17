@@ -10,6 +10,7 @@ from ..models.network_info_kind import NetworkInfoKind
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.cluster_uplink import ClusterUplink
     from ..models.network_outbound import NetworkOutbound
 
 
@@ -25,7 +26,12 @@ class NetworkInfo:
         built_in (bool | Unset): True for the seeded Management network: it cannot be deleted.
         cidr (str | Unset): The network's IPv4 subnet, for example "10.0.0.0/24". Empty when the network has no managed
             subnet.
-        cluster_id (str | Unset): The cluster this network belongs to.
+        cluster_id (str | Unset): Deprecated, read cluster_ids instead. One cluster of cluster_ids: the network's
+            primary cluster when the caller can read it, else the first of cluster_ids.
+        cluster_ids (list[str] | Unset): The clusters the network is available in that the caller can read. Its VMs run
+            in any of them. Empty for the built-in Management network, which is in every cluster.
+        cluster_uplinks (list[ClusterUplink] | Unset): For a "vlan" network, the uplink it rides in each cluster of
+            cluster_ids.
         dhcp_enabled (bool | Unset): True when the network hands out addresses to its vms through DHCP.
         dhcp_guard (bool | Unset): On an overlay network, drops every DHCP server reply a VM on it sends, so only the
             network's own DHCP answers its vms.
@@ -43,23 +49,28 @@ class NetworkInfo:
         mtu (int | Unset): The MTU vms on this network see, handed out through DHCP (1280-9000, default 1500). An
             overlay network needs an underlay of at least MTU+58 on every node; see Node.underlay_warning.
         name (str | Unset): The network's display name.
+        other_cluster_count (int | Unset): How many more clusters the network is available in, which the caller cannot
+            read and are not named.
         outbound (NetworkOutbound | Unset): How traffic from vms on this network leaves it: path says which way, and the
             rest is set only when path is "router": router is the router the network is attached to, external_network that
             router's external gateway network, external_ip its address there, and snat whether it rewrites the vms'
             addresses to external_ip.
         router_id (str | Unset): The router this network is attached to (a network has at most one); omitted when
             unrouted.
-        uplink_id (str | Unset): Set only for a "vlan" network.
+        uplink_id (str | Unset): Set only for a "vlan" network: the uplink it rides in its cluster_id. cluster_uplinks
+            has the uplink of every cluster.
         uplink_name (str | Unset): The name of the uplink in uplink_id, for display. Set only for a "vlan" network.
         uuid (str | Unset): The network's id.
         vlan_id (int | Unset): Set only for a "vlan" network; omitted (untagged) otherwise.
-        vm_count (int | Unset): The number of VM nics on this network.
+        vm_count (int | Unset): The number of VM nics on this network that belong to vms the caller reads.
     """
 
     bridge_name: str | Unset = UNSET
     built_in: bool | Unset = UNSET
     cidr: str | Unset = UNSET
     cluster_id: str | Unset = UNSET
+    cluster_ids: list[str] | Unset = UNSET
+    cluster_uplinks: list[ClusterUplink] | Unset = UNSET
     dhcp_enabled: bool | Unset = UNSET
     dhcp_guard: bool | Unset = UNSET
     dns_servers: list[str] | Unset = UNSET
@@ -70,6 +81,7 @@ class NetworkInfo:
     kind: NetworkInfoKind | Unset = UNSET
     mtu: int | Unset = UNSET
     name: str | Unset = UNSET
+    other_cluster_count: int | Unset = UNSET
     outbound: NetworkOutbound | Unset = UNSET
     router_id: str | Unset = UNSET
     uplink_id: str | Unset = UNSET
@@ -87,6 +99,17 @@ class NetworkInfo:
         cidr = self.cidr
 
         cluster_id = self.cluster_id
+
+        cluster_ids: list[str] | Unset = UNSET
+        if not isinstance(self.cluster_ids, Unset):
+            cluster_ids = self.cluster_ids
+
+        cluster_uplinks: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.cluster_uplinks, Unset):
+            cluster_uplinks = []
+            for cluster_uplinks_item_data in self.cluster_uplinks:
+                cluster_uplinks_item = cluster_uplinks_item_data.to_dict()
+                cluster_uplinks.append(cluster_uplinks_item)
 
         dhcp_enabled = self.dhcp_enabled
 
@@ -111,6 +134,8 @@ class NetworkInfo:
         mtu = self.mtu
 
         name = self.name
+
+        other_cluster_count = self.other_cluster_count
 
         outbound: dict[str, Any] | Unset = UNSET
         if not isinstance(self.outbound, Unset):
@@ -139,6 +164,10 @@ class NetworkInfo:
             field_dict["cidr"] = cidr
         if cluster_id is not UNSET:
             field_dict["cluster_id"] = cluster_id
+        if cluster_ids is not UNSET:
+            field_dict["cluster_ids"] = cluster_ids
+        if cluster_uplinks is not UNSET:
+            field_dict["cluster_uplinks"] = cluster_uplinks
         if dhcp_enabled is not UNSET:
             field_dict["dhcp_enabled"] = dhcp_enabled
         if dhcp_guard is not UNSET:
@@ -159,6 +188,8 @@ class NetworkInfo:
             field_dict["mtu"] = mtu
         if name is not UNSET:
             field_dict["name"] = name
+        if other_cluster_count is not UNSET:
+            field_dict["other_cluster_count"] = other_cluster_count
         if outbound is not UNSET:
             field_dict["outbound"] = outbound
         if router_id is not UNSET:
@@ -178,6 +209,7 @@ class NetworkInfo:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.cluster_uplink import ClusterUplink
         from ..models.network_outbound import NetworkOutbound
 
         d = dict(src_dict)
@@ -188,6 +220,17 @@ class NetworkInfo:
         cidr = d.pop("cidr", UNSET)
 
         cluster_id = d.pop("cluster_id", UNSET)
+
+        cluster_ids = cast(list[str], d.pop("cluster_ids", UNSET))
+
+        _cluster_uplinks = d.pop("cluster_uplinks", UNSET)
+        cluster_uplinks: list[ClusterUplink] | Unset = UNSET
+        if _cluster_uplinks is not UNSET:
+            cluster_uplinks = []
+            for cluster_uplinks_item_data in _cluster_uplinks:
+                cluster_uplinks_item = ClusterUplink.from_dict(cluster_uplinks_item_data)
+
+                cluster_uplinks.append(cluster_uplinks_item)
 
         dhcp_enabled = d.pop("dhcp_enabled", UNSET)
 
@@ -214,6 +257,8 @@ class NetworkInfo:
 
         name = d.pop("name", UNSET)
 
+        other_cluster_count = d.pop("other_cluster_count", UNSET)
+
         _outbound = d.pop("outbound", UNSET)
         outbound: NetworkOutbound | Unset
         if isinstance(_outbound, Unset):
@@ -238,6 +283,8 @@ class NetworkInfo:
             built_in=built_in,
             cidr=cidr,
             cluster_id=cluster_id,
+            cluster_ids=cluster_ids,
+            cluster_uplinks=cluster_uplinks,
             dhcp_enabled=dhcp_enabled,
             dhcp_guard=dhcp_guard,
             dns_servers=dns_servers,
@@ -248,6 +295,7 @@ class NetworkInfo:
             kind=kind,
             mtu=mtu,
             name=name,
+            other_cluster_count=other_cluster_count,
             outbound=outbound,
             router_id=router_id,
             uplink_id=uplink_id,

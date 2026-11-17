@@ -22,6 +22,9 @@ T = TypeVar("T", bound="Task")
 class Task:
     """
     Attributes:
+        cluster_id (None | str | Unset): The cluster the task was created in, which it keeps once its VM, node or
+            datastore is deleted. For a datastore in several clusters it is the datastore's primary cluster. Null for a task
+            in no cluster, such as a detached backup's.
         created_at (str | Unset): When the task was queued.
         datastore_id (None | str | Unset): The datastore a datastore task acts on. Null otherwise.
         dest_node_id (None | str | Unset): The destination node of a migration. Null otherwise.
@@ -45,6 +48,7 @@ class Task:
         vm_id (None | str | Unset): The VM the task acts on. Null for a task on no VM.
     """
 
+    cluster_id: None | str | Unset = UNSET
     created_at: str | Unset = UNSET
     datastore_id: None | str | Unset = UNSET
     dest_node_id: None | str | Unset = UNSET
@@ -66,6 +70,12 @@ class Task:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.task_result_type_0 import TaskResultType0
+
+        cluster_id: None | str | Unset
+        if isinstance(self.cluster_id, Unset):
+            cluster_id = UNSET
+        else:
+            cluster_id = self.cluster_id
 
         created_at = self.created_at
 
@@ -140,6 +150,8 @@ class Task:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if cluster_id is not UNSET:
+            field_dict["cluster_id"] = cluster_id
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
         if datastore_id is not UNSET:
@@ -182,6 +194,16 @@ class Task:
         from ..models.task_result_type_0 import TaskResultType0
 
         d = dict(src_dict)
+
+        def _parse_cluster_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        cluster_id = _parse_cluster_id(d.pop("cluster_id", UNSET))
+
         created_at = d.pop("created_at", UNSET)
 
         def _parse_datastore_id(data: object) -> None | str | Unset:
@@ -289,6 +311,7 @@ class Task:
         vm_id = _parse_vm_id(d.pop("vm_id", UNSET))
 
         task = cls(
+            cluster_id=cluster_id,
             created_at=created_at,
             datastore_id=datastore_id,
             dest_node_id=dest_node_id,

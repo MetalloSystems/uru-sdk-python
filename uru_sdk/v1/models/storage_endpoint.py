@@ -21,6 +21,8 @@ class StorageEndpoint:
     """
     Attributes:
         access_key_id (str | Unset): The access key id, empty in web_identity mode.
+        backups (int | Unset): How many backups are on the endpoint. While any are, the endpoint cannot be deleted, and
+            changing its URL or bucket leaves them where restore and delete no longer look.
         bucket (str | Unset): The bucket on the store.
         ca_bundle (str | Unset): PEM certificates trusted on top of the system roots, for a store whose certificate a
             private CA signed. Empty when none.
@@ -46,6 +48,7 @@ class StorageEndpoint:
     """
 
     access_key_id: str | Unset = UNSET
+    backups: int | Unset = UNSET
     bucket: str | Unset = UNSET
     ca_bundle: str | Unset = UNSET
     created_at: str | Unset = UNSET
@@ -64,6 +67,8 @@ class StorageEndpoint:
 
     def to_dict(self) -> dict[str, Any]:
         access_key_id = self.access_key_id
+
+        backups = self.backups
 
         bucket = self.bucket
 
@@ -102,6 +107,8 @@ class StorageEndpoint:
         field_dict.update({})
         if access_key_id is not UNSET:
             field_dict["access_key_id"] = access_key_id
+        if backups is not UNSET:
+            field_dict["backups"] = backups
         if bucket is not UNSET:
             field_dict["bucket"] = bucket
         if ca_bundle is not UNSET:
@@ -139,6 +146,8 @@ class StorageEndpoint:
 
         d = dict(src_dict)
         access_key_id = d.pop("access_key_id", UNSET)
+
+        backups = d.pop("backups", UNSET)
 
         bucket = d.pop("bucket", UNSET)
 
@@ -180,6 +189,7 @@ class StorageEndpoint:
 
         storage_endpoint = cls(
             access_key_id=access_key_id,
+            backups=backups,
             bucket=bucket,
             ca_bundle=ca_bundle,
             created_at=created_at,

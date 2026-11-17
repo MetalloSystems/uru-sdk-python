@@ -14,16 +14,12 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     resource_type: str,
-    cluster_id: UUID,
     parent_id: UUID | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
     params["resource_type"] = resource_type
-
-    json_cluster_id = str(cluster_id)
-    params["cluster_id"] = json_cluster_id
 
     json_parent_id: str | Unset = UNSET
     if not isinstance(parent_id, Unset):
@@ -90,14 +86,12 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     resource_type: str,
-    cluster_id: UUID,
     parent_id: UUID | Unset = UNSET,
 ) -> Response[ErrorResponse | FolderListEnvelope]:
     """List folders
 
     Args:
         resource_type (str):
-        cluster_id (UUID):
         parent_id (UUID | Unset):
 
     Raises:
@@ -110,7 +104,6 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         resource_type=resource_type,
-        cluster_id=cluster_id,
         parent_id=parent_id,
     )
 
@@ -125,14 +118,12 @@ def sync(
     *,
     client: AuthenticatedClient,
     resource_type: str,
-    cluster_id: UUID,
     parent_id: UUID | Unset = UNSET,
 ) -> ErrorResponse | FolderListEnvelope | None:
     """List folders
 
     Args:
         resource_type (str):
-        cluster_id (UUID):
         parent_id (UUID | Unset):
 
     Raises:
@@ -146,7 +137,6 @@ def sync(
     return sync_detailed(
         client=client,
         resource_type=resource_type,
-        cluster_id=cluster_id,
         parent_id=parent_id,
     ).parsed
 
@@ -155,14 +145,12 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     resource_type: str,
-    cluster_id: UUID,
     parent_id: UUID | Unset = UNSET,
 ) -> Response[ErrorResponse | FolderListEnvelope]:
     """List folders
 
     Args:
         resource_type (str):
-        cluster_id (UUID):
         parent_id (UUID | Unset):
 
     Raises:
@@ -175,7 +163,6 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         resource_type=resource_type,
-        cluster_id=cluster_id,
         parent_id=parent_id,
     )
 
@@ -188,14 +175,12 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     resource_type: str,
-    cluster_id: UUID,
     parent_id: UUID | Unset = UNSET,
 ) -> ErrorResponse | FolderListEnvelope | None:
     """List folders
 
     Args:
         resource_type (str):
-        cluster_id (UUID):
         parent_id (UUID | Unset):
 
     Raises:
@@ -210,7 +195,6 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             resource_type=resource_type,
-            cluster_id=cluster_id,
             parent_id=parent_id,
         )
     ).parsed

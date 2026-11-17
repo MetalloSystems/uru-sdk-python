@@ -92,6 +92,10 @@ def sync_detailed(
 ) -> Response[ErrorResponse | UserEnvelope]:
     """Create user
 
+     The user has no password and cannot sign in until they choose one through a set-password link: issue
+    it with POST /users/{id}/password-link and hand it to them. Nobody else chooses their password, so a
+    request carrying one is refused (422).
+
     Args:
         body (CreateUserBody):
 
@@ -121,6 +125,10 @@ def sync(
 ) -> ErrorResponse | UserEnvelope | None:
     """Create user
 
+     The user has no password and cannot sign in until they choose one through a set-password link: issue
+    it with POST /users/{id}/password-link and hand it to them. Nobody else chooses their password, so a
+    request carrying one is refused (422).
+
     Args:
         body (CreateUserBody):
 
@@ -144,6 +152,10 @@ async def asyncio_detailed(
     body: CreateUserBody,
 ) -> Response[ErrorResponse | UserEnvelope]:
     """Create user
+
+     The user has no password and cannot sign in until they choose one through a set-password link: issue
+    it with POST /users/{id}/password-link and hand it to them. Nobody else chooses their password, so a
+    request carrying one is refused (422).
 
     Args:
         body (CreateUserBody):
@@ -171,6 +183,10 @@ async def asyncio(
     body: CreateUserBody,
 ) -> ErrorResponse | UserEnvelope | None:
     """Create user
+
+     The user has no password and cannot sign in until they choose one through a set-password link: issue
+    it with POST /users/{id}/password-link and hand it to them. Nobody else chooses their password, so a
+    request carrying one is refused (422).
 
     Args:
         body (CreateUserBody):

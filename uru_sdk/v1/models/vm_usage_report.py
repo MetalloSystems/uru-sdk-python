@@ -20,6 +20,7 @@ T = TypeVar("T", bound="VMUsageReport")
 class VMUsageReport:
     """
     Attributes:
+        at_cpu_limit_vms (int | Unset): How many of the vms the caller may see spent the window at their CPU limit.
         cluster_id (str | Unset): The UUID of the cluster the report covers.
         end (str | Unset): The end of the window.
         idle_vms (int | Unset): How many of the vms the caller may see are idle.
@@ -35,6 +36,7 @@ class VMUsageReport:
             VM with no data for that resource comes last.
     """
 
+    at_cpu_limit_vms: int | Unset = UNSET
     cluster_id: str | Unset = UNSET
     end: str | Unset = UNSET
     idle_vms: int | Unset = UNSET
@@ -49,6 +51,8 @@ class VMUsageReport:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        at_cpu_limit_vms = self.at_cpu_limit_vms
+
         cluster_id = self.cluster_id
 
         end = self.end
@@ -81,6 +85,8 @@ class VMUsageReport:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if at_cpu_limit_vms is not UNSET:
+            field_dict["at_cpu_limit_vms"] = at_cpu_limit_vms
         if cluster_id is not UNSET:
             field_dict["cluster_id"] = cluster_id
         if end is not UNSET:
@@ -112,6 +118,8 @@ class VMUsageReport:
         from ..models.vm_usage import VMUsage
 
         d = dict(src_dict)
+        at_cpu_limit_vms = d.pop("at_cpu_limit_vms", UNSET)
+
         cluster_id = d.pop("cluster_id", UNSET)
 
         end = d.pop("end", UNSET)
@@ -147,6 +155,7 @@ class VMUsageReport:
                 vms.append(vms_item)
 
         vm_usage_report = cls(
+            at_cpu_limit_vms=at_cpu_limit_vms,
             cluster_id=cluster_id,
             end=end,
             idle_vms=idle_vms,

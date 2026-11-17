@@ -26,6 +26,9 @@ class LicenseInfo:
         eval_ (bool | Unset): Marks an evaluation license.
         expires_at (str | Unset): Omitted for a license that never expires.
         features (list[str] | Unset): The extra feature flags this license enables.
+        installation_id (str | Unset): This deployment's id, the installation a license key is allocated to in the
+            Metallo Customer Portal. A key allocated to another installation does not install. Present with or without a key
+            installed.
         license_id (str | Unset): The license's own ID. Absent when no license is installed.
         limits (LicenseInfoLimits | Unset): Maps a capacity metric (e.g. "sockets", "vms") to its licensed maximum.
             Enforced: sockets at node enrollment, vms at VM creation.
@@ -44,6 +47,7 @@ class LicenseInfo:
     eval_: bool | Unset = UNSET
     expires_at: str | Unset = UNSET
     features: list[str] | Unset = UNSET
+    installation_id: str | Unset = UNSET
     license_id: str | Unset = UNSET
     limits: LicenseInfoLimits | Unset = UNSET
     revoked_at: str | Unset = UNSET
@@ -64,6 +68,8 @@ class LicenseInfo:
         features: list[str] | Unset = UNSET
         if not isinstance(self.features, Unset):
             features = self.features
+
+        installation_id = self.installation_id
 
         license_id = self.license_id
 
@@ -96,6 +102,8 @@ class LicenseInfo:
             field_dict["expires_at"] = expires_at
         if features is not UNSET:
             field_dict["features"] = features
+        if installation_id is not UNSET:
+            field_dict["installation_id"] = installation_id
         if license_id is not UNSET:
             field_dict["license_id"] = license_id
         if limits is not UNSET:
@@ -126,6 +134,8 @@ class LicenseInfo:
         expires_at = d.pop("expires_at", UNSET)
 
         features = cast(list[str], d.pop("features", UNSET))
+
+        installation_id = d.pop("installation_id", UNSET)
 
         license_id = d.pop("license_id", UNSET)
 
@@ -160,6 +170,7 @@ class LicenseInfo:
             eval_=eval_,
             expires_at=expires_at,
             features=features,
+            installation_id=installation_id,
             license_id=license_id,
             limits=limits,
             revoked_at=revoked_at,

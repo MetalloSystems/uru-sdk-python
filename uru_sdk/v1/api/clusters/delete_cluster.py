@@ -91,7 +91,9 @@ def sync_detailed(
      Fleet scope only, regardless of any cluster-scoped cluster.manage binding. Refused with 409 while
     the cluster still holds nodes, networks, routers, uplinks, datastores, folders or reserved IPs,
     naming one kind that is still there (removing it and retrying may surface another); while it is the
-    deployment's only cluster; and for the cluster this control process started with.
+    deployment's only cluster; and for the cluster this control process started with. The gateways of
+    routers that have left the cluster are taken down first, and a gateway the SDN does not let go
+    refuses the delete with 409 naming its router.
 
     Args:
         id (UUID):
@@ -125,7 +127,9 @@ def sync(
      Fleet scope only, regardless of any cluster-scoped cluster.manage binding. Refused with 409 while
     the cluster still holds nodes, networks, routers, uplinks, datastores, folders or reserved IPs,
     naming one kind that is still there (removing it and retrying may surface another); while it is the
-    deployment's only cluster; and for the cluster this control process started with.
+    deployment's only cluster; and for the cluster this control process started with. The gateways of
+    routers that have left the cluster are taken down first, and a gateway the SDN does not let go
+    refuses the delete with 409 naming its router.
 
     Args:
         id (UUID):
@@ -154,7 +158,9 @@ async def asyncio_detailed(
      Fleet scope only, regardless of any cluster-scoped cluster.manage binding. Refused with 409 while
     the cluster still holds nodes, networks, routers, uplinks, datastores, folders or reserved IPs,
     naming one kind that is still there (removing it and retrying may surface another); while it is the
-    deployment's only cluster; and for the cluster this control process started with.
+    deployment's only cluster; and for the cluster this control process started with. The gateways of
+    routers that have left the cluster are taken down first, and a gateway the SDN does not let go
+    refuses the delete with 409 naming its router.
 
     Args:
         id (UUID):
@@ -186,7 +192,9 @@ async def asyncio(
      Fleet scope only, regardless of any cluster-scoped cluster.manage binding. Refused with 409 while
     the cluster still holds nodes, networks, routers, uplinks, datastores, folders or reserved IPs,
     naming one kind that is still there (removing it and retrying may surface another); while it is the
-    deployment's only cluster; and for the cluster this control process started with.
+    deployment's only cluster; and for the cluster this control process started with. The gateways of
+    routers that have left the cluster are taken down first, and a gateway the SDN does not let go
+    refuses the delete with 409 naming its router.
 
     Args:
         id (UUID):

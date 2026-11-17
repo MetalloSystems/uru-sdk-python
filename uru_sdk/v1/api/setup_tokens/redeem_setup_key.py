@@ -109,8 +109,10 @@ def sync_detailed(
      Unauthenticated: the setup key in the body is the credential, and what a node's console or an
     unattended install sends. Answers what the node needs to join: the addresses of the message bus and
     the network controller and, when csr is sent and the deployment has a certificate authority, the
-    signed node certificate and the CA to trust. A key that cannot enroll the node answers 401. Wrong
-    keys spend from one shared budget, answering 429 when it is empty.
+    signed node certificate and the CA to trust. A control plane that carries nodes over WireGuard
+    enrolls only a node that sends csr and wg_public_key, and answers with the node's tunnel. A key that
+    cannot enroll the node answers 401. Wrong keys spend from one shared budget, answering 429 when it
+    is empty.
 
     Args:
         body (RedeemSetupKeyBodyType0 | RedeemSetupTokenBody):
@@ -144,8 +146,10 @@ def sync(
      Unauthenticated: the setup key in the body is the credential, and what a node's console or an
     unattended install sends. Answers what the node needs to join: the addresses of the message bus and
     the network controller and, when csr is sent and the deployment has a certificate authority, the
-    signed node certificate and the CA to trust. A key that cannot enroll the node answers 401. Wrong
-    keys spend from one shared budget, answering 429 when it is empty.
+    signed node certificate and the CA to trust. A control plane that carries nodes over WireGuard
+    enrolls only a node that sends csr and wg_public_key, and answers with the node's tunnel. A key that
+    cannot enroll the node answers 401. Wrong keys spend from one shared budget, answering 429 when it
+    is empty.
 
     Args:
         body (RedeemSetupKeyBodyType0 | RedeemSetupTokenBody):
@@ -174,8 +178,10 @@ async def asyncio_detailed(
      Unauthenticated: the setup key in the body is the credential, and what a node's console or an
     unattended install sends. Answers what the node needs to join: the addresses of the message bus and
     the network controller and, when csr is sent and the deployment has a certificate authority, the
-    signed node certificate and the CA to trust. A key that cannot enroll the node answers 401. Wrong
-    keys spend from one shared budget, answering 429 when it is empty.
+    signed node certificate and the CA to trust. A control plane that carries nodes over WireGuard
+    enrolls only a node that sends csr and wg_public_key, and answers with the node's tunnel. A key that
+    cannot enroll the node answers 401. Wrong keys spend from one shared budget, answering 429 when it
+    is empty.
 
     Args:
         body (RedeemSetupKeyBodyType0 | RedeemSetupTokenBody):
@@ -207,8 +213,10 @@ async def asyncio(
      Unauthenticated: the setup key in the body is the credential, and what a node's console or an
     unattended install sends. Answers what the node needs to join: the addresses of the message bus and
     the network controller and, when csr is sent and the deployment has a certificate authority, the
-    signed node certificate and the CA to trust. A key that cannot enroll the node answers 401. Wrong
-    keys spend from one shared budget, answering 429 when it is empty.
+    signed node certificate and the CA to trust. A control plane that carries nodes over WireGuard
+    enrolls only a node that sends csr and wg_public_key, and answers with the node's tunnel. A key that
+    cannot enroll the node answers 401. Wrong keys spend from one shared budget, answering 429 when it
+    is empty.
 
     Args:
         body (RedeemSetupKeyBodyType0 | RedeemSetupTokenBody):

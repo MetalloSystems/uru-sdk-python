@@ -28,9 +28,15 @@ class CreateVMRequest:
         cluster_id (str | Unset): Places the VM in that cluster. Empty is the cluster of its NICs' networks, else the
             deployment's only cluster: with two or more clusters, a VM on no network but Management (which is in every
             cluster), or on none at all, must name one (422).
+        cpu_limit_mhz (int | Unset): The most CPU the whole VM may use, in MHz of its node's CPU clock, shared by all
+            its vCPUs: 4 vCPUs limited to 3000 MHz use at most 3 GHz between them. It counts all the CPU the VM costs its
+            node, disk and network work included, and holds on a node of another clock too. 0 or omitted is no limit, else
+            at least 100 (422).
         disks (list[DiskInput] | Unset): The VM's disks and CD-ROM drives. To add a new empty disk use type volume with
             size_gb and datastore_id. An ISO is a cdrom disk with datastore_id and source.
         efi (bool | Unset): Boots the VM with UEFI firmware instead of BIOS. A UEFI VM has no ide bus. Omitted is off.
+        folder_id (str | Unset): Files the VM in that VM folder, which needs vm.create there. Omitted, it is filed in
+            none.
         ha_restart_priority (CreateVMRequestHaRestartPriority | Unset): The VM's HA restart priority; empty is
             cluster_default.
         hotplug (bool | Unset): Turns on CPU and memory hot-plug: the VM can then grow its vCPUs and memory while it
@@ -50,8 +56,10 @@ class CreateVMRequest:
     name: str
     vcpus: int
     cluster_id: str | Unset = UNSET
+    cpu_limit_mhz: int | Unset = UNSET
     disks: list[DiskInput] | Unset = UNSET
     efi: bool | Unset = UNSET
+    folder_id: str | Unset = UNSET
     ha_restart_priority: CreateVMRequestHaRestartPriority | Unset = UNSET
     hotplug: bool | Unset = UNSET
     interfaces: list[IfaceInput] | Unset = UNSET
@@ -70,6 +78,8 @@ class CreateVMRequest:
 
         cluster_id = self.cluster_id
 
+        cpu_limit_mhz = self.cpu_limit_mhz
+
         disks: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.disks, Unset):
             disks = []
@@ -78,6 +88,8 @@ class CreateVMRequest:
                 disks.append(disks_item)
 
         efi = self.efi
+
+        folder_id = self.folder_id
 
         ha_restart_priority: str | Unset = UNSET
         if not isinstance(self.ha_restart_priority, Unset):
@@ -113,10 +125,14 @@ class CreateVMRequest:
         )
         if cluster_id is not UNSET:
             field_dict["cluster_id"] = cluster_id
+        if cpu_limit_mhz is not UNSET:
+            field_dict["cpu_limit_mhz"] = cpu_limit_mhz
         if disks is not UNSET:
             field_dict["disks"] = disks
         if efi is not UNSET:
             field_dict["efi"] = efi
+        if folder_id is not UNSET:
+            field_dict["folder_id"] = folder_id
         if ha_restart_priority is not UNSET:
             field_dict["ha_restart_priority"] = ha_restart_priority
         if hotplug is not UNSET:
@@ -148,6 +164,8 @@ class CreateVMRequest:
 
         cluster_id = d.pop("cluster_id", UNSET)
 
+        cpu_limit_mhz = d.pop("cpu_limit_mhz", UNSET)
+
         _disks = d.pop("disks", UNSET)
         disks: list[DiskInput] | Unset = UNSET
         if _disks is not UNSET:
@@ -158,6 +176,8 @@ class CreateVMRequest:
                 disks.append(disks_item)
 
         efi = d.pop("efi", UNSET)
+
+        folder_id = d.pop("folder_id", UNSET)
 
         _ha_restart_priority = d.pop("ha_restart_priority", UNSET)
         ha_restart_priority: CreateVMRequestHaRestartPriority | Unset
@@ -195,8 +215,10 @@ class CreateVMRequest:
             name=name,
             vcpus=vcpus,
             cluster_id=cluster_id,
+            cpu_limit_mhz=cpu_limit_mhz,
             disks=disks,
             efi=efi,
+            folder_id=folder_id,
             ha_restart_priority=ha_restart_priority,
             hotplug=hotplug,
             interfaces=interfaces,

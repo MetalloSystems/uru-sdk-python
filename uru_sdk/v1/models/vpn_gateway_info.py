@@ -22,7 +22,8 @@ class VPNGatewayInfo:
             while that runs, upgrade_error when the last attempt failed); otherwise a restart of the appliance picks it up.
         auto_upgrade (bool | Unset): Whether the appliance is live-patched to a newer build without a restart. On by
             default.
-        cluster_id (str | Unset): The UUID of the cluster the router, and so the gateway, is in.
+        cluster_id (str | Unset): The UUID of the cluster the appliance runs in, one of the router's. Empty for a caller
+            who cannot read that cluster.
         created_at (str | Unset): When the gateway was enabled.
         external_network_id (str | Unset): The UUID of the external network the appliance's public address is on.
         external_network_name (str | Unset): The name of that network.

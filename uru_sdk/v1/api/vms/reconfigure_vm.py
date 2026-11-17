@@ -114,12 +114,13 @@ def sync_detailed(
 
      A running VM takes the change live: with hotplug on, vCPUs and memory raised up to what its node
     has, the VM record's max_vcpus and max_memory_mb (memory in steps of 128 MiB, as far as its node has
-    room); NICs and virtio/scsi disks added or removed; a disk grown; a CD-ROM's ISO changed or ejected.
-    On a running VM anything else is a 409: lowering vCPUs or memory, raising them without hotplug or
-    past its node; changing efi, tpm, secure_boot, video_model, nested_virtualization, hotplug or a
-    NIC's model; adding or removing a sata/ide disk or a CD-ROM drive. A setting left out (efi, tpm,
-    secure_boot, nested_virtualization, hotplug, video_model) keeps the VM's current value; send false
-    to turn one off. disks is the VM's whole disk set. A disk sent with the serial, type and datastore
+    room); NICs and virtio/scsi disks added or removed; a disk grown; a CD-ROM's ISO changed or ejected;
+    cpu_limit_mhz set or cleared. On a running VM anything else is a 409: lowering vCPUs or memory,
+    raising them without hotplug or past its node; changing efi, tpm, secure_boot, video_model,
+    nested_virtualization, hotplug or a NIC's model; adding or removing a sata/ide disk or a CD-ROM
+    drive. A setting left out (efi, tpm, secure_boot, nested_virtualization, hotplug, video_model,
+    cpu_limit_mhz) keeps the VM's current value; send false to turn one off, or a cpu_limit_mhz of 0 to
+    remove the limit. disks is the VM's whole disk set. A disk sent with the serial, type and datastore
     it has is kept, and a kept disk's datastore or type cannot change (422). A larger size_gb grows a
     volume disk, and 0 or none keeps its size. A disk never shrinks and only a volume disk grows (422),
     and none grows while the VM has snapshots (409). A new disk or ISO, or a grown disk, must be on a
@@ -163,12 +164,13 @@ def sync(
 
      A running VM takes the change live: with hotplug on, vCPUs and memory raised up to what its node
     has, the VM record's max_vcpus and max_memory_mb (memory in steps of 128 MiB, as far as its node has
-    room); NICs and virtio/scsi disks added or removed; a disk grown; a CD-ROM's ISO changed or ejected.
-    On a running VM anything else is a 409: lowering vCPUs or memory, raising them without hotplug or
-    past its node; changing efi, tpm, secure_boot, video_model, nested_virtualization, hotplug or a
-    NIC's model; adding or removing a sata/ide disk or a CD-ROM drive. A setting left out (efi, tpm,
-    secure_boot, nested_virtualization, hotplug, video_model) keeps the VM's current value; send false
-    to turn one off. disks is the VM's whole disk set. A disk sent with the serial, type and datastore
+    room); NICs and virtio/scsi disks added or removed; a disk grown; a CD-ROM's ISO changed or ejected;
+    cpu_limit_mhz set or cleared. On a running VM anything else is a 409: lowering vCPUs or memory,
+    raising them without hotplug or past its node; changing efi, tpm, secure_boot, video_model,
+    nested_virtualization, hotplug or a NIC's model; adding or removing a sata/ide disk or a CD-ROM
+    drive. A setting left out (efi, tpm, secure_boot, nested_virtualization, hotplug, video_model,
+    cpu_limit_mhz) keeps the VM's current value; send false to turn one off, or a cpu_limit_mhz of 0 to
+    remove the limit. disks is the VM's whole disk set. A disk sent with the serial, type and datastore
     it has is kept, and a kept disk's datastore or type cannot change (422). A larger size_gb grows a
     volume disk, and 0 or none keeps its size. A disk never shrinks and only a volume disk grows (422),
     and none grows while the VM has snapshots (409). A new disk or ISO, or a grown disk, must be on a
@@ -207,12 +209,13 @@ async def asyncio_detailed(
 
      A running VM takes the change live: with hotplug on, vCPUs and memory raised up to what its node
     has, the VM record's max_vcpus and max_memory_mb (memory in steps of 128 MiB, as far as its node has
-    room); NICs and virtio/scsi disks added or removed; a disk grown; a CD-ROM's ISO changed or ejected.
-    On a running VM anything else is a 409: lowering vCPUs or memory, raising them without hotplug or
-    past its node; changing efi, tpm, secure_boot, video_model, nested_virtualization, hotplug or a
-    NIC's model; adding or removing a sata/ide disk or a CD-ROM drive. A setting left out (efi, tpm,
-    secure_boot, nested_virtualization, hotplug, video_model) keeps the VM's current value; send false
-    to turn one off. disks is the VM's whole disk set. A disk sent with the serial, type and datastore
+    room); NICs and virtio/scsi disks added or removed; a disk grown; a CD-ROM's ISO changed or ejected;
+    cpu_limit_mhz set or cleared. On a running VM anything else is a 409: lowering vCPUs or memory,
+    raising them without hotplug or past its node; changing efi, tpm, secure_boot, video_model,
+    nested_virtualization, hotplug or a NIC's model; adding or removing a sata/ide disk or a CD-ROM
+    drive. A setting left out (efi, tpm, secure_boot, nested_virtualization, hotplug, video_model,
+    cpu_limit_mhz) keeps the VM's current value; send false to turn one off, or a cpu_limit_mhz of 0 to
+    remove the limit. disks is the VM's whole disk set. A disk sent with the serial, type and datastore
     it has is kept, and a kept disk's datastore or type cannot change (422). A larger size_gb grows a
     volume disk, and 0 or none keeps its size. A disk never shrinks and only a volume disk grows (422),
     and none grows while the VM has snapshots (409). A new disk or ISO, or a grown disk, must be on a
@@ -254,12 +257,13 @@ async def asyncio(
 
      A running VM takes the change live: with hotplug on, vCPUs and memory raised up to what its node
     has, the VM record's max_vcpus and max_memory_mb (memory in steps of 128 MiB, as far as its node has
-    room); NICs and virtio/scsi disks added or removed; a disk grown; a CD-ROM's ISO changed or ejected.
-    On a running VM anything else is a 409: lowering vCPUs or memory, raising them without hotplug or
-    past its node; changing efi, tpm, secure_boot, video_model, nested_virtualization, hotplug or a
-    NIC's model; adding or removing a sata/ide disk or a CD-ROM drive. A setting left out (efi, tpm,
-    secure_boot, nested_virtualization, hotplug, video_model) keeps the VM's current value; send false
-    to turn one off. disks is the VM's whole disk set. A disk sent with the serial, type and datastore
+    room); NICs and virtio/scsi disks added or removed; a disk grown; a CD-ROM's ISO changed or ejected;
+    cpu_limit_mhz set or cleared. On a running VM anything else is a 409: lowering vCPUs or memory,
+    raising them without hotplug or past its node; changing efi, tpm, secure_boot, video_model,
+    nested_virtualization, hotplug or a NIC's model; adding or removing a sata/ide disk or a CD-ROM
+    drive. A setting left out (efi, tpm, secure_boot, nested_virtualization, hotplug, video_model,
+    cpu_limit_mhz) keeps the VM's current value; send false to turn one off, or a cpu_limit_mhz of 0 to
+    remove the limit. disks is the VM's whole disk set. A disk sent with the serial, type and datastore
     it has is kept, and a kept disk's datastore or type cannot change (422). A larger size_gb grows a
     volume disk, and 0 or none keeps its size. A disk never shrinks and only a volume disk grows (422),
     and none grows while the VM has snapshots (409). A new disk or ISO, or a grown disk, must be on a

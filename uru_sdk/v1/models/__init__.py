@@ -4,6 +4,10 @@ from .accept_node_support_request_body_type_0 import AcceptNodeSupportRequestBod
 from .accept_terms_body import AcceptTermsBody
 from .accept_terms_body_type_0 import AcceptTermsBodyType0
 from .add_datastore_disks_request import AddDatastoreDisksRequest
+from .add_group_body import AddGroupBody
+from .add_own_passkey_body_type_0 import AddOwnPasskeyBodyType0
+from .add_passkey_body import AddPasskeyBody
+from .add_passkey_body_credential import AddPasskeyBodyCredential
 from .add_static_route_request import AddStaticRouteRequest
 from .agent_chat_request import AgentChatRequest
 from .ai_client_grant import AIClientGrant
@@ -39,6 +43,8 @@ from .balancer_settings_automation_level import BalancerSettingsAutomationLevel
 from .balancer_status import BalancerStatus
 from .balancer_status_automation_level import BalancerStatusAutomationLevel
 from .balancer_status_envelope import BalancerStatusEnvelope
+from .begin_own_passkey_body_type_0 import BeginOwnPasskeyBodyType0
+from .begin_own_totp_body_type_0 import BeginOwnTOTPBodyType0
 from .bond_member import BondMember
 from .bond_member_lacp_state import BondMemberLacpState
 from .bond_status import BondStatus
@@ -52,17 +58,31 @@ from .chat_response import ChatResponse
 from .chat_response_envelope import ChatResponseEnvelope
 from .chat_task_ref import ChatTaskRef
 from .chat_with_assistant_body_type_0 import ChatWithAssistantBodyType0
+from .check_my_privileges_body_type_0 import CheckMyPrivilegesBodyType0
 from .clone_vm_request import CloneVMRequest
 from .cloud_init_envelope import CloudInitEnvelope
 from .cloud_init_record import CloudInitRecord
 from .cluster import Cluster
+from .cluster_access import ClusterAccess
 from .cluster_envelope import ClusterEnvelope
+from .cluster_gateway import ClusterGateway
+from .cluster_gateway_request import ClusterGatewayRequest
 from .cluster_list_envelope import ClusterListEnvelope
 from .cluster_settings import ClusterSettings
 from .cluster_settings_envelope import ClusterSettingsEnvelope
 from .cluster_settings_tools_update import ClusterSettingsToolsUpdate
+from .cluster_summary import ClusterSummary
+from .cluster_uplink import ClusterUplink
+from .cluster_uplink_request import ClusterUplinkRequest
 from .cluster_vm_metrics_envelope import ClusterVMMetricsEnvelope
 from .cluster_vm_metrics_result import ClusterVMMetricsResult
+from .confirm_own_totp_body_type_0 import ConfirmOwnTOTPBodyType0
+from .cpu_baseline import CPUBaseline
+from .cpu_baseline_model import CPUBaselineModel
+from .cpu_baseline_node import CPUBaselineNode
+from .cpu_baseline_vendor import CPUBaselineVendor
+from .cpu_baselines import CPUBaselines
+from .cpu_baselines_envelope import CPUBaselinesEnvelope
 from .create_backup_request import CreateBackupRequest
 from .create_backup_request_mode import CreateBackupRequestMode
 from .create_cluster_body import CreateClusterBody
@@ -78,6 +98,8 @@ from .create_install_seed_image_body_type_0 import CreateInstallSeedImageBodyTyp
 from .create_iscsi_target_body_type_0 import CreateISCSITargetBodyType0
 from .create_network_request import CreateNetworkRequest
 from .create_network_request_kind import CreateNetworkRequestKind
+from .create_permission_body_type_0 import CreatePermissionBodyType0
+from .create_role_body_type_0 import CreateRoleBodyType0
 from .create_router_request import CreateRouterRequest
 from .create_security_group_request import CreateSecurityGroupRequest
 from .create_security_group_rule_request import CreateSecurityGroupRuleRequest
@@ -100,6 +122,7 @@ from .create_vpn_connection_body_type_0 import CreateVPNConnectionBodyType0
 from .created_setup_token import CreatedSetupToken
 from .datastore_chunk import DatastoreChunk
 from .datastore_chunk_envelope import DatastoreChunkEnvelope
+from .datastore_cluster_usage import DatastoreClusterUsage
 from .datastore_config_request import DatastoreConfigRequest
 from .datastore_config_request_raid_level import DatastoreConfigRequestRaidLevel
 from .datastore_config_response import DatastoreConfigResponse
@@ -119,6 +142,8 @@ from .datastore_task_ref_envelope import DatastoreTaskRefEnvelope
 from .datastore_task_type import DatastoreTaskType
 from .datastore_upload import DatastoreUpload
 from .datastore_upload_envelope import DatastoreUploadEnvelope
+from .datastore_usage import DatastoreUsage
+from .datastore_usage_envelope import DatastoreUsageEnvelope
 from .deployment_checks import DeploymentChecks
 from .deployment_checks_envelope import DeploymentChecksEnvelope
 from .disk_input import DiskInput
@@ -128,8 +153,9 @@ from .disk_input_type import DiskInputType
 from .disk_record import DiskRecord
 from .disk_record_bus import DiskRecordBus
 from .disk_record_type import DiskRecordType
-from .effective_permissions import EffectivePermissions
-from .effective_permissions_envelope import EffectivePermissionsEnvelope
+from .effective_access import EffectiveAccess
+from .effective_access_envelope import EffectiveAccessEnvelope
+from .effective_access_source import EffectiveAccessSource
 from .enable_vpn_body_type_0 import EnableVPNBodyType0
 from .enable_vpn_remote_access_body_type_0 import EnableVPNRemoteAccessBodyType0
 from .enable_vpn_request import EnableVPNRequest
@@ -140,12 +166,19 @@ from .evacuation_blocker import EvacuationBlocker
 from .evacuation_blocker_status import EvacuationBlockerStatus
 from .evacuation_check import EvacuationCheck
 from .evacuation_check_envelope import EvacuationCheckEnvelope
+from .factor_change_body import FactorChangeBody
+from .factor_change_body_passkey import FactorChangeBodyPasskey
 from .failover_capacity import FailoverCapacity
+from .fleet_summary import FleetSummary
+from .fleet_summary_envelope import FleetSummaryEnvelope
+from .fleet_summary_node_vms import FleetSummaryNodeVms
 from .folder_envelope import FolderEnvelope
 from .folder_info import FolderInfo
+from .folder_info_access import FolderInfoAccess
 from .folder_info_resource_type import FolderInfoResourceType
 from .folder_list_envelope import FolderListEnvelope
 from .folder_node import FolderNode
+from .folder_node_access import FolderNodeAccess
 from .folder_node_resource_type import FolderNodeResourceType
 from .folder_tree_envelope import FolderTreeEnvelope
 from .get_balancer_status import GetBalancerStatus
@@ -188,10 +221,17 @@ from .host_disk import HostDisk
 from .host_disk_finding import HostDiskFinding
 from .host_disk_list_envelope import HostDiskListEnvelope
 from .host_disk_status import HostDiskStatus
+from .id_p_group import IdPGroup
+from .id_p_group_envelope import IdPGroupEnvelope
+from .id_p_group_list_envelope import IdPGroupListEnvelope
+from .id_p_group_member import IdPGroupMember
+from .id_p_group_member_list_envelope import IdPGroupMemberListEnvelope
 from .identity_provider_callback_url import IdentityProviderCallbackURL
 from .identity_provider_callback_url_envelope import IdentityProviderCallbackURLEnvelope
 from .identity_provider_config import IdentityProviderConfig
 from .identity_provider_config_request import IdentityProviderConfigRequest
+from .identity_provider_config_request_security import IdentityProviderConfigRequestSecurity
+from .identity_provider_config_security import IdentityProviderConfigSecurity
 from .identity_provider_envelope import IdentityProviderEnvelope
 from .identity_provider_info import IdentityProviderInfo
 from .identity_provider_info_provider_type import IdentityProviderInfoProviderType
@@ -216,21 +256,43 @@ from .license_info_limits import LicenseInfoLimits
 from .license_info_status import LicenseInfoStatus
 from .license_info_usage import LicenseInfoUsage
 from .licensed_features import LicensedFeatures
+from .metallo_reporting import MetalloReporting
+from .metallo_reporting_body import MetalloReportingBody
+from .metallo_reporting_envelope import MetalloReportingEnvelope
+from .metallo_reporting_preview import MetalloReportingPreview
+from .metallo_reporting_preview_envelope import MetalloReportingPreviewEnvelope
+from .metallo_reporting_request_type_0_body import MetalloReportingRequestType0Body
+from .metallo_reporting_request_type_0_content_type import MetalloReportingRequestType0ContentType
 from .metric_point import MetricPoint
 from .metric_series import MetricSeries
 from .metric_series_labels import MetricSeriesLabels
 from .metrics_envelope import MetricsEnvelope
 from .metrics_result import MetricsResult
+from .mfa_policy import MFAPolicy
+from .mfa_policy_body import MfaPolicyBody
+from .mfa_policy_body_required import MfaPolicyBodyRequired
+from .mfa_policy_envelope import MFAPolicyEnvelope
+from .mfa_policy_required import MFAPolicyRequired
+from .mfa_status import MFAStatus
+from .mfa_status_envelope import MFAStatusEnvelope
 from .migrate_vm_request import MigrateVMRequest
 from .move_folder_request import MoveFolderRequest
+from .move_node_body import MoveNodeBody
+from .my_permissions import MyPermissions
+from .my_permissions_envelope import MyPermissionsEnvelope
 from .named_ref import NamedRef
+from .network_cluster_usage import NetworkClusterUsage
 from .network_envelope import NetworkEnvelope
 from .network_info import NetworkInfo
 from .network_info_kind import NetworkInfoKind
 from .network_list_envelope import NetworkListEnvelope
 from .network_outbound import NetworkOutbound
 from .network_outbound_path import NetworkOutboundPath
+from .network_router_rule import NetworkRouterRule
+from .network_usage import NetworkUsage
+from .network_usage_envelope import NetworkUsageEnvelope
 from .node import Node
+from .node_counts import NodeCounts
 from .node_envelope import NodeEnvelope
 from .node_ha_state import NodeHaState
 from .node_ha_status import NodeHAStatus
@@ -258,27 +320,63 @@ from .node_support_state import NodeSupportState
 from .node_tep_info import NodeTEPInfo
 from .node_tep_info_state import NodeTEPInfoState
 from .node_tep_list_envelope import NodeTEPListEnvelope
+from .node_tunnel import NodeTunnel
+from .object_ref import ObjectRef
+from .object_ref_kind import ObjectRefKind
 from .open_datastore_upload_request import OpenDatastoreUploadRequest
 from .overlay_transport import OverlayTransport
 from .overlay_transport_addressing import OverlayTransportAddressing
 from .overlay_transport_envelope import OverlayTransportEnvelope
 from .overlay_transport_result import OverlayTransportResult
 from .overlay_transport_result_envelope import OverlayTransportResultEnvelope
+from .passkey import Passkey
+from .passkey_added import PasskeyAdded
+from .passkey_added_envelope import PasskeyAddedEnvelope
+from .passkey_options import PasskeyOptions
+from .passkey_options_envelope import PasskeyOptionsEnvelope
+from .passkey_options_options import PasskeyOptionsOptions
+from .password_link import PasswordLink
+from .password_link_envelope import PasswordLinkEnvelope
+from .password_link_kind import PasswordLinkKind
+from .password_link_state import PasswordLinkState
+from .password_link_state_kind import PasswordLinkStateKind
+from .password_link_state_status import PasswordLinkStateStatus
+from .permission import Permission
+from .permission_change import PermissionChange
+from .permission_envelope import PermissionEnvelope
+from .permission_list_envelope import PermissionListEnvelope
+from .permission_object_kind import PermissionObjectKind
+from .permission_principal import PermissionPrincipal
+from .permission_principal_kind import PermissionPrincipalKind
+from .permission_request import PermissionRequest
 from .pool_disk import PoolDisk
 from .pool_stats import PoolStats
 from .pool_stats_health import PoolStatsHealth
 from .port_envelope import PortEnvelope
 from .port_info import PortInfo
 from .port_list_envelope import PortListEnvelope
+from .privilege import Privilege
+from .privilege_answer import PrivilegeAnswer
+from .privilege_answer_kind import PrivilegeAnswerKind
+from .privilege_answer_list_envelope import PrivilegeAnswerListEnvelope
+from .privilege_check import PrivilegeCheck
+from .privilege_check_kind import PrivilegeCheckKind
+from .privilege_checks import PrivilegeChecks
+from .privilege_list_envelope import PrivilegeListEnvelope
 from .reconfigure_vm_request import ReconfigureVMRequest
 from .reconfigure_vm_request_video_model import ReconfigureVMRequestVideoModel
+from .recovery_codes import RecoveryCodes
+from .recovery_codes_envelope import RecoveryCodesEnvelope
 from .redeem_setup_key_body_type_0 import RedeemSetupKeyBodyType0
 from .redeem_setup_token_body import RedeemSetupTokenBody
+from .regenerate_own_recovery_codes_body_type_0 import RegenerateOwnRecoveryCodesBodyType0
+from .remove_own_mfa_body_type_0 import RemoveOwnMFABodyType0
+from .remove_own_passkey_body_type_0 import RemoveOwnPasskeyBodyType0
+from .remove_own_totp_body_type_0 import RemoveOwnTOTPBodyType0
 from .rename_datastore_request import RenameDatastoreRequest
 from .rename_folder_request import RenameFolderRequest
 from .rename_resource_request import RenameResourceRequest
 from .rename_snapshot_request import RenameSnapshotRequest
-from .replace_bindings_body import ReplaceBindingsBody
 from .replace_datastore_disk_request import ReplaceDatastoreDiskRequest
 from .reported_nic import ReportedNIC
 from .reserved_ip_envelope import ReservedIPEnvelope
@@ -287,16 +385,12 @@ from .reserved_ip_list_envelope import ReservedIPListEnvelope
 from .restore_backup_body_type_0 import RestoreBackupBodyType0
 from .restore_backup_request import RestoreBackupRequest
 from .restore_backup_request_networks import RestoreBackupRequestNetworks
-from .role_binding import RoleBinding
-from .role_binding_body import RoleBindingBody
-from .role_binding_body_role import RoleBindingBodyRole
-from .role_binding_body_scope_kind import RoleBindingBodyScopeKind
-from .role_binding_list_envelope import RoleBindingListEnvelope
-from .role_binding_role import RoleBindingRole
-from .role_binding_scope_kind import RoleBindingScopeKind
-from .role_info import RoleInfo
-from .role_info_scope_kinds_item import RoleInfoScopeKindsItem
+from .role import Role
+from .role_builtin import RoleBuiltin
+from .role_envelope import RoleEnvelope
 from .role_list_envelope import RoleListEnvelope
+from .role_request import RoleRequest
+from .router_cluster_usage import RouterClusterUsage
 from .router_envelope import RouterEnvelope
 from .router_gateway import RouterGateway
 from .router_info import RouterInfo
@@ -305,11 +399,11 @@ from .router_interface_info import RouterInterfaceInfo
 from .router_interface_list_envelope import RouterInterfaceListEnvelope
 from .router_list_envelope import RouterListEnvelope
 from .router_network import RouterNetwork
+from .router_usage import RouterUsage
+from .router_usage_envelope import RouterUsageEnvelope
 from .sanlun import SANLUN
 from .sanlun_list_envelope import SANLUNListEnvelope
 from .sanlun_status import SANLUNStatus
-from .scope_permissions import ScopePermissions
-from .scope_permissions_kind import ScopePermissionsKind
 from .security_group_envelope import SecurityGroupEnvelope
 from .security_group_info import SecurityGroupInfo
 from .security_group_list_envelope import SecurityGroupListEnvelope
@@ -334,6 +428,8 @@ from .service_account_secret_list_envelope import ServiceAccountSecretListEnvelo
 from .set_ai_capabilities_request import SetAICapabilitiesRequest
 from .set_cloud_init_request import SetCloudInitRequest
 from .set_gateway_request import SetGatewayRequest
+from .set_metallo_reporting_body_type_0 import SetMetalloReportingBodyType0
+from .set_mfa_policy_body_type_0 import SetMFAPolicyBodyType0
 from .set_my_ai_client_capabilities_body_type_0 import SetMyAIClientCapabilitiesBodyType0
 from .set_overlay_transport_request import SetOverlayTransportRequest
 from .set_overlay_transport_request_addressing import SetOverlayTransportRequestAddressing
@@ -384,6 +480,8 @@ from .storage_endpoint_envelope import StorageEndpointEnvelope
 from .storage_endpoint_list_envelope import StorageEndpointListEnvelope
 from .storage_endpoint_lock_default import StorageEndpointLockDefault
 from .storage_endpoint_lock_default_mode import StorageEndpointLockDefaultMode
+from .storage_endpoint_name import StorageEndpointName
+from .storage_endpoint_name_list_envelope import StorageEndpointNameListEnvelope
 from .storage_endpoint_request import StorageEndpointRequest
 from .storage_endpoint_request_credential_mode import StorageEndpointRequestCredentialMode
 from .storage_endpoint_test_result import StorageEndpointTestResult
@@ -395,6 +493,9 @@ from .storage_network_result import StorageNetworkResult
 from .storage_network_result_envelope import StorageNetworkResultEnvelope
 from .storage_path import StoragePath
 from .storage_path_addressing import StoragePathAddressing
+from .summary import Summary
+from .summary_problem import SummaryProblem
+from .summary_problem_kind import SummaryProblemKind
 from .summary_stat import SummaryStat
 from .support_accept_request import SupportAcceptRequest
 from .support_event import SupportEvent
@@ -406,6 +507,7 @@ from .support_request_type_0 import SupportRequestType0
 from .support_sealed_password import SupportSealedPassword
 from .support_turn_on_request import SupportTurnOnRequest
 from .task import Task
+from .task_counts import TaskCounts
 from .task_envelope import TaskEnvelope
 from .task_list_envelope import TaskListEnvelope
 from .task_outcome import TaskOutcome
@@ -414,8 +516,14 @@ from .task_ref_envelope import TaskRefEnvelope
 from .task_resource_type import TaskResourceType
 from .task_result_type_0 import TaskResultType0
 from .task_status import TaskStatus
+from .test_backup_location_body_type_0 import TestBackupLocationBodyType0
+from .test_backup_location_request import TestBackupLocationRequest
+from .totp_code_body import TotpCodeBody
+from .totp_enrollment import TOTPEnrollment
+from .totp_enrollment_envelope import TOTPEnrollmentEnvelope
 from .trust_setup_key_body_type_0 import TrustSetupKeyBodyType0
 from .trust_setup_token_body import TrustSetupTokenBody
+from .tunnel_peer import TunnelPeer
 from .turn_on_node_support_body_type_0 import TurnOnNodeSupportBodyType0
 from .update_catalog import UpdateCatalog
 from .update_catalog_envelope import UpdateCatalogEnvelope
@@ -424,13 +532,17 @@ from .update_cluster_settings_body_type_0 import UpdateClusterSettingsBodyType0
 from .update_cluster_settings_request import UpdateClusterSettingsRequest
 from .update_cluster_settings_request_tools_update import UpdateClusterSettingsRequestToolsUpdate
 from .update_datastore_config_request import UpdateDatastoreConfigRequest
+from .update_group_body import UpdateGroupBody
 from .update_identity_provider_request import UpdateIdentityProviderRequest
 from .update_iscsi_target_body_type_0 import UpdateISCSITargetBodyType0
 from .update_license_request import UpdateLicenseRequest
 from .update_network_request import UpdateNetworkRequest
+from .update_permission_body_type_0 import UpdatePermissionBodyType0
 from .update_release import UpdateRelease
 from .update_release_envelope import UpdateReleaseEnvelope
 from .update_reserved_ip_request import UpdateReservedIPRequest
+from .update_role_body_type_0 import UpdateRoleBodyType0
+from .update_router_request import UpdateRouterRequest
 from .update_security_group_request import UpdateSecurityGroupRequest
 from .update_storage_endpoint_body_type_0 import UpdateStorageEndpointBodyType0
 from .update_uplink_request import UpdateUplinkRequest
@@ -458,14 +570,18 @@ from .uplink_node_status_lacp_rate import UplinkNodeStatusLacpRate
 from .uplink_node_status_teaming_mode import UplinkNodeStatusTeamingMode
 from .uplink_update_envelope import UplinkUpdateEnvelope
 from .uplink_update_result import UplinkUpdateResult
+from .usage_names import UsageNames
 from .usage_stat import UsageStat
 from .usage_thresholds import UsageThresholds
 from .user_envelope import UserEnvelope
+from .user_groups import UserGroups
+from .user_groups_envelope import UserGroupsEnvelope
 from .user_info import UserInfo
 from .user_info_source import UserInfoSource
 from .user_list_envelope import UserListEnvelope
 from .version_envelope import VersionEnvelope
 from .version_info import VersionInfo
+from .vm_counts import VMCounts
 from .vm_envelope import VMEnvelope
 from .vm_failover import VMFailover
 from .vm_failover_state import VMFailoverState
@@ -522,6 +638,7 @@ from .windows_setup_phase import WindowsSetupPhase
 from .windows_setup_request import WindowsSetupRequest
 from .windows_setup_step import WindowsSetupStep
 from .windows_setup_step_name import WindowsSetupStepName
+from .wipe_leftover_lun_request import WipeLeftoverLUNRequest
 from .wipe_leftover_request import WipeLeftoverRequest
 
 __all__ = (
@@ -529,6 +646,10 @@ __all__ = (
     "AcceptTermsBody",
     "AcceptTermsBodyType0",
     "AddDatastoreDisksRequest",
+    "AddGroupBody",
+    "AddOwnPasskeyBodyType0",
+    "AddPasskeyBody",
+    "AddPasskeyBodyCredential",
     "AddStaticRouteRequest",
     "AgentChatRequest",
     "AIClientGrant",
@@ -564,6 +685,8 @@ __all__ = (
     "BalancerStatus",
     "BalancerStatusAutomationLevel",
     "BalancerStatusEnvelope",
+    "BeginOwnPasskeyBodyType0",
+    "BeginOwnTOTPBodyType0",
     "BondMember",
     "BondMemberLacpState",
     "BondStatus",
@@ -577,17 +700,31 @@ __all__ = (
     "ChatResponseEnvelope",
     "ChatTaskRef",
     "ChatWithAssistantBodyType0",
+    "CheckMyPrivilegesBodyType0",
     "CloneVMRequest",
     "CloudInitEnvelope",
     "CloudInitRecord",
     "Cluster",
+    "ClusterAccess",
     "ClusterEnvelope",
+    "ClusterGateway",
+    "ClusterGatewayRequest",
     "ClusterListEnvelope",
     "ClusterSettings",
     "ClusterSettingsEnvelope",
     "ClusterSettingsToolsUpdate",
+    "ClusterSummary",
+    "ClusterUplink",
+    "ClusterUplinkRequest",
     "ClusterVMMetricsEnvelope",
     "ClusterVMMetricsResult",
+    "ConfirmOwnTOTPBodyType0",
+    "CPUBaseline",
+    "CPUBaselineModel",
+    "CPUBaselineNode",
+    "CPUBaselines",
+    "CPUBaselinesEnvelope",
+    "CPUBaselineVendor",
     "CreateBackupRequest",
     "CreateBackupRequestMode",
     "CreateClusterBody",
@@ -604,6 +741,8 @@ __all__ = (
     "CreateISCSITargetBodyType0",
     "CreateNetworkRequest",
     "CreateNetworkRequestKind",
+    "CreatePermissionBodyType0",
+    "CreateRoleBodyType0",
     "CreateRouterRequest",
     "CreateSecurityGroupRequest",
     "CreateSecurityGroupRuleRequest",
@@ -625,6 +764,7 @@ __all__ = (
     "CreateVPNConnectionBodyType0",
     "DatastoreChunk",
     "DatastoreChunkEnvelope",
+    "DatastoreClusterUsage",
     "DatastoreConfigRequest",
     "DatastoreConfigRequestRaidLevel",
     "DatastoreConfigResponse",
@@ -644,6 +784,8 @@ __all__ = (
     "DatastoreTaskType",
     "DatastoreUpload",
     "DatastoreUploadEnvelope",
+    "DatastoreUsage",
+    "DatastoreUsageEnvelope",
     "DeploymentChecks",
     "DeploymentChecksEnvelope",
     "DiskInput",
@@ -653,8 +795,9 @@ __all__ = (
     "DiskRecord",
     "DiskRecordBus",
     "DiskRecordType",
-    "EffectivePermissions",
-    "EffectivePermissionsEnvelope",
+    "EffectiveAccess",
+    "EffectiveAccessEnvelope",
+    "EffectiveAccessSource",
     "EnableVPNBodyType0",
     "EnableVPNRemoteAccessBodyType0",
     "EnableVPNRequest",
@@ -665,12 +808,19 @@ __all__ = (
     "EvacuationBlockerStatus",
     "EvacuationCheck",
     "EvacuationCheckEnvelope",
+    "FactorChangeBody",
+    "FactorChangeBodyPasskey",
     "FailoverCapacity",
+    "FleetSummary",
+    "FleetSummaryEnvelope",
+    "FleetSummaryNodeVms",
     "FolderEnvelope",
     "FolderInfo",
+    "FolderInfoAccess",
     "FolderInfoResourceType",
     "FolderListEnvelope",
     "FolderNode",
+    "FolderNodeAccess",
     "FolderNodeResourceType",
     "FolderTreeEnvelope",
     "GetBalancerStatus",
@@ -717,10 +867,17 @@ __all__ = (
     "IdentityProviderCallbackURLEnvelope",
     "IdentityProviderConfig",
     "IdentityProviderConfigRequest",
+    "IdentityProviderConfigRequestSecurity",
+    "IdentityProviderConfigSecurity",
     "IdentityProviderEnvelope",
     "IdentityProviderInfo",
     "IdentityProviderInfoProviderType",
     "IdentityProviderListEnvelope",
+    "IdPGroup",
+    "IdPGroupEnvelope",
+    "IdPGroupListEnvelope",
+    "IdPGroupMember",
+    "IdPGroupMemberListEnvelope",
     "IfaceInput",
     "IfaceInputModel",
     "IfaceRecord",
@@ -741,21 +898,43 @@ __all__ = (
     "LicenseInfoLimits",
     "LicenseInfoStatus",
     "LicenseInfoUsage",
+    "MetalloReporting",
+    "MetalloReportingBody",
+    "MetalloReportingEnvelope",
+    "MetalloReportingPreview",
+    "MetalloReportingPreviewEnvelope",
+    "MetalloReportingRequestType0Body",
+    "MetalloReportingRequestType0ContentType",
     "MetricPoint",
     "MetricsEnvelope",
     "MetricSeries",
     "MetricSeriesLabels",
     "MetricsResult",
+    "MFAPolicy",
+    "MfaPolicyBody",
+    "MfaPolicyBodyRequired",
+    "MFAPolicyEnvelope",
+    "MFAPolicyRequired",
+    "MFAStatus",
+    "MFAStatusEnvelope",
     "MigrateVMRequest",
     "MoveFolderRequest",
+    "MoveNodeBody",
+    "MyPermissions",
+    "MyPermissionsEnvelope",
     "NamedRef",
+    "NetworkClusterUsage",
     "NetworkEnvelope",
     "NetworkInfo",
     "NetworkInfoKind",
     "NetworkListEnvelope",
     "NetworkOutbound",
     "NetworkOutboundPath",
+    "NetworkRouterRule",
+    "NetworkUsage",
+    "NetworkUsageEnvelope",
     "Node",
+    "NodeCounts",
     "NodeEnvelope",
     "NodeHaState",
     "NodeHAStatus",
@@ -783,27 +962,63 @@ __all__ = (
     "NodeTEPInfo",
     "NodeTEPInfoState",
     "NodeTEPListEnvelope",
+    "NodeTunnel",
+    "ObjectRef",
+    "ObjectRefKind",
     "OpenDatastoreUploadRequest",
     "OverlayTransport",
     "OverlayTransportAddressing",
     "OverlayTransportEnvelope",
     "OverlayTransportResult",
     "OverlayTransportResultEnvelope",
+    "Passkey",
+    "PasskeyAdded",
+    "PasskeyAddedEnvelope",
+    "PasskeyOptions",
+    "PasskeyOptionsEnvelope",
+    "PasskeyOptionsOptions",
+    "PasswordLink",
+    "PasswordLinkEnvelope",
+    "PasswordLinkKind",
+    "PasswordLinkState",
+    "PasswordLinkStateKind",
+    "PasswordLinkStateStatus",
+    "Permission",
+    "PermissionChange",
+    "PermissionEnvelope",
+    "PermissionListEnvelope",
+    "PermissionObjectKind",
+    "PermissionPrincipal",
+    "PermissionPrincipalKind",
+    "PermissionRequest",
     "PoolDisk",
     "PoolStats",
     "PoolStatsHealth",
     "PortEnvelope",
     "PortInfo",
     "PortListEnvelope",
+    "Privilege",
+    "PrivilegeAnswer",
+    "PrivilegeAnswerKind",
+    "PrivilegeAnswerListEnvelope",
+    "PrivilegeCheck",
+    "PrivilegeCheckKind",
+    "PrivilegeChecks",
+    "PrivilegeListEnvelope",
     "ReconfigureVMRequest",
     "ReconfigureVMRequestVideoModel",
+    "RecoveryCodes",
+    "RecoveryCodesEnvelope",
     "RedeemSetupKeyBodyType0",
     "RedeemSetupTokenBody",
+    "RegenerateOwnRecoveryCodesBodyType0",
+    "RemoveOwnMFABodyType0",
+    "RemoveOwnPasskeyBodyType0",
+    "RemoveOwnTOTPBodyType0",
     "RenameDatastoreRequest",
     "RenameFolderRequest",
     "RenameResourceRequest",
     "RenameSnapshotRequest",
-    "ReplaceBindingsBody",
     "ReplaceDatastoreDiskRequest",
     "ReportedNIC",
     "ReservedIPEnvelope",
@@ -812,16 +1027,12 @@ __all__ = (
     "RestoreBackupBodyType0",
     "RestoreBackupRequest",
     "RestoreBackupRequestNetworks",
-    "RoleBinding",
-    "RoleBindingBody",
-    "RoleBindingBodyRole",
-    "RoleBindingBodyScopeKind",
-    "RoleBindingListEnvelope",
-    "RoleBindingRole",
-    "RoleBindingScopeKind",
-    "RoleInfo",
-    "RoleInfoScopeKindsItem",
+    "Role",
+    "RoleBuiltin",
+    "RoleEnvelope",
     "RoleListEnvelope",
+    "RoleRequest",
+    "RouterClusterUsage",
     "RouterEnvelope",
     "RouterGateway",
     "RouterInfo",
@@ -830,11 +1041,11 @@ __all__ = (
     "RouterInterfaceListEnvelope",
     "RouterListEnvelope",
     "RouterNetwork",
+    "RouterUsage",
+    "RouterUsageEnvelope",
     "SANLUN",
     "SANLUNListEnvelope",
     "SANLUNStatus",
-    "ScopePermissions",
-    "ScopePermissionsKind",
     "SecurityGroupEnvelope",
     "SecurityGroupInfo",
     "SecurityGroupListEnvelope",
@@ -859,6 +1070,8 @@ __all__ = (
     "SetAICapabilitiesRequest",
     "SetCloudInitRequest",
     "SetGatewayRequest",
+    "SetMetalloReportingBodyType0",
+    "SetMFAPolicyBodyType0",
     "SetMyAIClientCapabilitiesBodyType0",
     "SetOverlayTransportRequest",
     "SetOverlayTransportRequestAddressing",
@@ -909,6 +1122,8 @@ __all__ = (
     "StorageEndpointListEnvelope",
     "StorageEndpointLockDefault",
     "StorageEndpointLockDefaultMode",
+    "StorageEndpointName",
+    "StorageEndpointNameListEnvelope",
     "StorageEndpointRequest",
     "StorageEndpointRequestCredentialMode",
     "StorageEndpointTestResult",
@@ -920,6 +1135,9 @@ __all__ = (
     "StorageNetworkResultEnvelope",
     "StoragePath",
     "StoragePathAddressing",
+    "Summary",
+    "SummaryProblem",
+    "SummaryProblemKind",
     "SummaryStat",
     "SupportAcceptRequest",
     "SupportEvent",
@@ -931,6 +1149,7 @@ __all__ = (
     "SupportSealedPassword",
     "SupportTurnOnRequest",
     "Task",
+    "TaskCounts",
     "TaskEnvelope",
     "TaskListEnvelope",
     "TaskOutcome",
@@ -939,8 +1158,14 @@ __all__ = (
     "TaskResourceType",
     "TaskResultType0",
     "TaskStatus",
+    "TestBackupLocationBodyType0",
+    "TestBackupLocationRequest",
+    "TotpCodeBody",
+    "TOTPEnrollment",
+    "TOTPEnrollmentEnvelope",
     "TrustSetupKeyBodyType0",
     "TrustSetupTokenBody",
+    "TunnelPeer",
     "TurnOnNodeSupportBodyType0",
     "UpdateCatalog",
     "UpdateCatalogEnvelope",
@@ -949,13 +1174,17 @@ __all__ = (
     "UpdateClusterSettingsRequest",
     "UpdateClusterSettingsRequestToolsUpdate",
     "UpdateDatastoreConfigRequest",
+    "UpdateGroupBody",
     "UpdateIdentityProviderRequest",
     "UpdateISCSITargetBodyType0",
     "UpdateLicenseRequest",
     "UpdateNetworkRequest",
+    "UpdatePermissionBodyType0",
     "UpdateRelease",
     "UpdateReleaseEnvelope",
     "UpdateReservedIPRequest",
+    "UpdateRoleBodyType0",
+    "UpdateRouterRequest",
     "UpdatesCheck",
     "UpdateSecurityGroupRequest",
     "UpdateStorageEndpointBodyType0",
@@ -983,14 +1212,18 @@ __all__ = (
     "UplinkNodeStatusTeamingMode",
     "UplinkUpdateEnvelope",
     "UplinkUpdateResult",
+    "UsageNames",
     "UsageStat",
     "UsageThresholds",
     "UserEnvelope",
+    "UserGroups",
+    "UserGroupsEnvelope",
     "UserInfo",
     "UserInfoSource",
     "UserListEnvelope",
     "VersionEnvelope",
     "VersionInfo",
+    "VMCounts",
     "VMEnvelope",
     "VMFailover",
     "VMFailoverState",
@@ -1047,5 +1280,6 @@ __all__ = (
     "WindowsSetupRequest",
     "WindowsSetupStep",
     "WindowsSetupStepName",
+    "WipeLeftoverLUNRequest",
     "WipeLeftoverRequest",
 )

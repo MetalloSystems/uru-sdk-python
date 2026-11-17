@@ -1,5 +1,7 @@
+import sys
+import warnings
 from http import HTTPStatus
-from typing import Any, cast
+from typing import Any
 from urllib.parse import quote
 from uuid import UUID
 
@@ -12,11 +14,27 @@ from ...models.set_password_body import SetPasswordBody
 from ...types import Response
 
 
+def _caller_level() -> int:
+    """The stacklevel, seen from _get_kwargs, of the first frame outside this package."""
+    package = __name__.split(".api.")[0]
+    frame = sys._getframe(1)
+    level = 1
+    while frame.f_back is not None and frame.f_globals.get("__name__", "").startswith(package):
+        frame = frame.f_back
+        level += 1
+    return level
+
+
 def _get_kwargs(
     id: UUID,
     *,
     body: SetPasswordBody,
 ) -> dict[str, Any]:
+    warnings.warn(
+        "PUT /users/{id}/password is deprecated and will be removed from the API",
+        DeprecationWarning,
+        stacklevel=_caller_level(),
+    )
     headers: dict[str, Any] = {}
 
     _kwargs: dict[str, Any] = {
@@ -34,11 +52,7 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | ErrorResponse | None:
-    if response.status_code == 204:
-        response_204 = cast(Any, None)
-        return response_204
-
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> ErrorResponse | None:
     if response.status_code == 400:
         response_400 = ErrorResponse.from_dict(response.json())
 
@@ -54,25 +68,10 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_403
 
-    if response.status_code == 404:
-        response_404 = ErrorResponse.from_dict(response.json())
-
-        return response_404
-
-    if response.status_code == 409:
-        response_409 = ErrorResponse.from_dict(response.json())
-
-        return response_409
-
     if response.status_code == 422:
         response_422 = ErrorResponse.from_dict(response.json())
 
         return response_422
-
-    if response.status_code == 500:
-        response_500 = ErrorResponse.from_dict(response.json())
-
-        return response_500
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -80,7 +79,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | ErrorResponse]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -94,11 +93,12 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: SetPasswordBody,
-) -> Response[Any | ErrorResponse]:
-    """Reset user password
+) -> Response[ErrorResponse]:
+    """Set user password (refused)
 
-     Revokes every one of the user's sessions before writing the new password, including any access token
-    already issued.
+     Deprecated. Always refused (422): nobody but the person chooses their password. Issue them a set-
+    password link with POST /users/{id}/password-link, and they choose it there. Your own password is
+    changed with PUT /users/me/password, and this route says so when it names your own account.
 
     Args:
         id (UUID):
@@ -109,7 +109,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ErrorResponse]
+        Response[ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -129,11 +129,12 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: SetPasswordBody,
-) -> Any | ErrorResponse | None:
-    """Reset user password
+) -> ErrorResponse | None:
+    """Set user password (refused)
 
-     Revokes every one of the user's sessions before writing the new password, including any access token
-    already issued.
+     Deprecated. Always refused (422): nobody but the person chooses their password. Issue them a set-
+    password link with POST /users/{id}/password-link, and they choose it there. Your own password is
+    changed with PUT /users/me/password, and this route says so when it names your own account.
 
     Args:
         id (UUID):
@@ -144,7 +145,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | ErrorResponse
+        ErrorResponse
     """
 
     return sync_detailed(
@@ -159,11 +160,12 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: SetPasswordBody,
-) -> Response[Any | ErrorResponse]:
-    """Reset user password
+) -> Response[ErrorResponse]:
+    """Set user password (refused)
 
-     Revokes every one of the user's sessions before writing the new password, including any access token
-    already issued.
+     Deprecated. Always refused (422): nobody but the person chooses their password. Issue them a set-
+    password link with POST /users/{id}/password-link, and they choose it there. Your own password is
+    changed with PUT /users/me/password, and this route says so when it names your own account.
 
     Args:
         id (UUID):
@@ -174,7 +176,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ErrorResponse]
+        Response[ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -192,11 +194,12 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: SetPasswordBody,
-) -> Any | ErrorResponse | None:
-    """Reset user password
+) -> ErrorResponse | None:
+    """Set user password (refused)
 
-     Revokes every one of the user's sessions before writing the new password, including any access token
-    already issued.
+     Deprecated. Always refused (422): nobody but the person chooses their password. Issue them a set-
+    password link with POST /users/{id}/password-link, and they choose it there. Your own password is
+    changed with PUT /users/me/password, and this route says so when it names your own account.
 
     Args:
         id (UUID):
@@ -207,7 +210,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | ErrorResponse
+        ErrorResponse
     """
 
     return (

@@ -17,15 +17,19 @@ class BackupRecord:
     """
     Attributes:
         created_at (str | Unset): When the backup was requested.
-        datastore_id (str | Unset): The UUID of the datastore that holds the backup's data.
+        datastore_id (str | Unset): The UUID of the datastore that holds the backup's data. Absent for a backup on a
+            storage endpoint.
         description (str | Unset): Free text about the backup. Absent when empty.
         error (str | Unset): Why the backup failed. Absent unless Status is error.
         id (str | Unset): The backup's UUID.
         name (str | Unset): The backup's name.
+        prefix (str | Unset): The key prefix the backup's objects are under in the endpoint's bucket. Absent when empty.
         quiesced (bool | Unset): Means the guest's file systems were frozen as the backup's point in time was fixed. A
             backup of a stopped VM is never frozen.
         status (BackupRecordStatus | Unset): Where the backup stands: creating while it is taken, ready when it can be
             restored, deleting while it is removed, error when taking it failed.
+        storage_endpoint_id (str | Unset): The UUID of the storage endpoint whose bucket holds the backup's data. Absent
+            for a backup on a datastore.
         vm_id (str | Unset): The UUID of the VM the backup was taken from. Absent once that VM is deleted, because a
             backup outlives its VM.
         vm_name (str | Unset): The VM's name when the backup was taken.
@@ -37,8 +41,10 @@ class BackupRecord:
     error: str | Unset = UNSET
     id: str | Unset = UNSET
     name: str | Unset = UNSET
+    prefix: str | Unset = UNSET
     quiesced: bool | Unset = UNSET
     status: BackupRecordStatus | Unset = UNSET
+    storage_endpoint_id: str | Unset = UNSET
     vm_id: str | Unset = UNSET
     vm_name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -56,11 +62,15 @@ class BackupRecord:
 
         name = self.name
 
+        prefix = self.prefix
+
         quiesced = self.quiesced
 
         status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
+
+        storage_endpoint_id = self.storage_endpoint_id
 
         vm_id = self.vm_id
 
@@ -81,10 +91,14 @@ class BackupRecord:
             field_dict["id"] = id
         if name is not UNSET:
             field_dict["name"] = name
+        if prefix is not UNSET:
+            field_dict["prefix"] = prefix
         if quiesced is not UNSET:
             field_dict["quiesced"] = quiesced
         if status is not UNSET:
             field_dict["status"] = status
+        if storage_endpoint_id is not UNSET:
+            field_dict["storage_endpoint_id"] = storage_endpoint_id
         if vm_id is not UNSET:
             field_dict["vm_id"] = vm_id
         if vm_name is not UNSET:
@@ -107,6 +121,8 @@ class BackupRecord:
 
         name = d.pop("name", UNSET)
 
+        prefix = d.pop("prefix", UNSET)
+
         quiesced = d.pop("quiesced", UNSET)
 
         _status = d.pop("status", UNSET)
@@ -115,6 +131,8 @@ class BackupRecord:
             status = UNSET
         else:
             status = BackupRecordStatus(_status)
+
+        storage_endpoint_id = d.pop("storage_endpoint_id", UNSET)
 
         vm_id = d.pop("vm_id", UNSET)
 
@@ -127,8 +145,10 @@ class BackupRecord:
             error=error,
             id=id,
             name=name,
+            prefix=prefix,
             quiesced=quiesced,
             status=status,
+            storage_endpoint_id=storage_endpoint_id,
             vm_id=vm_id,
             vm_name=vm_name,
         )

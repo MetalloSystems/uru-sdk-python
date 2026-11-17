@@ -16,8 +16,8 @@ T = TypeVar("T", bound="IfaceInput")
 class IfaceInput:
     """
     Attributes:
-        ip_address (str | Unset): Requests a fixed address on a network with a managed subnet (422 elsewhere, or outside
-            the subnet/range; 409 when taken). Empty allocates the next free one, or none on an unmanaged network.
+        ip_address (str | Unset): Requests a fixed address on a network with a managed subnet (422 elsewhere or outside
+            the subnet/range, 409 when taken). Empty allocates a free one picked at random, or none on an unmanaged network.
         is_virtio (bool | Unset): The model before nics had one, read only when Model is empty: virtio when true, e1000e
             when false.
         mac_address (str | Unset): The NIC's MAC address, such as "52:54:00:12:34:56". When the NIC has a port, the
