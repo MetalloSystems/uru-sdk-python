@@ -6,6 +6,7 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.cluster_access import ClusterAccess
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="Cluster")
@@ -15,6 +16,8 @@ T = TypeVar("T", bound="Cluster")
 class Cluster:
     """
     Attributes:
+        access (ClusterAccess | Unset): path for a cluster the caller does not read but sees because something it reads
+            is in it: only its id and name are given. Absent otherwise.
         color (str | Unset): The palette name the UI draws the cluster in, such as red or teal-soft. Empty means the
             default.
         created_at (str | Unset): When the cluster was created.
@@ -23,6 +26,7 @@ class Cluster:
         name (str | Unset): The cluster's display name, 1 to 64 characters and unique.
     """
 
+    access: ClusterAccess | Unset = UNSET
     color: str | Unset = UNSET
     created_at: str | Unset = UNSET
     description: str | Unset = UNSET
@@ -31,6 +35,10 @@ class Cluster:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        access: str | Unset = UNSET
+        if not isinstance(self.access, Unset):
+            access = self.access.value
+
         color = self.color
 
         created_at = self.created_at
@@ -44,6 +52,8 @@ class Cluster:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if access is not UNSET:
+            field_dict["access"] = access
         if color is not UNSET:
             field_dict["color"] = color
         if created_at is not UNSET:
@@ -60,6 +70,13 @@ class Cluster:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        _access = d.pop("access", UNSET)
+        access: ClusterAccess | Unset
+        if isinstance(_access, Unset):
+            access = UNSET
+        else:
+            access = ClusterAccess(_access)
+
         color = d.pop("color", UNSET)
 
         created_at = d.pop("created_at", UNSET)
@@ -71,6 +88,7 @@ class Cluster:
         name = d.pop("name", UNSET)
 
         cluster = cls(
+            access=access,
             color=color,
             created_at=created_at,
             description=description,

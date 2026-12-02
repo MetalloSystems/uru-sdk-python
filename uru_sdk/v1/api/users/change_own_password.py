@@ -44,6 +44,11 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_401
 
+    if response.status_code == 403:
+        response_403 = ErrorResponse.from_dict(response.json())
+
+        return response_403
+
     if response.status_code == 404:
         response_404 = ErrorResponse.from_dict(response.json())
 
@@ -53,6 +58,11 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         response_409 = ErrorResponse.from_dict(response.json())
 
         return response_409
+
+    if response.status_code == 413:
+        response_413 = ErrorResponse.from_dict(response.json())
+
+        return response_413
 
     if response.status_code == 422:
         response_422 = ErrorResponse.from_dict(response.json())
@@ -92,7 +102,8 @@ def sync_detailed(
     """Change own password
 
      Requires current_password. Revokes every one of the caller's sessions on success, including any
-    access token already issued.
+    access token already issued. A request made with an API token answers 403: sign in to change how you
+    sign in.
 
     Args:
         body (ChangePasswordBody):
@@ -124,7 +135,8 @@ def sync(
     """Change own password
 
      Requires current_password. Revokes every one of the caller's sessions on success, including any
-    access token already issued.
+    access token already issued. A request made with an API token answers 403: sign in to change how you
+    sign in.
 
     Args:
         body (ChangePasswordBody):
@@ -151,7 +163,8 @@ async def asyncio_detailed(
     """Change own password
 
      Requires current_password. Revokes every one of the caller's sessions on success, including any
-    access token already issued.
+    access token already issued. A request made with an API token answers 403: sign in to change how you
+    sign in.
 
     Args:
         body (ChangePasswordBody):
@@ -181,7 +194,8 @@ async def asyncio(
     """Change own password
 
      Requires current_password. Revokes every one of the caller's sessions on success, including any
-    access token already issued.
+    access token already issued. A request made with an API token answers 403: sign in to change how you
+    sign in.
 
     Args:
         body (ChangePasswordBody):

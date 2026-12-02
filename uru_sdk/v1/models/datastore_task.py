@@ -22,8 +22,8 @@ class DatastoreTask:
             progress (int | Unset): How far it got (0 to 100), omitted while its node has reported none.
             progress_message (str | Unset): The step the task is on, in words. It may be set while Progress is not.
             type_ (DatastoreTaskType | Unset): What the task does: datastore.create, datastore.delete, datastore.disks.add,
-                datastore.disk.replace, datastore.grow, datastore.leftover.wipe, datastore.import, datastore.volume.delete or
-                datastore.volume.flatten.
+                datastore.disk.replace, datastore.grow, datastore.leftover.wipe, datastore.import, datastore.volume.create,
+                datastore.volume.fill, datastore.volume.delete or datastore.volume.flatten.
     """
 
     id: str | Unset = UNSET

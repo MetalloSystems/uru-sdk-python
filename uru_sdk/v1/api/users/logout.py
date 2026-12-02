@@ -60,8 +60,9 @@ def sync_detailed(
 ) -> Response[Any | ErrorResponse]:
     """Log out
 
-     Ends every one of the caller's sessions server-side, including any access token already issued, on
-    every device: the epoch this bumps is per-user, not per-session.
+     Ends the session this request was made with, including its access token, so this browser is signed
+    out. Your other sessions keep working: end them from your list of sessions. A request made with an
+    API token ends nothing.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -86,8 +87,9 @@ def sync(
 ) -> Any | ErrorResponse | None:
     """Log out
 
-     Ends every one of the caller's sessions server-side, including any access token already issued, on
-    every device: the epoch this bumps is per-user, not per-session.
+     Ends the session this request was made with, including its access token, so this browser is signed
+    out. Your other sessions keep working: end them from your list of sessions. A request made with an
+    API token ends nothing.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -108,8 +110,9 @@ async def asyncio_detailed(
 ) -> Response[Any | ErrorResponse]:
     """Log out
 
-     Ends every one of the caller's sessions server-side, including any access token already issued, on
-    every device: the epoch this bumps is per-user, not per-session.
+     Ends the session this request was made with, including its access token, so this browser is signed
+    out. Your other sessions keep working: end them from your list of sessions. A request made with an
+    API token ends nothing.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -132,8 +135,9 @@ async def asyncio(
 ) -> Any | ErrorResponse | None:
     """Log out
 
-     Ends every one of the caller's sessions server-side, including any access token already issued, on
-    every device: the epoch this bumps is per-user, not per-session.
+     Ends the session this request was made with, including its access token, so this browser is signed
+    out. Your other sessions keep working: end them from your list of sessions. A request made with an
+    API token ends nothing.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

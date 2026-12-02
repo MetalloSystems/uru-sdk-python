@@ -53,6 +53,11 @@ def _parse_response(
 
         return response_409
 
+    if response.status_code == 413:
+        response_413 = ErrorResponse.from_dict(response.json())
+
+        return response_413
+
     if response.status_code == 422:
         response_422 = ErrorResponse.from_dict(response.json())
 
@@ -88,7 +93,7 @@ def sync_detailed(
     """Create service account
 
      Requires the admin role. client_secret is returned only in this response; it cannot be recovered
-    later.
+    later. A request made with an API token answers 403: sign in to do it.
 
     Args:
         body (CreateServiceAccountRequest):
@@ -120,7 +125,7 @@ def sync(
     """Create service account
 
      Requires the admin role. client_secret is returned only in this response; it cannot be recovered
-    later.
+    later. A request made with an API token answers 403: sign in to do it.
 
     Args:
         body (CreateServiceAccountRequest):
@@ -147,7 +152,7 @@ async def asyncio_detailed(
     """Create service account
 
      Requires the admin role. client_secret is returned only in this response; it cannot be recovered
-    later.
+    later. A request made with an API token answers 403: sign in to do it.
 
     Args:
         body (CreateServiceAccountRequest):
@@ -177,7 +182,7 @@ async def asyncio(
     """Create service account
 
      Requires the admin role. client_secret is returned only in this response; it cannot be recovered
-    later.
+    later. A request made with an API token answers 403: sign in to do it.
 
     Args:
         body (CreateServiceAccountRequest):

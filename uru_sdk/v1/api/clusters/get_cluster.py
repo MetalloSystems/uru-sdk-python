@@ -83,6 +83,9 @@ def sync_detailed(
 ) -> Response[ClusterEnvelope | ErrorResponse]:
     """Get cluster
 
+     A caller that may not read the cluster but reads something in it gets its id and name alone, with
+    access path.
+
     Args:
         id (UUID):
 
@@ -112,6 +115,9 @@ def sync(
 ) -> ClusterEnvelope | ErrorResponse | None:
     """Get cluster
 
+     A caller that may not read the cluster but reads something in it gets its id and name alone, with
+    access path.
+
     Args:
         id (UUID):
 
@@ -135,6 +141,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
 ) -> Response[ClusterEnvelope | ErrorResponse]:
     """Get cluster
+
+     A caller that may not read the cluster but reads something in it gets its id and name alone, with
+    access path.
 
     Args:
         id (UUID):
@@ -162,6 +171,9 @@ async def asyncio(
     client: AuthenticatedClient,
 ) -> ClusterEnvelope | ErrorResponse | None:
     """Get cluster
+
+     A caller that may not read the cluster but reads something in it gets its id and name alone, with
+    access path.
 
     Args:
         id (UUID):

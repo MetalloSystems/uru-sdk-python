@@ -19,13 +19,15 @@ class VMFailover:
         attempts (int | Unset): How many restart attempts have been made.
         datastore_id (str | Unset): Names the SAN datastore its node lost, for a VM restarted elsewhere while its node
             stayed up; omitted when its node failed.
-        from_node_id (str | Unset): The UUID of the node the VM was running on when it failed.
+        from_node_id (str | Unset): The UUID of the node the VM was running on when it failed. Empty when the caller may
+            not read that node.
         reason (str | Unset): A sentence saying why the VM is in its state.
         state (VMFailoverState | Unset): Pending (waiting to be restarted), restarting, restarted, skipped (the VM was
             not running or its restart priority is disabled), failed, or awaiting_return (restarts on its own node once that
             node is back).
         task_id (str | Unset): The UUID of the task that restarts the VM. Omitted until a restart has started.
-        to_node_id (str | Unset): The UUID of the node chosen to restart the VM. Omitted until one is chosen.
+        to_node_id (str | Unset): The UUID of the node chosen to restart the VM. Omitted until one is chosen, or when
+            the caller may not read it.
         vm_id (str | Unset): The UUID of the VM.
         vm_name (str | Unset): The VM's name.
     """

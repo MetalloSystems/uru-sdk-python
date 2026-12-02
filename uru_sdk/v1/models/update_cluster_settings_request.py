@@ -22,6 +22,8 @@ class UpdateClusterSettingsRequest:
     """
     Attributes:
         balancer (BalancerSettings | Unset): The workload-balancing policy to set.
+        cpu_baseline (str | Unset): The CPU the cluster's vms boot with: host, or the model of a CPU baseline every node
+            of the cluster runs (409 when one does not). Empty keeps the cluster's setting. Example: EPYC-Rome.
         ha (HASettingsUpdate | Unset): The high-availability policy to set.
         host_memory_reserve_mb (int | Unset): The memory in MiB to hold back on every node for the hypervisor itself, 0
             to 1048576.
@@ -30,6 +32,7 @@ class UpdateClusterSettingsRequest:
     """
 
     balancer: BalancerSettings | Unset = UNSET
+    cpu_baseline: str | Unset = UNSET
     ha: HASettingsUpdate | Unset = UNSET
     host_memory_reserve_mb: int | Unset = UNSET
     tools_update: UpdateClusterSettingsRequestToolsUpdate | Unset = UNSET
@@ -39,6 +42,8 @@ class UpdateClusterSettingsRequest:
         balancer: dict[str, Any] | Unset = UNSET
         if not isinstance(self.balancer, Unset):
             balancer = self.balancer.to_dict()
+
+        cpu_baseline = self.cpu_baseline
 
         ha: dict[str, Any] | Unset = UNSET
         if not isinstance(self.ha, Unset):
@@ -55,6 +60,8 @@ class UpdateClusterSettingsRequest:
         field_dict.update({})
         if balancer is not UNSET:
             field_dict["balancer"] = balancer
+        if cpu_baseline is not UNSET:
+            field_dict["cpu_baseline"] = cpu_baseline
         if ha is not UNSET:
             field_dict["ha"] = ha
         if host_memory_reserve_mb is not UNSET:
@@ -77,6 +84,8 @@ class UpdateClusterSettingsRequest:
         else:
             balancer = BalancerSettings.from_dict(_balancer)
 
+        cpu_baseline = d.pop("cpu_baseline", UNSET)
+
         _ha = d.pop("ha", UNSET)
         ha: HASettingsUpdate | Unset
         if isinstance(_ha, Unset):
@@ -95,6 +104,7 @@ class UpdateClusterSettingsRequest:
 
         update_cluster_settings_request = cls(
             balancer=balancer,
+            cpu_baseline=cpu_baseline,
             ha=ha,
             host_memory_reserve_mb=host_memory_reserve_mb,
             tools_update=tools_update,

@@ -6,6 +6,7 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.folder_node_access import FolderNodeAccess
 from ..models.folder_node_resource_type import FolderNodeResourceType
 from ..types import UNSET, Unset
 
@@ -16,22 +17,24 @@ T = TypeVar("T", bound="FolderNode")
 class FolderNode:
     """
     Attributes:
+        access (FolderNodeAccess | Unset): path for a folder the caller does not read but sees because something it
+            reads is inside: only its id, name, resource type and parent are given. Absent otherwise.
         children (list[FolderNode] | Unset): The folders directly inside this one, each with its own subtree. Empty for
             a folder with no sub-folders.
-        cluster_id (str | Unset): The cluster this folder is attached to, not part of its identity.
         created_at (str | Unset): When the folder was created.
         id (str | Unset): The folder's UUID.
-        item_count (int | Unset): The number of resources filed directly into this folder, not a rollup over its
+        item_count (int | Unset): The resources the caller may see filed directly in this folder, not a rollup over its
             subtree.
         name (str | Unset): The folder's name, unique among the folders with the same parent and resource type.
         parent_id (str | Unset): The UUID of the folder this one is inside. Null for a root-level folder.
-        resource_type (FolderNodeResourceType | Unset): What the folder holds: vm or datastore. A folder only holds its
-            own type, and so does everything nested in it.
+        resource_type (FolderNodeResourceType | Unset): What the folder holds: vm, datastore, network (a Network folder
+            holds networks, routers and security groups) or image. A folder only holds its own type, and so does everything
+            nested in it.
         updated_at (str | Unset): When the folder was last renamed or moved.
     """
 
+    access: FolderNodeAccess | Unset = UNSET
     children: list[FolderNode] | Unset = UNSET
-    cluster_id: str | Unset = UNSET
     created_at: str | Unset = UNSET
     id: str | Unset = UNSET
     item_count: int | Unset = UNSET
@@ -42,14 +45,16 @@ class FolderNode:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        access: str | Unset = UNSET
+        if not isinstance(self.access, Unset):
+            access = self.access.value
+
         children: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.children, Unset):
             children = []
             for children_item_data in self.children:
                 children_item = children_item_data.to_dict()
                 children.append(children_item)
-
-        cluster_id = self.cluster_id
 
         created_at = self.created_at
 
@@ -70,10 +75,10 @@ class FolderNode:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if access is not UNSET:
+            field_dict["access"] = access
         if children is not UNSET:
             field_dict["children"] = children
-        if cluster_id is not UNSET:
-            field_dict["cluster_id"] = cluster_id
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
         if id is not UNSET:
@@ -94,6 +99,13 @@ class FolderNode:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        _access = d.pop("access", UNSET)
+        access: FolderNodeAccess | Unset
+        if isinstance(_access, Unset):
+            access = UNSET
+        else:
+            access = FolderNodeAccess(_access)
+
         _children = d.pop("children", UNSET)
         children: list[FolderNode] | Unset = UNSET
         if _children is not UNSET:
@@ -102,8 +114,6 @@ class FolderNode:
                 children_item = FolderNode.from_dict(children_item_data)
 
                 children.append(children_item)
-
-        cluster_id = d.pop("cluster_id", UNSET)
 
         created_at = d.pop("created_at", UNSET)
 
@@ -125,8 +135,8 @@ class FolderNode:
         updated_at = d.pop("updated_at", UNSET)
 
         folder_node = cls(
+            access=access,
             children=children,
-            cluster_id=cluster_id,
             created_at=created_at,
             id=id,
             item_count=item_count,

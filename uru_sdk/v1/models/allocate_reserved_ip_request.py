@@ -18,8 +18,8 @@ class AllocateReservedIPRequest:
         network_id (str): The UUID of the external network to take the address from.
         cluster_id (str | Unset): The cluster the reserved IP is for, one of the network's clusters (422 otherwise).
             Omitted means the network's only cluster, and is refused (422) when the network is in several.
-        ip_address (str | Unset): The IPv4 address to claim. Omitted means the next free address. A taken address is
-            refused with 409.
+        ip_address (str | Unset): The IPv4 address to claim. Omitted means a free address picked at random. A taken
+            address is refused with 409.
     """
 
     network_id: str

@@ -77,6 +77,11 @@ def _parse_response(
 
         return response_409
 
+    if response.status_code == 413:
+        response_413 = ErrorResponse.from_dict(response.json())
+
+        return response_413
+
     if response.status_code == 422:
         response_422 = ErrorResponse.from_dict(response.json())
 
@@ -86,11 +91,6 @@ def _parse_response(
         response_500 = ErrorResponse.from_dict(response.json())
 
         return response_500
-
-    if response.status_code == 503:
-        response_503 = ErrorResponse.from_dict(response.json())
-
-        return response_503
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -119,7 +119,9 @@ def sync_detailed(
 
      Claims the gateway's public address on the external network (the router's gateway network unless
     another is given) and deploys its appliance in the background. 402 without the license's vpn
-    feature; 422 when a node that carries the external network runs an image without the VPN appliance.
+    feature; 422 without control's encryption_key (which seals the VPN's keys, so every VPN route
+    answers 422 without it) or when a node that carries the external network runs an image without the
+    VPN appliance.
 
     Args:
         id (UUID):
@@ -155,7 +157,9 @@ def sync(
 
      Claims the gateway's public address on the external network (the router's gateway network unless
     another is given) and deploys its appliance in the background. 402 without the license's vpn
-    feature; 422 when a node that carries the external network runs an image without the VPN appliance.
+    feature; 422 without control's encryption_key (which seals the VPN's keys, so every VPN route
+    answers 422 without it) or when a node that carries the external network runs an image without the
+    VPN appliance.
 
     Args:
         id (UUID):
@@ -186,7 +190,9 @@ async def asyncio_detailed(
 
      Claims the gateway's public address on the external network (the router's gateway network unless
     another is given) and deploys its appliance in the background. 402 without the license's vpn
-    feature; 422 when a node that carries the external network runs an image without the VPN appliance.
+    feature; 422 without control's encryption_key (which seals the VPN's keys, so every VPN route
+    answers 422 without it) or when a node that carries the external network runs an image without the
+    VPN appliance.
 
     Args:
         id (UUID):
@@ -220,7 +226,9 @@ async def asyncio(
 
      Claims the gateway's public address on the external network (the router's gateway network unless
     another is given) and deploys its appliance in the background. 402 without the license's vpn
-    feature; 422 when a node that carries the external network runs an image without the VPN appliance.
+    feature; 422 without control's encryption_key (which seals the VPN's keys, so every VPN route
+    answers 422 without it) or when a node that carries the external network runs an image without the
+    VPN appliance.
 
     Args:
         id (UUID):

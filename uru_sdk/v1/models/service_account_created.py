@@ -18,6 +18,8 @@ class ServiceAccountCreated:
         ai_capabilities (list[str] | Unset): What the account's MCP token may do: read always, then any of write, delete
             and administer. It never exceeds what the account's role bindings allow, and the account's /api/v1 token is not
             limited by it.
+        ai_paused (bool | Unset): Whether an administrator paused the account's MCP token in AI Clients: its MCP calls
+            are refused until one resumes it. The account's /api/v1 token is not affected.
         client_secret (str | Unset): The secret to send with the client_id when requesting a token. It is shown only in
             this response and cannot be read again.
         created_at (str | Unset): When the account was created.
@@ -28,6 +30,7 @@ class ServiceAccountCreated:
     """
 
     ai_capabilities: list[str] | Unset = UNSET
+    ai_paused: bool | Unset = UNSET
     client_secret: str | Unset = UNSET
     created_at: str | Unset = UNSET
     id: str | Unset = UNSET
@@ -39,6 +42,8 @@ class ServiceAccountCreated:
         ai_capabilities: list[str] | Unset = UNSET
         if not isinstance(self.ai_capabilities, Unset):
             ai_capabilities = self.ai_capabilities
+
+        ai_paused = self.ai_paused
 
         client_secret = self.client_secret
 
@@ -55,6 +60,8 @@ class ServiceAccountCreated:
         field_dict.update({})
         if ai_capabilities is not UNSET:
             field_dict["ai_capabilities"] = ai_capabilities
+        if ai_paused is not UNSET:
+            field_dict["ai_paused"] = ai_paused
         if client_secret is not UNSET:
             field_dict["client_secret"] = client_secret
         if created_at is not UNSET:
@@ -73,6 +80,8 @@ class ServiceAccountCreated:
         d = dict(src_dict)
         ai_capabilities = cast(list[str], d.pop("ai_capabilities", UNSET))
 
+        ai_paused = d.pop("ai_paused", UNSET)
+
         client_secret = d.pop("client_secret", UNSET)
 
         created_at = d.pop("created_at", UNSET)
@@ -85,6 +94,7 @@ class ServiceAccountCreated:
 
         service_account_created = cls(
             ai_capabilities=ai_capabilities,
+            ai_paused=ai_paused,
             client_secret=client_secret,
             created_at=created_at,
             id=id,

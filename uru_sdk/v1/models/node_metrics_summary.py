@@ -21,13 +21,15 @@ class NodeMetricsSummary:
     Attributes:
         end (str | Unset): The end of the window shared by every node.
         id (str | Unset): The UUID of the cluster.
-        nodes (list[NodeSummary] | Unset): Has one row for each node of the cluster.
+        nodes (list[NodeSummary] | Unset): Has one row for each node of the cluster the caller reads.
+        other_nodes (bool | Unset): True when the cluster has nodes the caller may not read, left out of nodes.
         start (str | Unset): The start of the window shared by every node.
     """
 
     end: str | Unset = UNSET
     id: str | Unset = UNSET
     nodes: list[NodeSummary] | Unset = UNSET
+    other_nodes: bool | Unset = UNSET
     start: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -43,6 +45,8 @@ class NodeMetricsSummary:
                 nodes_item = nodes_item_data.to_dict()
                 nodes.append(nodes_item)
 
+        other_nodes = self.other_nodes
+
         start = self.start
 
         field_dict: dict[str, Any] = {}
@@ -54,6 +58,8 @@ class NodeMetricsSummary:
             field_dict["id"] = id
         if nodes is not UNSET:
             field_dict["nodes"] = nodes
+        if other_nodes is not UNSET:
+            field_dict["other_nodes"] = other_nodes
         if start is not UNSET:
             field_dict["start"] = start
 
@@ -77,12 +83,15 @@ class NodeMetricsSummary:
 
                 nodes.append(nodes_item)
 
+        other_nodes = d.pop("other_nodes", UNSET)
+
         start = d.pop("start", UNSET)
 
         node_metrics_summary = cls(
             end=end,
             id=id,
             nodes=nodes,
+            other_nodes=other_nodes,
             start=start,
         )
 

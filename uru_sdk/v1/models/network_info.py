@@ -38,6 +38,8 @@ class NetworkInfo:
         dns_servers (list[str] | Unset): Handed out through DHCP; empty means none.
         external (bool | Unset): Marks a managed "vlan" network that may serve as a router's external gateway and as a
             reserved IP pool.
+        folder_id (str | Unset): The Network folder the network is filed in; omitted when it is in none. The built-in
+            Management network is never filed.
         gateway (str | Unset): The default route vms on this network get through DHCP: the router interface's address
             while the network is attached to a router, the network's own gateway otherwise, empty when it has none.
         ip_range_end (str | Unset): The last address of the allocatable slice of CIDR. With ip_range_start empty, the
@@ -49,20 +51,24 @@ class NetworkInfo:
         mtu (int | Unset): The MTU vms on this network see, handed out through DHCP (1280-9000, default 1500). An
             overlay network needs an underlay of at least MTU+58 on every node; see Node.underlay_warning.
         name (str | Unset): The network's display name.
-        other_cluster_count (int | Unset): How many more clusters the network is available in, which the caller cannot
-            read and are not named.
+        other_cluster_count (int | Unset): Deprecated. Deprecated, read other_clusters instead. 1 when the network is
+            available in clusters the caller cannot read too, else 0, never a count of them.
+        other_clusters (bool | Unset): True when the network is available in clusters the caller cannot read too, never
+            named or counted.
+        other_router (bool | Unset): True when the network is attached to a router the caller may not read. Its id and
+            name are left out.
         outbound (NetworkOutbound | Unset): How traffic from vms on this network leaves it: path says which way, and the
             rest is set only when path is "router": router is the router the network is attached to, external_network that
             router's external gateway network, external_ip its address there, and snat whether it rewrites the vms'
             addresses to external_ip.
-        router_id (str | Unset): The router this network is attached to (a network has at most one); omitted when
-            unrouted.
+        router_id (str | Unset): The router this network is attached to (a network has at most one). Omitted when
+            unrouted, and for a router the caller may not read.
         uplink_id (str | Unset): Set only for a "vlan" network: the uplink it rides in its cluster_id. cluster_uplinks
             has the uplink of every cluster.
         uplink_name (str | Unset): The name of the uplink in uplink_id, for display. Set only for a "vlan" network.
         uuid (str | Unset): The network's id.
         vlan_id (int | Unset): Set only for a "vlan" network; omitted (untagged) otherwise.
-        vm_count (int | Unset): The number of VM nics on this network.
+        vm_count (int | Unset): The number of VM nics on this network that belong to vms the caller reads.
     """
 
     bridge_name: str | Unset = UNSET
@@ -75,6 +81,7 @@ class NetworkInfo:
     dhcp_guard: bool | Unset = UNSET
     dns_servers: list[str] | Unset = UNSET
     external: bool | Unset = UNSET
+    folder_id: str | Unset = UNSET
     gateway: str | Unset = UNSET
     ip_range_end: str | Unset = UNSET
     ip_range_start: str | Unset = UNSET
@@ -82,6 +89,8 @@ class NetworkInfo:
     mtu: int | Unset = UNSET
     name: str | Unset = UNSET
     other_cluster_count: int | Unset = UNSET
+    other_clusters: bool | Unset = UNSET
+    other_router: bool | Unset = UNSET
     outbound: NetworkOutbound | Unset = UNSET
     router_id: str | Unset = UNSET
     uplink_id: str | Unset = UNSET
@@ -121,6 +130,8 @@ class NetworkInfo:
 
         external = self.external
 
+        folder_id = self.folder_id
+
         gateway = self.gateway
 
         ip_range_end = self.ip_range_end
@@ -136,6 +147,10 @@ class NetworkInfo:
         name = self.name
 
         other_cluster_count = self.other_cluster_count
+
+        other_clusters = self.other_clusters
+
+        other_router = self.other_router
 
         outbound: dict[str, Any] | Unset = UNSET
         if not isinstance(self.outbound, Unset):
@@ -176,6 +191,8 @@ class NetworkInfo:
             field_dict["dns_servers"] = dns_servers
         if external is not UNSET:
             field_dict["external"] = external
+        if folder_id is not UNSET:
+            field_dict["folder_id"] = folder_id
         if gateway is not UNSET:
             field_dict["gateway"] = gateway
         if ip_range_end is not UNSET:
@@ -190,6 +207,10 @@ class NetworkInfo:
             field_dict["name"] = name
         if other_cluster_count is not UNSET:
             field_dict["other_cluster_count"] = other_cluster_count
+        if other_clusters is not UNSET:
+            field_dict["other_clusters"] = other_clusters
+        if other_router is not UNSET:
+            field_dict["other_router"] = other_router
         if outbound is not UNSET:
             field_dict["outbound"] = outbound
         if router_id is not UNSET:
@@ -240,6 +261,8 @@ class NetworkInfo:
 
         external = d.pop("external", UNSET)
 
+        folder_id = d.pop("folder_id", UNSET)
+
         gateway = d.pop("gateway", UNSET)
 
         ip_range_end = d.pop("ip_range_end", UNSET)
@@ -258,6 +281,10 @@ class NetworkInfo:
         name = d.pop("name", UNSET)
 
         other_cluster_count = d.pop("other_cluster_count", UNSET)
+
+        other_clusters = d.pop("other_clusters", UNSET)
+
+        other_router = d.pop("other_router", UNSET)
 
         _outbound = d.pop("outbound", UNSET)
         outbound: NetworkOutbound | Unset
@@ -289,6 +316,7 @@ class NetworkInfo:
             dhcp_guard=dhcp_guard,
             dns_servers=dns_servers,
             external=external,
+            folder_id=folder_id,
             gateway=gateway,
             ip_range_end=ip_range_end,
             ip_range_start=ip_range_start,
@@ -296,6 +324,8 @@ class NetworkInfo:
             mtu=mtu,
             name=name,
             other_cluster_count=other_cluster_count,
+            other_clusters=other_clusters,
+            other_router=other_router,
             outbound=outbound,
             router_id=router_id,
             uplink_id=uplink_id,

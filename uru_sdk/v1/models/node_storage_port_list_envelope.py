@@ -19,10 +19,12 @@ T = TypeVar("T", bound="NodeStoragePortListEnvelope")
 class NodeStoragePortListEnvelope:
     """
     Attributes:
-        data (list[NodeStoragePortInfo] | Unset):
+        data (list[NodeStoragePortInfo] | Unset): The rows of the nodes the caller reads.
+        other_nodes (bool | Unset): True when the cluster has nodes the caller may not read, left out of data.
     """
 
     data: list[NodeStoragePortInfo] | Unset = UNSET
+    other_nodes: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -33,11 +35,15 @@ class NodeStoragePortListEnvelope:
                 data_item = data_item_data.to_dict()
                 data.append(data_item)
 
+        other_nodes = self.other_nodes
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if data is not UNSET:
             field_dict["data"] = data
+        if other_nodes is not UNSET:
+            field_dict["other_nodes"] = other_nodes
 
         return field_dict
 
@@ -55,8 +61,11 @@ class NodeStoragePortListEnvelope:
 
                 data.append(data_item)
 
+        other_nodes = d.pop("other_nodes", UNSET)
+
         node_storage_port_list_envelope = cls(
             data=data,
+            other_nodes=other_nodes,
         )
 
         node_storage_port_list_envelope.additional_properties = d

@@ -20,6 +20,11 @@ class AIClientGrant:
         client_id (str | Unset): The client's id.
         client_name (str | Unset): The name the client registered with.
         connected_at (str | Unset): When the person first connected the client.
+        last_used_at (str | Unset): When the client's last MCP call went through every refusal, kept to the minute. Null
+            when never. A call refused for a capability the client lacks, for terms of use not accepted or while paused, and
+            a tool call that ended in an error, are not uses.
+        paused (bool | Unset): Whether an administrator paused the client: its calls are refused until one resumes it,
+            and the person cannot disconnect it.
         updated_at (str | Unset): When the person last changed what it may do.
     """
 
@@ -27,6 +32,8 @@ class AIClientGrant:
     client_id: str | Unset = UNSET
     client_name: str | Unset = UNSET
     connected_at: str | Unset = UNSET
+    last_used_at: str | Unset = UNSET
+    paused: bool | Unset = UNSET
     updated_at: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -41,6 +48,10 @@ class AIClientGrant:
 
         connected_at = self.connected_at
 
+        last_used_at = self.last_used_at
+
+        paused = self.paused
+
         updated_at = self.updated_at
 
         field_dict: dict[str, Any] = {}
@@ -54,6 +65,10 @@ class AIClientGrant:
             field_dict["client_name"] = client_name
         if connected_at is not UNSET:
             field_dict["connected_at"] = connected_at
+        if last_used_at is not UNSET:
+            field_dict["last_used_at"] = last_used_at
+        if paused is not UNSET:
+            field_dict["paused"] = paused
         if updated_at is not UNSET:
             field_dict["updated_at"] = updated_at
 
@@ -70,6 +85,10 @@ class AIClientGrant:
 
         connected_at = d.pop("connected_at", UNSET)
 
+        last_used_at = d.pop("last_used_at", UNSET)
+
+        paused = d.pop("paused", UNSET)
+
         updated_at = d.pop("updated_at", UNSET)
 
         ai_client_grant = cls(
@@ -77,6 +96,8 @@ class AIClientGrant:
             client_id=client_id,
             client_name=client_name,
             connected_at=connected_at,
+            last_used_at=last_used_at,
+            paused=paused,
             updated_at=updated_at,
         )
 

@@ -16,6 +16,8 @@ class UsageThresholds:
     """The limits the idle and oversized verdicts use.
 
     Attributes:
+        at_cpu_limit_ratio (float | Unset): A VM is held at its CPU limit when its p95 CPU use, as a share of what its
+            CPU limit lets it use (0 to 1), is at least this.
         idle_cpu_ratio (float | Unset): A VM is idle only when its p95 CPU use, as a share of its vCPUs (0 to 1), is
             under this.
         idle_disk_io_bytes_per_second (float | Unset): A VM is idle only when also its average disk traffic (read plus
@@ -34,6 +36,7 @@ class UsageThresholds:
         target_memory_ratio (float | Unset): The p95 memory share (0 to 1) the advised memory would run at.
     """
 
+    at_cpu_limit_ratio: float | Unset = UNSET
     idle_cpu_ratio: float | Unset = UNSET
     idle_disk_io_bytes_per_second: float | Unset = UNSET
     idle_network_bytes_per_second: float | Unset = UNSET
@@ -47,6 +50,8 @@ class UsageThresholds:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        at_cpu_limit_ratio = self.at_cpu_limit_ratio
+
         idle_cpu_ratio = self.idle_cpu_ratio
 
         idle_disk_io_bytes_per_second = self.idle_disk_io_bytes_per_second
@@ -70,6 +75,8 @@ class UsageThresholds:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if at_cpu_limit_ratio is not UNSET:
+            field_dict["at_cpu_limit_ratio"] = at_cpu_limit_ratio
         if idle_cpu_ratio is not UNSET:
             field_dict["idle_cpu_ratio"] = idle_cpu_ratio
         if idle_disk_io_bytes_per_second is not UNSET:
@@ -96,6 +103,8 @@ class UsageThresholds:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        at_cpu_limit_ratio = d.pop("at_cpu_limit_ratio", UNSET)
+
         idle_cpu_ratio = d.pop("idle_cpu_ratio", UNSET)
 
         idle_disk_io_bytes_per_second = d.pop("idle_disk_io_bytes_per_second", UNSET)
@@ -117,6 +126,7 @@ class UsageThresholds:
         target_memory_ratio = d.pop("target_memory_ratio", UNSET)
 
         usage_thresholds = cls(
+            at_cpu_limit_ratio=at_cpu_limit_ratio,
             idle_cpu_ratio=idle_cpu_ratio,
             idle_disk_io_bytes_per_second=idle_disk_io_bytes_per_second,
             idle_network_bytes_per_second=idle_network_bytes_per_second,

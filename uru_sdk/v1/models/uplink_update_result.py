@@ -20,11 +20,13 @@ T = TypeVar("T", bound="UplinkUpdateResult")
 class UplinkUpdateResult:
     """
     Attributes:
-        nodes (list[NodeOpResult] | Unset): Has one outcome for each attached node.
+        nodes (list[NodeOpResult] | Unset): Has one outcome for each attached node the caller reads.
+        other_nodes (bool | Unset): True when nodes the caller may not read had an outcome too, left out of nodes.
         uplink (UplinkInfo | Unset): The saved uplink: its identity, teaming and the networks and roles that use it.
     """
 
     nodes: list[NodeOpResult] | Unset = UNSET
+    other_nodes: bool | Unset = UNSET
     uplink: UplinkInfo | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -36,6 +38,8 @@ class UplinkUpdateResult:
                 nodes_item = nodes_item_data.to_dict()
                 nodes.append(nodes_item)
 
+        other_nodes = self.other_nodes
+
         uplink: dict[str, Any] | Unset = UNSET
         if not isinstance(self.uplink, Unset):
             uplink = self.uplink.to_dict()
@@ -45,6 +49,8 @@ class UplinkUpdateResult:
         field_dict.update({})
         if nodes is not UNSET:
             field_dict["nodes"] = nodes
+        if other_nodes is not UNSET:
+            field_dict["other_nodes"] = other_nodes
         if uplink is not UNSET:
             field_dict["uplink"] = uplink
 
@@ -65,6 +71,8 @@ class UplinkUpdateResult:
 
                 nodes.append(nodes_item)
 
+        other_nodes = d.pop("other_nodes", UNSET)
+
         _uplink = d.pop("uplink", UNSET)
         uplink: UplinkInfo | Unset
         if isinstance(_uplink, Unset):
@@ -74,6 +82,7 @@ class UplinkUpdateResult:
 
         uplink_update_result = cls(
             nodes=nodes,
+            other_nodes=other_nodes,
             uplink=uplink,
         )
 

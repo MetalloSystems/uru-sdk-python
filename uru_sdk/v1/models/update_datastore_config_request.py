@@ -20,9 +20,9 @@ class UpdateDatastoreConfigRequest:
     """
     Attributes:
         cluster_ids (list[str] | Unset): Replaces the clusters the datastore is available in, one or more. An lvmthin or
-            san datastore stays in its one cluster, and one in a folder in one (422). A cluster taken out must have no vm
-            with a disk or an ISO on the datastore (409, naming them). The caller must manage datastores in every cluster it
-            is in now and every one it adds. Omitted leaves them as they are.
+            san datastore stays in its one cluster (422). A cluster taken out must have no vm with a disk or an ISO on the
+            datastore (409, naming them). Every cluster added or taken out needs cluster.attach. Omitted leaves them as they
+            are.
         config (DatastoreConfigRequest | Unset): Holds the settings that depend on the datastore type, as when it was
             created. Only the config changes, never the type. Omitted leaves the config as it is.
     """

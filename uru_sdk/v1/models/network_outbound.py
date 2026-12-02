@@ -10,6 +10,7 @@ from ..models.network_outbound_path import NetworkOutboundPath
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.cluster_gateway import ClusterGateway
     from ..models.named_ref import NamedRef
 
 
@@ -23,9 +24,14 @@ class NetworkOutbound:
     external_ip its address there, and snat whether it rewrites the vms' addresses to external_ip.
 
         Attributes:
-            external_ip (str | Unset): The router's address on external_network; set only when path is "router".
+            cluster_external_ips (list[ClusterGateway] | Unset): The address the router's gateway holds on external_network
+                in each of the network's clusters it routes: vms of each cluster leave through their own cluster's gateway, from
+                its address. Set only when path is "router".
+            external_ip (str | Unset): Deprecated, read cluster_external_ips instead. The address vms of the cluster
+                cluster_id shows leave from; set only when path is "router".
             external_network (NamedRef | Unset): Each name a resource by its id and name: the router the network is attached
-                to, and the external network that router's gateway sits on. Both are set only when path is "router".
+                to, and the external network that router's gateway sits on. Each is set only when path is "router", and only for
+                a caller who reads it.
             path (NetworkOutboundPath | Unset): "router" when the network is attached to a router that has an external
                 gateway: vms send to the router, which routes out through external_network from external_ip. With snat on, the
                 router rewrites their addresses to external_ip, so they reach whatever the external network reaches. With snat
@@ -39,11 +45,13 @@ class NetworkOutbound:
                 Path is "none" for an overlay network that is not attached to a router, or is attached to one without an
                 external gateway: vms reach only the network itself and the networks that router connects.
             router (NamedRef | Unset): Each name a resource by its id and name: the router the network is attached to, and
-                the external network that router's gateway sits on. Both are set only when path is "router".
+                the external network that router's gateway sits on. Each is set only when path is "router", and only for a
+                caller who reads it.
             snat (bool | Unset): Whether the router rewrites the vms' addresses to external_ip; set only when path is
                 "router".
     """
 
+    cluster_external_ips: list[ClusterGateway] | Unset = UNSET
     external_ip: str | Unset = UNSET
     external_network: NamedRef | Unset = UNSET
     path: NetworkOutboundPath | Unset = UNSET
@@ -52,6 +60,13 @@ class NetworkOutbound:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        cluster_external_ips: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.cluster_external_ips, Unset):
+            cluster_external_ips = []
+            for cluster_external_ips_item_data in self.cluster_external_ips:
+                cluster_external_ips_item = cluster_external_ips_item_data.to_dict()
+                cluster_external_ips.append(cluster_external_ips_item)
+
         external_ip = self.external_ip
 
         external_network: dict[str, Any] | Unset = UNSET
@@ -71,6 +86,8 @@ class NetworkOutbound:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if cluster_external_ips is not UNSET:
+            field_dict["cluster_external_ips"] = cluster_external_ips
         if external_ip is not UNSET:
             field_dict["external_ip"] = external_ip
         if external_network is not UNSET:
@@ -86,9 +103,19 @@ class NetworkOutbound:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.cluster_gateway import ClusterGateway
         from ..models.named_ref import NamedRef
 
         d = dict(src_dict)
+        _cluster_external_ips = d.pop("cluster_external_ips", UNSET)
+        cluster_external_ips: list[ClusterGateway] | Unset = UNSET
+        if _cluster_external_ips is not UNSET:
+            cluster_external_ips = []
+            for cluster_external_ips_item_data in _cluster_external_ips:
+                cluster_external_ips_item = ClusterGateway.from_dict(cluster_external_ips_item_data)
+
+                cluster_external_ips.append(cluster_external_ips_item)
+
         external_ip = d.pop("external_ip", UNSET)
 
         _external_network = d.pop("external_network", UNSET)
@@ -115,6 +142,7 @@ class NetworkOutbound:
         snat = d.pop("snat", UNSET)
 
         network_outbound = cls(
+            cluster_external_ips=cluster_external_ips,
             external_ip=external_ip,
             external_network=external_network,
             path=path,

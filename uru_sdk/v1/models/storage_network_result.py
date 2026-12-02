@@ -21,11 +21,13 @@ class StorageNetworkResult:
     """
     Attributes:
         network (StorageNetwork | Unset): The saved storage network: the paths nodes reach iSCSI targets over.
-        nodes (list[NodeOpResult] | Unset): Has one outcome for each node of the cluster.
+        nodes (list[NodeOpResult] | Unset): Has one outcome for each node of the cluster the caller reads.
+        other_nodes (bool | Unset): True when nodes the caller may not read had an outcome too, left out of nodes.
     """
 
     network: StorageNetwork | Unset = UNSET
     nodes: list[NodeOpResult] | Unset = UNSET
+    other_nodes: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -40,6 +42,8 @@ class StorageNetworkResult:
                 nodes_item = nodes_item_data.to_dict()
                 nodes.append(nodes_item)
 
+        other_nodes = self.other_nodes
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -47,6 +51,8 @@ class StorageNetworkResult:
             field_dict["network"] = network
         if nodes is not UNSET:
             field_dict["nodes"] = nodes
+        if other_nodes is not UNSET:
+            field_dict["other_nodes"] = other_nodes
 
         return field_dict
 
@@ -72,9 +78,12 @@ class StorageNetworkResult:
 
                 nodes.append(nodes_item)
 
+        other_nodes = d.pop("other_nodes", UNSET)
+
         storage_network_result = cls(
             network=network,
             nodes=nodes,
+            other_nodes=other_nodes,
         )
 
         storage_network_result.additional_properties = d

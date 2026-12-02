@@ -21,17 +21,17 @@ class UpdateNetworkRequest:
     Attributes:
         cluster_ids (list[str] | Unset): Replaces the clusters the network is available in, one or more. A cluster taken
             out must have no vm with a NIC on the network, router attached to it or reserved IP on it (409, naming them).
-            The caller must manage networks in every cluster it is in now and every one it adds.
+            Every cluster added or taken out needs cluster.attach.
         cluster_uplinks (list[ClusterUplinkRequest] | Unset): For a VLAN network, the uplink it rides in each cluster
             cluster_ids adds, as on create. A cluster it is in already keeps its uplink: changing it is a 422. A network on
             the Management uplink rides it in a cluster added without one.
         dhcp_guard (bool | Unset): Turns the DHCP guard on or off; overlay networks only.
         dns_servers (list[str] | Unset): Replaces the IPv4 addresses handed out through DHCP. An empty list clears them.
         enable_dhcp (bool | Unset): Turns DHCP on or off for the network.
-        external (bool | Unset): Marks a VLAN network with a cidr as a router gateway and reserved IP pool. It can be
-            turned off only while no router gateway or reserved IP uses the network.
-        gateway (str | Unset): The new gateway IPv4 address, inside the subnet. An empty string clears it. Refused while
-            a router is attached, since its interface holds that address.
+        external (bool | Unset): Marks a VLAN network with a cidr and a gateway as a router gateway and reserved IP
+            pool. It can be turned off only while no router gateway or reserved IP uses the network.
+        gateway (str | Unset): The new gateway IPv4 address, inside the subnet. An empty string clears it, which an
+            external network refuses (422). Refused while a router is attached, since its interface holds that address.
         ip_range_end (str | Unset): The last address vms may be given. Set it together with ip_range_start. Both empty
             means the whole subnet.
         ip_range_start (str | Unset): The first address vms may be given. Set it together with ip_range_end. Both empty

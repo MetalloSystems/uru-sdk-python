@@ -73,7 +73,7 @@ def sync_detailed(
     """Delete service account
 
      Requires the admin role. Any access token already issued to this account is rejected on its next
-    use.
+    use, and its API keys are deleted.
 
     Args:
         id (UUID):
@@ -105,7 +105,7 @@ def sync(
     """Delete service account
 
      Requires the admin role. Any access token already issued to this account is rejected on its next
-    use.
+    use, and its API keys are deleted.
 
     Args:
         id (UUID):
@@ -132,7 +132,7 @@ async def asyncio_detailed(
     """Delete service account
 
      Requires the admin role. Any access token already issued to this account is rejected on its next
-    use.
+    use, and its API keys are deleted.
 
     Args:
         id (UUID):
@@ -162,7 +162,7 @@ async def asyncio(
     """Delete service account
 
      Requires the admin role. Any access token already issued to this account is rejected on its next
-    use.
+    use, and its API keys are deleted.
 
     Args:
         id (UUID):

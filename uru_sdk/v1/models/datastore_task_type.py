@@ -9,7 +9,9 @@ class DatastoreTaskType(str, Enum):
     DATASTORE_GROW = "datastore.grow"
     DATASTORE_IMPORT = "datastore.import"
     DATASTORE_LEFTOVER_WIPE = "datastore.leftover.wipe"
+    DATASTORE_VOLUME_CREATE = "datastore.volume.create"
     DATASTORE_VOLUME_DELETE = "datastore.volume.delete"
+    DATASTORE_VOLUME_FILL = "datastore.volume.fill"
     DATASTORE_VOLUME_FLATTEN = "datastore.volume.flatten"
 
     def __str__(self) -> str:

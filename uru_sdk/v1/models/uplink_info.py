@@ -29,12 +29,14 @@ class UplinkInfo:
         lacp_rate (UplinkInfoLacpRate | Unset): How often the switch is asked to send LACP messages: "slow" (default) or
             "fast". Meaningful only for "lacp".
         name (str | Unset): The uplink's display name.
-        network_count (int | Unset): The number of VLAN networks riding on this uplink.
+        network_count (int | Unset): The number of VLAN networks riding on this uplink that the caller reads.
+        other_networks (bool | Unset): True when VLAN networks the caller may not read ride it too. They are never
+            counted or named.
         physnet_name (str | Unset): The physical network name the uplink's VLAN networks are bridged onto, mapped to the
             bridge on every attached node. It is derived from bridge_name and never typed (an uplink from before the
             derivation keeps the name it was given); the built-in uplink has none.
-        role (UplinkInfoRole | Unset): Derived for display: "overlay" (the cluster's overlay transport), "vlan" (carries
-            VLAN networks), "both", or "" (neither).
+        role (UplinkInfoRole | Unset): Derived for display from what the caller reads: "overlay" (the cluster's overlay
+            transport), "vlan" (carries VLAN networks the caller reads), "both", or "" (neither).
         teaming_mode (UplinkInfoTeamingMode | Unset): How the uplink's nics on each node are teamed: "failover" (active-
             backup, the default), "load_balance" (source-MAC hashing) or "lacp" (needs a matching switch LAG and >= 2 nics
             on every node). One NIC is a plain port whatever the mode.
@@ -48,6 +50,7 @@ class UplinkInfo:
     lacp_rate: UplinkInfoLacpRate | Unset = UNSET
     name: str | Unset = UNSET
     network_count: int | Unset = UNSET
+    other_networks: bool | Unset = UNSET
     physnet_name: str | Unset = UNSET
     role: UplinkInfoRole | Unset = UNSET
     teaming_mode: UplinkInfoTeamingMode | Unset = UNSET
@@ -70,6 +73,8 @@ class UplinkInfo:
         name = self.name
 
         network_count = self.network_count
+
+        other_networks = self.other_networks
 
         physnet_name = self.physnet_name
 
@@ -100,6 +105,8 @@ class UplinkInfo:
             field_dict["name"] = name
         if network_count is not UNSET:
             field_dict["network_count"] = network_count
+        if other_networks is not UNSET:
+            field_dict["other_networks"] = other_networks
         if physnet_name is not UNSET:
             field_dict["physnet_name"] = physnet_name
         if role is not UNSET:
@@ -133,6 +140,8 @@ class UplinkInfo:
 
         network_count = d.pop("network_count", UNSET)
 
+        other_networks = d.pop("other_networks", UNSET)
+
         physnet_name = d.pop("physnet_name", UNSET)
 
         _role = d.pop("role", UNSET)
@@ -159,6 +168,7 @@ class UplinkInfo:
             lacp_rate=lacp_rate,
             name=name,
             network_count=network_count,
+            other_networks=other_networks,
             physnet_name=physnet_name,
             role=role,
             teaming_mode=teaming_mode,

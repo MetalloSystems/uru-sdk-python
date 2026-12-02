@@ -28,8 +28,9 @@ class ISCSITarget:
         id (str | Unset): The target's id (UUID).
         iqn (str | Unset): The target's iSCSI qualified name, e.g. "iqn.2001-05.com.example:array1.lun0".
         name (str | Unset): The target's display name.
-        nodes (list[ISCSITargetNode] | Unset): Each node of the cluster with how many of the sessions it should hold to
-            this target are logged in.
+        nodes (list[ISCSITargetNode] | Unset): Each node of the cluster the caller reads with how many of the sessions
+            it should hold to this target are logged in.
+        other_nodes (bool | Unset): True when the cluster has nodes the caller may not read, left out of nodes.
         portals (list[ISCSIPortal] | Unset): The addresses the target is reached at.
         updated_at (str | Unset): When the target was last changed.
     """
@@ -42,6 +43,7 @@ class ISCSITarget:
     iqn: str | Unset = UNSET
     name: str | Unset = UNSET
     nodes: list[ISCSITargetNode] | Unset = UNSET
+    other_nodes: bool | Unset = UNSET
     portals: list[ISCSIPortal] | Unset = UNSET
     updated_at: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -67,6 +69,8 @@ class ISCSITarget:
             for nodes_item_data in self.nodes:
                 nodes_item = nodes_item_data.to_dict()
                 nodes.append(nodes_item)
+
+        other_nodes = self.other_nodes
 
         portals: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.portals, Unset):
@@ -96,6 +100,8 @@ class ISCSITarget:
             field_dict["name"] = name
         if nodes is not UNSET:
             field_dict["nodes"] = nodes
+        if other_nodes is not UNSET:
+            field_dict["other_nodes"] = other_nodes
         if portals is not UNSET:
             field_dict["portals"] = portals
         if updated_at is not UNSET:
@@ -132,6 +138,8 @@ class ISCSITarget:
 
                 nodes.append(nodes_item)
 
+        other_nodes = d.pop("other_nodes", UNSET)
+
         _portals = d.pop("portals", UNSET)
         portals: list[ISCSIPortal] | Unset = UNSET
         if _portals is not UNSET:
@@ -152,6 +160,7 @@ class ISCSITarget:
             iqn=iqn,
             name=name,
             nodes=nodes,
+            other_nodes=other_nodes,
             portals=portals,
             updated_at=updated_at,
         )

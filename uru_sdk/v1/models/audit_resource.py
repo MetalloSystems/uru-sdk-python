@@ -20,7 +20,7 @@ class AuditResource:
             request.
         name (str | Unset): The resource's name when the action was recorded, so the entry stays readable after the
             resource is renamed or deleted.
-        type_ (str | Unset): The kind of resource, such as vm, node, datastore, network, router, snapshot, backup, user,
+        type_ (str | Unset): The kind of resource, such as vm, node, datastore, network, router, snapshot, user,
             service_account or license.
     """
 

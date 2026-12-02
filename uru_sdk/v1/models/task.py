@@ -12,6 +12,7 @@ from ..models.task_status import TaskStatus
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.task_initiator_type_0 import TaskInitiatorType0
     from ..models.task_result_type_0 import TaskResultType0
 
 
@@ -22,16 +23,26 @@ T = TypeVar("T", bound="Task")
 class Task:
     """
     Attributes:
+        cluster_id (None | str | Unset): The cluster the task was created in, which it keeps once its VM, node or
+            datastore is deleted. For a datastore in several clusters it is the datastore's primary cluster. Null for a task
+            in no cluster.
         created_at (str | Unset): When the task was queued.
         datastore_id (None | str | Unset): The datastore a datastore task acts on. Null otherwise.
         dest_node_id (None | str | Unset): The destination node of a migration. Null otherwise.
         id (str | Unset): The task's UUID. Poll it with GET /tasks/{id}.
+        initiator (None | TaskInitiatorType0 | Unset): Who started the task. Served to any holder of task.read on it, as
+            vSphere shows who started a task, so the name reaches MCP clients' read tools too. Null for a task whose
+            initiator is unknown: one started before initiators were recorded, with no audit entry to recover it from, or
+            one still running when they began to be.
         message (str | Unset): Why a task ended with a warning or an error.
         node_id (None | str | Unset): The node a node-level task (maintenance, an update) acts on. Null otherwise.
+        object_id (None | str | Unset): The object the task acts on. Null for a task on no object.
         outcome (TaskOutcome | Unset): How a settled task ended: ok, warning (done, with something to look at) or error.
             It reads ok until the task settles.
-        parent_task_id (None | str | Unset): The task this one runs under, such as a provisioning request's VM tasks.
-            Null for a top-level task.
+        parent_task_id (None | str | Unset): The task this one follows from: the one whose request or work set it off,
+            such as a provisioning request's VM tasks, a cluster update's node steps, an evacuation's migrations or a
+            failover's restarts. A task set off that way is Uru's (initiator kind uru), and the task it follows names who
+            asked. Null for a task started on its own.
         progress (int | None | Unset): The percentage done, 0 to 100. Null when the operation reports none.
         progress_message (str | Unset): What the operation is doing now.
         resource_name (str | Unset): The name of the resource the task acts on.
@@ -45,12 +56,15 @@ class Task:
         vm_id (None | str | Unset): The VM the task acts on. Null for a task on no VM.
     """
 
+    cluster_id: None | str | Unset = UNSET
     created_at: str | Unset = UNSET
     datastore_id: None | str | Unset = UNSET
     dest_node_id: None | str | Unset = UNSET
     id: str | Unset = UNSET
+    initiator: None | TaskInitiatorType0 | Unset = UNSET
     message: str | Unset = UNSET
     node_id: None | str | Unset = UNSET
+    object_id: None | str | Unset = UNSET
     outcome: TaskOutcome | Unset = UNSET
     parent_task_id: None | str | Unset = UNSET
     progress: int | None | Unset = UNSET
@@ -65,7 +79,14 @@ class Task:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.task_initiator_type_0 import TaskInitiatorType0
         from ..models.task_result_type_0 import TaskResultType0
+
+        cluster_id: None | str | Unset
+        if isinstance(self.cluster_id, Unset):
+            cluster_id = UNSET
+        else:
+            cluster_id = self.cluster_id
 
         created_at = self.created_at
 
@@ -83,6 +104,14 @@ class Task:
 
         id = self.id
 
+        initiator: dict[str, Any] | None | Unset
+        if isinstance(self.initiator, Unset):
+            initiator = UNSET
+        elif isinstance(self.initiator, TaskInitiatorType0):
+            initiator = self.initiator.to_dict()
+        else:
+            initiator = self.initiator
+
         message = self.message
 
         node_id: None | str | Unset
@@ -90,6 +119,12 @@ class Task:
             node_id = UNSET
         else:
             node_id = self.node_id
+
+        object_id: None | str | Unset
+        if isinstance(self.object_id, Unset):
+            object_id = UNSET
+        else:
+            object_id = self.object_id
 
         outcome: str | Unset = UNSET
         if not isinstance(self.outcome, Unset):
@@ -140,6 +175,8 @@ class Task:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if cluster_id is not UNSET:
+            field_dict["cluster_id"] = cluster_id
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
         if datastore_id is not UNSET:
@@ -148,10 +185,14 @@ class Task:
             field_dict["dest_node_id"] = dest_node_id
         if id is not UNSET:
             field_dict["id"] = id
+        if initiator is not UNSET:
+            field_dict["initiator"] = initiator
         if message is not UNSET:
             field_dict["message"] = message
         if node_id is not UNSET:
             field_dict["node_id"] = node_id
+        if object_id is not UNSET:
+            field_dict["object_id"] = object_id
         if outcome is not UNSET:
             field_dict["outcome"] = outcome
         if parent_task_id is not UNSET:
@@ -179,9 +220,20 @@ class Task:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.task_initiator_type_0 import TaskInitiatorType0
         from ..models.task_result_type_0 import TaskResultType0
 
         d = dict(src_dict)
+
+        def _parse_cluster_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        cluster_id = _parse_cluster_id(d.pop("cluster_id", UNSET))
+
         created_at = d.pop("created_at", UNSET)
 
         def _parse_datastore_id(data: object) -> None | str | Unset:
@@ -204,6 +256,23 @@ class Task:
 
         id = d.pop("id", UNSET)
 
+        def _parse_initiator(data: object) -> None | TaskInitiatorType0 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_task_initiator_type_0 = TaskInitiatorType0.from_dict(data)
+
+                return componentsschemas_task_initiator_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | TaskInitiatorType0 | Unset, data)
+
+        initiator = _parse_initiator(d.pop("initiator", UNSET))
+
         message = d.pop("message", UNSET)
 
         def _parse_node_id(data: object) -> None | str | Unset:
@@ -214,6 +283,15 @@ class Task:
             return cast(None | str | Unset, data)
 
         node_id = _parse_node_id(d.pop("node_id", UNSET))
+
+        def _parse_object_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        object_id = _parse_object_id(d.pop("object_id", UNSET))
 
         _outcome = d.pop("outcome", UNSET)
         outcome: TaskOutcome | Unset
@@ -289,12 +367,15 @@ class Task:
         vm_id = _parse_vm_id(d.pop("vm_id", UNSET))
 
         task = cls(
+            cluster_id=cluster_id,
             created_at=created_at,
             datastore_id=datastore_id,
             dest_node_id=dest_node_id,
             id=id,
+            initiator=initiator,
             message=message,
             node_id=node_id,
+            object_id=object_id,
             outcome=outcome,
             parent_task_id=parent_task_id,
             progress=progress,

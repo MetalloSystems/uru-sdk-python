@@ -25,6 +25,8 @@ class ReconfigureVMRequest:
             only with hotplug on. Any other change needs the VM stopped (409).
         vcpus (int): The new number of virtual CPUs, at least 1. A running VM can only grow it, only with hotplug on,
             and not past its node's logical CPUs. Any other change needs the VM stopped (409).
+        cpu_limit_mhz (int | Unset): The CPU limit, as in createVMRequest. It changes while the VM runs, applied at
+            once. Leaving it out keeps the VM's limit, and 0 removes it.
         disks (list[DiskInput] | Unset): Disks, as in createVMRequest: a kept disk is named by its serial, and a larger
             size_gb grows a kept volume (0 keeps its size).
         efi (bool | Unset): EFI is UEFI firmware. It changes only while the VM is stopped (409
@@ -48,6 +50,7 @@ class ReconfigureVMRequest:
 
     memory_mb: int
     vcpus: int
+    cpu_limit_mhz: int | Unset = UNSET
     disks: list[DiskInput] | Unset = UNSET
     efi: bool | Unset = UNSET
     hotplug: bool | Unset = UNSET
@@ -62,6 +65,8 @@ class ReconfigureVMRequest:
         memory_mb = self.memory_mb
 
         vcpus = self.vcpus
+
+        cpu_limit_mhz = self.cpu_limit_mhz
 
         disks: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.disks, Unset):
@@ -99,6 +104,8 @@ class ReconfigureVMRequest:
                 "vcpus": vcpus,
             }
         )
+        if cpu_limit_mhz is not UNSET:
+            field_dict["cpu_limit_mhz"] = cpu_limit_mhz
         if disks is not UNSET:
             field_dict["disks"] = disks
         if efi is not UNSET:
@@ -127,6 +134,8 @@ class ReconfigureVMRequest:
         memory_mb = d.pop("memory_mb")
 
         vcpus = d.pop("vcpus")
+
+        cpu_limit_mhz = d.pop("cpu_limit_mhz", UNSET)
 
         _disks = d.pop("disks", UNSET)
         disks: list[DiskInput] | Unset = UNSET
@@ -166,6 +175,7 @@ class ReconfigureVMRequest:
         reconfigure_vm_request = cls(
             memory_mb=memory_mb,
             vcpus=vcpus,
+            cpu_limit_mhz=cpu_limit_mhz,
             disks=disks,
             efi=efi,
             hotplug=hotplug,

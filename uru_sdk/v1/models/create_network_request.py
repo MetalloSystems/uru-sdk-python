@@ -27,7 +27,7 @@ class CreateNetworkRequest:
             primary cluster, one of them (422 otherwise). Alone, the network's one cluster. Neither means the deployment's
             only cluster, and is refused (422) once the deployment has two or more.
         cluster_ids (list[str] | Unset): The clusters the network is available in, one or more: vms in any of them can
-            be on it. The caller must manage networks in every one.
+            be on it. Each needs cluster.attach.
         cluster_uplinks (list[ClusterUplinkRequest] | Unset): For a VLAN network, the uplink it rides in each cluster of
             cluster_ids that uplink_id does not cover: each one of that cluster's uplinks, or the built-in Management
             uplink, which a network rides in every one of its clusters or in none. uplink_id is the uplink of the network's
@@ -37,9 +37,12 @@ class CreateNetworkRequest:
         dns_servers (list[str] | Unset): IPv4 addresses handed out through DHCP.
         enable_dhcp (bool | Unset): Turns on DHCP, so vms get their address, gateway and DNS servers from the network.
             Off by default.
-        external (bool | Unset): Marks a VLAN network with a cidr as a router gateway and reserved IP pool.
-        gateway (str | Unset): The IPv4 address of the network's gateway, inside cidr. Optional. A router attached to
-            the network uses it on that network. When empty, the first usable address of cidr is the router's.
+        external (bool | Unset): Marks a VLAN network with a cidr and a gateway as a router gateway and reserved IP
+            pool.
+        gateway (str | Unset): The IPv4 address of the network's gateway, inside cidr. Required on an external network
+            (422 without one), since every router leaving through it takes its default route there, and optional otherwise.
+            A router attached to the network uses it on that network. When empty, the first usable address of cidr is the
+            router's.
         ip_range_end (str | Unset): The last address vms may be given, inside cidr and not before ip_range_start. Set it
             together with ip_range_start. Empty means the whole subnet.
         ip_range_start (str | Unset): The first address vms may be given, inside cidr. Set it together with

@@ -16,8 +16,8 @@ T = TypeVar("T", bound="IfaceInput")
 class IfaceInput:
     """
     Attributes:
-        ip_address (str | Unset): Requests a fixed address on a network with a managed subnet (422 elsewhere, or outside
-            the subnet/range; 409 when taken). Empty allocates the next free one, or none on an unmanaged network.
+        ip_address (str | Unset): Requests a fixed address on a network with a managed subnet (422 elsewhere or outside
+            the subnet/range, 409 when taken). Empty allocates a free one picked at random, or none on an unmanaged network.
         is_virtio (bool | Unset): The model before nics had one, read only when Model is empty: virtio when true, e1000e
             when false.
         mac_address (str | Unset): The NIC's MAC address, such as "52:54:00:12:34:56". When the NIC has a port, the
@@ -26,8 +26,7 @@ class IfaceInput:
             AMD PCnet are for Windows XP and older, which have built-in drivers for them. Empty falls back to is_virtio.
         network_id (str | Unset): The UUID of the network the NIC is on, and what a client sends: the control plane
             allocates the NIC's port and derives tap_dev and port_id from it. A NIC that carries its existing port_id
-            (reconfigure) keeps that port, and a port_id on a different network is a 422; a NIC with neither is a 422. A
-            backup records it too, so restore can re-attach once the original port is gone.
+            (reconfigure) keeps that port, and a port_id on a different network is a 422; a NIC with neither is a 422.
         port_id (str | Unset): The UUID of the network port the NIC uses (see the network's ports). Leave it out when
             creating: it is allocated from network_id. Send it back unchanged on a reconfigure to keep the NIC's port.
         security_group_ids (list[str] | Unset): Attached to the NIC's port once it exists. A NIC with no IP (a network

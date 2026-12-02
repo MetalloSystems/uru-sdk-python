@@ -27,9 +27,10 @@ class BalancerStatus:
         imbalance (float | Unset): How uneven the nodes' loads are now: the standard deviation of node load (a ratio, 0
             is perfectly even).
         licensed (bool | Unset): Whether the license allows enabling and changing the balancer.
-        nodes (list[NodeLoad] | Unset): The load of each node the balancer considers.
+        nodes (list[NodeLoad] | Unset): The load of each node the balancer considers that the caller reads.
+        other_nodes (bool | Unset): True when the balancer considers nodes the caller may not read, left out of nodes.
         recommendations (list[BalancerRecommendation] | Unset): The balancer's proposed migrations and the recent ones
-            already acted on.
+            already acted on, those whose VM and both nodes the caller reads.
         target (float | Unset): The imbalance the threshold aims for. 0 at threshold 1, which only relieves
             overcommitted nodes and never balances.
         threshold (int | Unset): The configured migration threshold, 1 (conservative) to 5 (aggressive).
@@ -40,6 +41,7 @@ class BalancerStatus:
     imbalance: float | Unset = UNSET
     licensed: bool | Unset = UNSET
     nodes: list[NodeLoad] | Unset = UNSET
+    other_nodes: bool | Unset = UNSET
     recommendations: list[BalancerRecommendation] | Unset = UNSET
     target: float | Unset = UNSET
     threshold: int | Unset = UNSET
@@ -62,6 +64,8 @@ class BalancerStatus:
             for nodes_item_data in self.nodes:
                 nodes_item = nodes_item_data.to_dict()
                 nodes.append(nodes_item)
+
+        other_nodes = self.other_nodes
 
         recommendations: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.recommendations, Unset):
@@ -87,6 +91,8 @@ class BalancerStatus:
             field_dict["licensed"] = licensed
         if nodes is not UNSET:
             field_dict["nodes"] = nodes
+        if other_nodes is not UNSET:
+            field_dict["other_nodes"] = other_nodes
         if recommendations is not UNSET:
             field_dict["recommendations"] = recommendations
         if target is not UNSET:
@@ -124,6 +130,8 @@ class BalancerStatus:
 
                 nodes.append(nodes_item)
 
+        other_nodes = d.pop("other_nodes", UNSET)
+
         _recommendations = d.pop("recommendations", UNSET)
         recommendations: list[BalancerRecommendation] | Unset = UNSET
         if _recommendations is not UNSET:
@@ -143,6 +151,7 @@ class BalancerStatus:
             imbalance=imbalance,
             licensed=licensed,
             nodes=nodes,
+            other_nodes=other_nodes,
             recommendations=recommendations,
             target=target,
             threshold=threshold,

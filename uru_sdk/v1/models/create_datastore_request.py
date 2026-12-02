@@ -28,8 +28,8 @@ class CreateDatastoreRequest:
             datastore's primary cluster, one of them (422 otherwise). Alone, the datastore's one cluster. Neither means the
             deployment's only cluster, and is refused (422) once the deployment has two or more.
         cluster_ids (list[str] | Unset): The clusters the datastore is available in, one or more: vms in any of them can
-            have disks on it. A dir, nfs or rbd datastore can be in several, an lvmthin or san one is in one only (422). The
-            caller must manage datastores in every one.
+            have disks on it. A dir, nfs or rbd datastore can be in several, an lvmthin or san one is in one only (422).
+            Putting a dir, nfs or rbd datastore in a cluster needs cluster.attach on it.
         config (DatastoreConfigRequest | Unset): Holds the settings that depend on the datastore type, as when it was
             created. Only the config changes, never the type. Omitted leaves the config as it is.
         import_id (str | Unset): Takes back the datastore a deleted one of this id left, as a node's disk list reports

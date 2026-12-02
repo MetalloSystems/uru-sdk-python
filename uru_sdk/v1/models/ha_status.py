@@ -24,9 +24,11 @@ class HAStatus:
         capacity (FailoverCapacity | Unset): The cluster's memory under the failover policy, in MiB.
         enabled (bool | Unset): Whether HA is turned on for the cluster.
         failovers (list[VMFailover] | Unset): The vms of failed nodes that are still being worked through or waiting for
-            their node to return.
+            their node to return, those the caller reads.
         licensed (bool | Unset): Whether the license allows enabling and changing HA.
-        nodes (list[NodeHAStatus] | Unset): The HA state of each node of the cluster.
+        nodes (list[NodeHAStatus] | Unset): The HA state of each node of the cluster the caller reads.
+        other_nodes (bool | Unset): True when the cluster has nodes the caller may not read, left out of nodes.
+            capacity.hosts is then 0.
     """
 
     capacity: FailoverCapacity | Unset = UNSET
@@ -34,6 +36,7 @@ class HAStatus:
     failovers: list[VMFailover] | Unset = UNSET
     licensed: bool | Unset = UNSET
     nodes: list[NodeHAStatus] | Unset = UNSET
+    other_nodes: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -59,6 +62,8 @@ class HAStatus:
                 nodes_item = nodes_item_data.to_dict()
                 nodes.append(nodes_item)
 
+        other_nodes = self.other_nodes
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -72,6 +77,8 @@ class HAStatus:
             field_dict["licensed"] = licensed
         if nodes is not UNSET:
             field_dict["nodes"] = nodes
+        if other_nodes is not UNSET:
+            field_dict["other_nodes"] = other_nodes
 
         return field_dict
 
@@ -111,12 +118,15 @@ class HAStatus:
 
                 nodes.append(nodes_item)
 
+        other_nodes = d.pop("other_nodes", UNSET)
+
         ha_status = cls(
             capacity=capacity,
             enabled=enabled,
             failovers=failovers,
             licensed=licensed,
             nodes=nodes,
+            other_nodes=other_nodes,
         )
 
         ha_status.additional_properties = d

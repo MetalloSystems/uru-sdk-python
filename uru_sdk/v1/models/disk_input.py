@@ -21,11 +21,22 @@ class DiskInput:
         bus (DiskInputBus | Unset): How the guest sees the disk: virtio, scsi, sata or ide. Empty means scsi, or sata
             for a cdrom. The node reads any value other than virtio, ide or sata as scsi, so a misspelled bus attaches the
             disk on scsi. A cdrom is on sata or ide, and a UEFI VM has no ide.
-        datastore_id (str | Unset): The datastore a volume is created on, or the one holding a cdrom's ISO. Its id is in
-            the datastore list.
+        datastore_id (str | Unset): The datastore a volume is created on, or the one holding a cdrom's ISO: an ISO
+            image's own, which may be left out. Its id is in the datastore list.
         format_ (DiskInputFormat | Unset): The image format of a file or block disk: qcow2 or raw. Empty, or any other
             value, is read as raw.
         id (str | Unset): The platform's id of an existing disk. Leave it out when creating.
+        image_disk (int | Unset): Which of the image's disks, its index from 0. Left out is the first.
+        image_id (str | Unset): On a new volume disk, a disk image of the library (GET /images?kind=disk) one of whose
+            disks it is copied from, instead of created empty: the VM's own copy, which the image's later changes or
+            deletion never touch. Only a new volume disk takes one, on create or as a disk a reconfigure adds, on a
+            datastore of any type. size_gb 0 is the image disk's size_gb, and a smaller one is refused. On a cdrom, an ISO
+            of the library (GET /images?kind=iso) the drive holds, read in place: the ISO is not deleted while a drive holds
+            it. Either needs image.use on the image.
+        iops_limit (int | Unset): The most I/O operations a second the guest may do on the disk, reads and writes
+            together: 0 is no limit, else 10 to 10000000. A cdrom takes none. It changes while the VM runs, applied at once.
+            Omitted is no limit on a new disk, and keeps a kept disk's limit on reconfigure. It caps the guest's own I/O,
+            never the platform's copies of the disk (backups, clones, moves).
         rbd_auth_username (str | Unset): The Ceph user name an rbd disk connects as.
         rbd_hosts (list[str] | Unset): The Ceph monitors of an rbd disk, each as "host:port".
         rbd_secret_uuid (str | Unset): The UUID of the Ceph secret, already defined on the node, that holds the key of
@@ -35,22 +46,32 @@ class DiskInput:
             be unique in the VM.
         size_gb (int | Unset): The size of a volume in GiB (1 GiB is 1024 MiB), which must be above 0 on a create. A
             reconfigure grows a kept volume with a larger value, and 0 keeps its size. It is ignored for the other types.
-        source (str | Unset): What the disk opens, by type: a cdrom's ISO path relative to the root of its datastore
-            (such as iso/debian.iso), or /usr/share/uru/media/uru-tools.iso with no datastore_id for the Uru Tools disc with
-            the Windows VirtIO drivers (/usr/share/uru/media/virtio-win.iso, their older path, is still accepted), the
-            absolute path of a file or block disk on the node, or the image of an rbd disk. Empty for a volume.
+        source (str | Unset): What the disk opens, by type: /usr/share/uru/media/uru-tools.iso with no datastore_id for
+            a cdrom holding the Uru Tools disc with the Windows VirtIO drivers (/usr/share/uru/media/virtio-win.iso, their
+            older path, is still accepted), the absolute path of a file or block disk on the node, or the image of an rbd
+            disk. Empty for a volume and for a cdrom holding an ISO image. A cdrom that already holds a datastore's ISO file
+            keeps its path here, relative to the datastore.
+        throughput_limit_mbs (int | Unset): The most MB a second the guest may read and write on the disk together, 1 MB
+            being 1048576 bytes: 0 is no limit, else 1 to 100000. A cdrom takes none. It changes while the VM runs, applied
+            at once. Omitted is no limit on a new disk, and keeps a kept disk's limit on reconfigure. It caps the guest's
+            own I/O, never the platform's copies of the disk (backups, clones, moves).
         type_ (DiskInputType | Unset): What the disk is: volume, cdrom, file, block or rbd. It decides which of the
             other fields apply.
-        volume_id (str | Unset): Takes over a disk no VM uses on datastore_id, an lvmthin or SAN datastore (as GET
-            /datastores/{id}/volumes lists it), instead of creating one: the disk keeps its id, its size and what it holds.
-            Only a volume disk takes one over, on create or as a disk a reconfigure adds, and only one with no snapshots.
-            size_gb may be left out.
+        volume_id (str | Unset): Takes over a disk no VM uses on datastore_id (as GET /datastores/{id}/volumes lists
+            it), a disk made before any VM or one a deleted VM left, instead of creating one: the disk keeps its id, its
+            size and what it holds. Only a volume disk takes one over, on create or as a disk a reconfigure adds, and only
+            one with no snapshots. size_gb may be left out. A disk on a Directory datastore is on one node, which the VM is
+            created on, and a reconfigure takes it over only for a VM on that node. Needs datastore.allocate on the
+            datastore.
     """
 
     bus: DiskInputBus | Unset = UNSET
     datastore_id: str | Unset = UNSET
     format_: DiskInputFormat | Unset = UNSET
     id: str | Unset = UNSET
+    image_disk: int | Unset = UNSET
+    image_id: str | Unset = UNSET
+    iops_limit: int | Unset = UNSET
     rbd_auth_username: str | Unset = UNSET
     rbd_hosts: list[str] | Unset = UNSET
     rbd_secret_uuid: str | Unset = UNSET
@@ -58,6 +79,7 @@ class DiskInput:
     serial: str | Unset = UNSET
     size_gb: int | Unset = UNSET
     source: str | Unset = UNSET
+    throughput_limit_mbs: int | Unset = UNSET
     type_: DiskInputType | Unset = UNSET
     volume_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -75,6 +97,12 @@ class DiskInput:
 
         id = self.id
 
+        image_disk = self.image_disk
+
+        image_id = self.image_id
+
+        iops_limit = self.iops_limit
+
         rbd_auth_username = self.rbd_auth_username
 
         rbd_hosts: list[str] | Unset = UNSET
@@ -90,6 +118,8 @@ class DiskInput:
         size_gb = self.size_gb
 
         source = self.source
+
+        throughput_limit_mbs = self.throughput_limit_mbs
 
         type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
@@ -108,6 +138,12 @@ class DiskInput:
             field_dict["format"] = format_
         if id is not UNSET:
             field_dict["id"] = id
+        if image_disk is not UNSET:
+            field_dict["image_disk"] = image_disk
+        if image_id is not UNSET:
+            field_dict["image_id"] = image_id
+        if iops_limit is not UNSET:
+            field_dict["iops_limit"] = iops_limit
         if rbd_auth_username is not UNSET:
             field_dict["rbd_auth_username"] = rbd_auth_username
         if rbd_hosts is not UNSET:
@@ -122,6 +158,8 @@ class DiskInput:
             field_dict["size_gb"] = size_gb
         if source is not UNSET:
             field_dict["source"] = source
+        if throughput_limit_mbs is not UNSET:
+            field_dict["throughput_limit_mbs"] = throughput_limit_mbs
         if type_ is not UNSET:
             field_dict["type"] = type_
         if volume_id is not UNSET:
@@ -150,6 +188,12 @@ class DiskInput:
 
         id = d.pop("id", UNSET)
 
+        image_disk = d.pop("image_disk", UNSET)
+
+        image_id = d.pop("image_id", UNSET)
+
+        iops_limit = d.pop("iops_limit", UNSET)
+
         rbd_auth_username = d.pop("rbd_auth_username", UNSET)
 
         rbd_hosts = cast(list[str], d.pop("rbd_hosts", UNSET))
@@ -163,6 +207,8 @@ class DiskInput:
         size_gb = d.pop("size_gb", UNSET)
 
         source = d.pop("source", UNSET)
+
+        throughput_limit_mbs = d.pop("throughput_limit_mbs", UNSET)
 
         _type_ = d.pop("type", UNSET)
         type_: DiskInputType | Unset
@@ -178,6 +224,9 @@ class DiskInput:
             datastore_id=datastore_id,
             format_=format_,
             id=id,
+            image_disk=image_disk,
+            image_id=image_id,
+            iops_limit=iops_limit,
             rbd_auth_username=rbd_auth_username,
             rbd_hosts=rbd_hosts,
             rbd_secret_uuid=rbd_secret_uuid,
@@ -185,6 +234,7 @@ class DiskInput:
             serial=serial,
             size_gb=size_gb,
             source=source,
+            throughput_limit_mbs=throughput_limit_mbs,
             type_=type_,
             volume_id=volume_id,
         )

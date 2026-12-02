@@ -39,6 +39,11 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_404
 
+    if response.status_code == 409:
+        response_409 = ErrorResponse.from_dict(response.json())
+
+        return response_409
+
     if response.status_code == 500:
         response_500 = ErrorResponse.from_dict(response.json())
 
@@ -67,7 +72,8 @@ def sync_detailed(
     """Disconnect an AI client
 
      Disconnects an AI client you connected. Its refresh token stops working and its calls are refused
-    from now on. It can be connected again from the client.
+    from now on. It can be connected again from the client. A client an administrator paused is refused
+    with 409: only an administrator resumes or removes it.
 
     Args:
         client_id (str):
@@ -99,7 +105,8 @@ def sync(
     """Disconnect an AI client
 
      Disconnects an AI client you connected. Its refresh token stops working and its calls are refused
-    from now on. It can be connected again from the client.
+    from now on. It can be connected again from the client. A client an administrator paused is refused
+    with 409: only an administrator resumes or removes it.
 
     Args:
         client_id (str):
@@ -126,7 +133,8 @@ async def asyncio_detailed(
     """Disconnect an AI client
 
      Disconnects an AI client you connected. Its refresh token stops working and its calls are refused
-    from now on. It can be connected again from the client.
+    from now on. It can be connected again from the client. A client an administrator paused is refused
+    with 409: only an administrator resumes or removes it.
 
     Args:
         client_id (str):
@@ -156,7 +164,8 @@ async def asyncio(
     """Disconnect an AI client
 
      Disconnects an AI client you connected. Its refresh token stops working and its calls are refused
-    from now on. It can be connected again from the client.
+    from now on. It can be connected again from the client. A client an administrator paused is refused
+    with 409: only an administrator resumes or removes it.
 
     Args:
         client_id (str):

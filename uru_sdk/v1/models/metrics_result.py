@@ -21,6 +21,8 @@ class MetricsResult:
     Attributes:
         end (str | Unset): The end of the window the series cover.
         id (str | Unset): The UUID of the VM or node the metrics belong to.
+        other_nodes (bool | Unset): True when a cluster's per-node series leave out nodes the caller may not read. The
+            cluster's totals still cover them.
         series (list[MetricSeries] | Unset): The metrics found in the window, one per name and label set.
         start (str | Unset): The start of the window the series cover.
         step_seconds (int | Unset): The time between two points of a series, in seconds.
@@ -28,6 +30,7 @@ class MetricsResult:
 
     end: str | Unset = UNSET
     id: str | Unset = UNSET
+    other_nodes: bool | Unset = UNSET
     series: list[MetricSeries] | Unset = UNSET
     start: str | Unset = UNSET
     step_seconds: int | Unset = UNSET
@@ -37,6 +40,8 @@ class MetricsResult:
         end = self.end
 
         id = self.id
+
+        other_nodes = self.other_nodes
 
         series: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.series, Unset):
@@ -56,6 +61,8 @@ class MetricsResult:
             field_dict["end"] = end
         if id is not UNSET:
             field_dict["id"] = id
+        if other_nodes is not UNSET:
+            field_dict["other_nodes"] = other_nodes
         if series is not UNSET:
             field_dict["series"] = series
         if start is not UNSET:
@@ -74,6 +81,8 @@ class MetricsResult:
 
         id = d.pop("id", UNSET)
 
+        other_nodes = d.pop("other_nodes", UNSET)
+
         _series = d.pop("series", UNSET)
         series: list[MetricSeries] | Unset = UNSET
         if _series is not UNSET:
@@ -90,6 +99,7 @@ class MetricsResult:
         metrics_result = cls(
             end=end,
             id=id,
+            other_nodes=other_nodes,
             series=series,
             start=start,
             step_seconds=step_seconds,

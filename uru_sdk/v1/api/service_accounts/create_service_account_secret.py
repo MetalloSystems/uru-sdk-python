@@ -89,7 +89,8 @@ def sync_detailed(
     """Generate service account secret
 
      Requires the admin role. client_secret is returned only in this response and cannot be recovered
-    later. Refused with 409 while the account already holds two secrets: revoke one first.
+    later. Refused with 409 while the account already holds two secrets: revoke one first. A request
+    made with an API token answers 403: sign in to do it.
 
     Args:
         id (UUID):
@@ -121,7 +122,8 @@ def sync(
     """Generate service account secret
 
      Requires the admin role. client_secret is returned only in this response and cannot be recovered
-    later. Refused with 409 while the account already holds two secrets: revoke one first.
+    later. Refused with 409 while the account already holds two secrets: revoke one first. A request
+    made with an API token answers 403: sign in to do it.
 
     Args:
         id (UUID):
@@ -148,7 +150,8 @@ async def asyncio_detailed(
     """Generate service account secret
 
      Requires the admin role. client_secret is returned only in this response and cannot be recovered
-    later. Refused with 409 while the account already holds two secrets: revoke one first.
+    later. Refused with 409 while the account already holds two secrets: revoke one first. A request
+    made with an API token answers 403: sign in to do it.
 
     Args:
         id (UUID):
@@ -178,7 +181,8 @@ async def asyncio(
     """Generate service account secret
 
      Requires the admin role. client_secret is returned only in this response and cannot be recovered
-    later. Refused with 409 while the account already holds two secrets: revoke one first.
+    later. Refused with 409 while the account already holds two secrets: revoke one first. A request
+    made with an API token answers 403: sign in to do it.
 
     Args:
         id (UUID):

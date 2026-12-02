@@ -27,9 +27,11 @@ class SANLUN:
             longer exists. The LUN stays in_use until the datastore is imported (POST /datastores with import_id) or the LUN
             cleared on the array.
         model (str | Unset): The hardware model string the LUN reports, free text.
-        node_count (int | Unset): How many online nodes of the cluster were asked, so a LUN that fewer nodes see is only
-            partly reachable.
-        node_ids (list[str] | Unset): The UUIDs of the nodes that see the LUN.
+        node_count (int | Unset): How many online nodes of the cluster were asked, of those the caller reads, so a LUN
+            that fewer nodes see is only partly reachable.
+        node_ids (list[str] | Unset): The UUIDs of the nodes that see the LUN, those the caller reads.
+        other_nodes (bool | Unset): True when nodes the caller may not read were asked too, left out of node_ids and
+            node_count.
         reason (str | Unset): Sums up why it is in use or what it holds.
         serial (str | Unset): The LUN's serial number, as it reports it.
         size_bytes (int | Unset): The smallest size a node reports for it.
@@ -47,6 +49,7 @@ class SANLUN:
     model: str | Unset = UNSET
     node_count: int | Unset = UNSET
     node_ids: list[str] | Unset = UNSET
+    other_nodes: bool | Unset = UNSET
     reason: str | Unset = UNSET
     serial: str | Unset = UNSET
     size_bytes: int | Unset = UNSET
@@ -76,6 +79,8 @@ class SANLUN:
         node_ids: list[str] | Unset = UNSET
         if not isinstance(self.node_ids, Unset):
             node_ids = self.node_ids
+
+        other_nodes = self.other_nodes
 
         reason = self.reason
 
@@ -110,6 +115,8 @@ class SANLUN:
             field_dict["node_count"] = node_count
         if node_ids is not UNSET:
             field_dict["node_ids"] = node_ids
+        if other_nodes is not UNSET:
+            field_dict["other_nodes"] = other_nodes
         if reason is not UNSET:
             field_dict["reason"] = reason
         if serial is not UNSET:
@@ -151,6 +158,8 @@ class SANLUN:
 
         node_ids = cast(list[str], d.pop("node_ids", UNSET))
 
+        other_nodes = d.pop("other_nodes", UNSET)
+
         reason = d.pop("reason", UNSET)
 
         serial = d.pop("serial", UNSET)
@@ -176,6 +185,7 @@ class SANLUN:
             model=model,
             node_count=node_count,
             node_ids=node_ids,
+            other_nodes=other_nodes,
             reason=reason,
             serial=serial,
             size_bytes=size_bytes,

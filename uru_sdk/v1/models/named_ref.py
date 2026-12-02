@@ -14,7 +14,7 @@ T = TypeVar("T", bound="NamedRef")
 @_attrs_define
 class NamedRef:
     """Each name a resource by its id and name: the router the network is attached to, and the external network that
-    router's gateway sits on. Both are set only when path is "router".
+    router's gateway sits on. Each is set only when path is "router", and only for a caller who reads it.
 
         Attributes:
             id (str | Unset): The UUID of the resource.

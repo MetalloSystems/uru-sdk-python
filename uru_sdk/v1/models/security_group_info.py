@@ -16,17 +16,21 @@ class SecurityGroupInfo:
     """
     Attributes:
         description (str | Unset): Free text about the group. Empty when none was set.
+        folder_id (str | Unset): The Network folder the group is filed in; omitted when it is in none.
         name (str | Unset): The group's name. It must be unique.
         uuid (str | Unset): The security group's ID.
     """
 
     description: str | Unset = UNSET
+    folder_id: str | Unset = UNSET
     name: str | Unset = UNSET
     uuid: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         description = self.description
+
+        folder_id = self.folder_id
 
         name = self.name
 
@@ -37,6 +41,8 @@ class SecurityGroupInfo:
         field_dict.update({})
         if description is not UNSET:
             field_dict["description"] = description
+        if folder_id is not UNSET:
+            field_dict["folder_id"] = folder_id
         if name is not UNSET:
             field_dict["name"] = name
         if uuid is not UNSET:
@@ -49,12 +55,15 @@ class SecurityGroupInfo:
         d = dict(src_dict)
         description = d.pop("description", UNSET)
 
+        folder_id = d.pop("folder_id", UNSET)
+
         name = d.pop("name", UNSET)
 
         uuid = d.pop("uuid", UNSET)
 
         security_group_info = cls(
             description=description,
+            folder_id=folder_id,
             name=name,
             uuid=uuid,
         )

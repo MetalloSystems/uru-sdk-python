@@ -22,12 +22,15 @@ class RedeemSetupTokenBody:
             again.
         proof (list[int] | Unset): How such a node shows the request is its own: the base64 of its private key's ECDSA
             signature over the SHA-256 of csr.
+        wg_public_key (str | Unset): The node's WireGuard public key (base64, as wg prints it), which a control plane
+            that carries nodes over WireGuard requires, and answers with the node's tunnel.
     """
 
     token: str
     csr: str | Unset = UNSET
     previous_cert: str | Unset = UNSET
     proof: list[int] | Unset = UNSET
+    wg_public_key: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -40,6 +43,8 @@ class RedeemSetupTokenBody:
         proof: list[int] | Unset = UNSET
         if not isinstance(self.proof, Unset):
             proof = self.proof
+
+        wg_public_key = self.wg_public_key
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -54,6 +59,8 @@ class RedeemSetupTokenBody:
             field_dict["previous_cert"] = previous_cert
         if proof is not UNSET:
             field_dict["proof"] = proof
+        if wg_public_key is not UNSET:
+            field_dict["wg_public_key"] = wg_public_key
 
         return field_dict
 
@@ -68,11 +75,14 @@ class RedeemSetupTokenBody:
 
         proof = cast(list[int], d.pop("proof", UNSET))
 
+        wg_public_key = d.pop("wg_public_key", UNSET)
+
         redeem_setup_token_body = cls(
             token=token,
             csr=csr,
             previous_cert=previous_cert,
             proof=proof,
+            wg_public_key=wg_public_key,
         )
 
         redeem_setup_token_body.additional_properties = d

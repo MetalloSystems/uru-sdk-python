@@ -1,12 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.node_tunnel import NodeTunnel
+
 
 T = TypeVar("T", bound="SetupKeyRedeemed")
 
@@ -21,6 +25,8 @@ class SetupKeyRedeemed:
         message_bus_url (str | Unset): The address of the message bus the node connects to.
         node_cert (str | Unset): The node's signed certificate, PEM. Present only when the request carried a csr and the
             deployment has a certificate authority.
+        tunnel (NodeTunnel | Unset): The node's WireGuard tunnel to the control-plane members, which carries the message
+            bus and the network controller above. Present only on a control plane that carries nodes over WireGuard.
     """
 
     ca_cert: str | Unset = UNSET
@@ -28,6 +34,7 @@ class SetupKeyRedeemed:
     encap_type: str | Unset = UNSET
     message_bus_url: str | Unset = UNSET
     node_cert: str | Unset = UNSET
+    tunnel: NodeTunnel | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -40,6 +47,10 @@ class SetupKeyRedeemed:
         message_bus_url = self.message_bus_url
 
         node_cert = self.node_cert
+
+        tunnel: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.tunnel, Unset):
+            tunnel = self.tunnel.to_dict()
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -54,11 +65,15 @@ class SetupKeyRedeemed:
             field_dict["message_bus_url"] = message_bus_url
         if node_cert is not UNSET:
             field_dict["node_cert"] = node_cert
+        if tunnel is not UNSET:
+            field_dict["tunnel"] = tunnel
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.node_tunnel import NodeTunnel
+
         d = dict(src_dict)
         ca_cert = d.pop("ca_cert", UNSET)
 
@@ -70,12 +85,20 @@ class SetupKeyRedeemed:
 
         node_cert = d.pop("node_cert", UNSET)
 
+        _tunnel = d.pop("tunnel", UNSET)
+        tunnel: NodeTunnel | Unset
+        if isinstance(_tunnel, Unset):
+            tunnel = UNSET
+        else:
+            tunnel = NodeTunnel.from_dict(_tunnel)
+
         setup_key_redeemed = cls(
             ca_cert=ca_cert,
             controller_endpoint=controller_endpoint,
             encap_type=encap_type,
             message_bus_url=message_bus_url,
             node_cert=node_cert,
+            tunnel=tunnel,
         )
 
         setup_key_redeemed.additional_properties = d

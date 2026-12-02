@@ -16,15 +16,20 @@ class DatastoreTaskRef:
     """
     Attributes:
         datastore_id (str | Unset): The UUID of the datastore the work is on.
+        disk_id (str | Unset): The UUID of the disk the work makes, for a disk made before any VM (POST
+            /datastores/{id}/volumes). Omitted for any other work.
         task_id (str | Unset): The UUID of the task to follow with GET /tasks/{id}.
     """
 
     datastore_id: str | Unset = UNSET
+    disk_id: str | Unset = UNSET
     task_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         datastore_id = self.datastore_id
+
+        disk_id = self.disk_id
 
         task_id = self.task_id
 
@@ -33,6 +38,8 @@ class DatastoreTaskRef:
         field_dict.update({})
         if datastore_id is not UNSET:
             field_dict["datastore_id"] = datastore_id
+        if disk_id is not UNSET:
+            field_dict["disk_id"] = disk_id
         if task_id is not UNSET:
             field_dict["task_id"] = task_id
 
@@ -43,10 +50,13 @@ class DatastoreTaskRef:
         d = dict(src_dict)
         datastore_id = d.pop("datastore_id", UNSET)
 
+        disk_id = d.pop("disk_id", UNSET)
+
         task_id = d.pop("task_id", UNSET)
 
         datastore_task_ref = cls(
             datastore_id=datastore_id,
+            disk_id=disk_id,
             task_id=task_id,
         )
 

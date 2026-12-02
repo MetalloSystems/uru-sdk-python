@@ -18,7 +18,8 @@ class FailoverCapacity:
     Attributes:
         committed_mb (int | Unset): The memory of the cluster's vms counted as committed, in MiB.
         host_failures_tolerated (int | Unset): The configured number of node failures to keep memory free for.
-        hosts (int | Unset): How many nodes with known memory capacity the cluster has.
+        hosts (int | Unset): How many nodes with known memory capacity the cluster has. 0 for a caller who may not read
+            every node of the cluster.
         reserved_mb (int | Unset): The memory kept free for failover, in MiB: the capacity of the
             host_failures_tolerated largest nodes.
         tolerable_failures (int | Unset): How many node failures the committed memory could survive right now.

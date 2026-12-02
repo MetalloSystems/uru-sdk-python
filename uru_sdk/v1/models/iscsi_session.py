@@ -21,10 +21,13 @@ class ISCSISession:
     Attributes:
         disks (list[ISCSISessionDisk] | Unset): The disks the target's LUNs show as over this session, one per LUN,
             empty before they are scanned.
+        error (str | Unset): Why the node's last login to a not_logged_in session failed, with what the initiator said.
+            Omitted before the node tried, and for every other state.
         path (int | Unset): The storage path the session rides, 0 when it is on none.
         portal (str | Unset): "<address>:<port>".
         state (str | Unset): The initiator's state for the session, in lower case. The usual values are logged_in,
-            failed and free. The initiator can report others, which are passed on as it names them.
+            failed (reconnecting) and free, and not_logged_in for a session the node should hold and does not. The initiator
+            can report others, which are passed on as it names them.
         target_id (str | Unset): The UUID of the cluster's target with that IQN. Empty for a session to a target the
             cluster no longer has.
         target_iqn (str | Unset): The iSCSI qualified name of the target the session is to.
@@ -33,6 +36,7 @@ class ISCSISession:
     """
 
     disks: list[ISCSISessionDisk] | Unset = UNSET
+    error: str | Unset = UNSET
     path: int | Unset = UNSET
     portal: str | Unset = UNSET
     state: str | Unset = UNSET
@@ -49,6 +53,8 @@ class ISCSISession:
             for disks_item_data in self.disks:
                 disks_item = disks_item_data.to_dict()
                 disks.append(disks_item)
+
+        error = self.error
 
         path = self.path
 
@@ -69,6 +75,8 @@ class ISCSISession:
         field_dict.update({})
         if disks is not UNSET:
             field_dict["disks"] = disks
+        if error is not UNSET:
+            field_dict["error"] = error
         if path is not UNSET:
             field_dict["path"] = path
         if portal is not UNSET:
@@ -100,6 +108,8 @@ class ISCSISession:
 
                 disks.append(disks_item)
 
+        error = d.pop("error", UNSET)
+
         path = d.pop("path", UNSET)
 
         portal = d.pop("portal", UNSET)
@@ -116,6 +126,7 @@ class ISCSISession:
 
         iscsi_session = cls(
             disks=disks,
+            error=error,
             path=path,
             portal=portal,
             state=state,

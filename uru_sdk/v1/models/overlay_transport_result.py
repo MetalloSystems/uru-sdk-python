@@ -20,12 +20,14 @@ T = TypeVar("T", bound="OverlayTransportResult")
 class OverlayTransportResult:
     """
     Attributes:
-        nodes (list[NodeOpResult] | Unset): Has one outcome for each node of the cluster.
+        nodes (list[NodeOpResult] | Unset): Has one outcome for each node of the cluster the caller reads.
+        other_nodes (bool | Unset): True when nodes the caller may not read had an outcome too, left out of nodes.
         transport (OverlayTransport | Unset): The saved overlay transport: where each node's tunnel endpoint lives and
             how it is addressed.
     """
 
     nodes: list[NodeOpResult] | Unset = UNSET
+    other_nodes: bool | Unset = UNSET
     transport: OverlayTransport | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -37,6 +39,8 @@ class OverlayTransportResult:
                 nodes_item = nodes_item_data.to_dict()
                 nodes.append(nodes_item)
 
+        other_nodes = self.other_nodes
+
         transport: dict[str, Any] | Unset = UNSET
         if not isinstance(self.transport, Unset):
             transport = self.transport.to_dict()
@@ -46,6 +50,8 @@ class OverlayTransportResult:
         field_dict.update({})
         if nodes is not UNSET:
             field_dict["nodes"] = nodes
+        if other_nodes is not UNSET:
+            field_dict["other_nodes"] = other_nodes
         if transport is not UNSET:
             field_dict["transport"] = transport
 
@@ -66,6 +72,8 @@ class OverlayTransportResult:
 
                 nodes.append(nodes_item)
 
+        other_nodes = d.pop("other_nodes", UNSET)
+
         _transport = d.pop("transport", UNSET)
         transport: OverlayTransport | Unset
         if isinstance(_transport, Unset):
@@ -75,6 +83,7 @@ class OverlayTransportResult:
 
         overlay_transport_result = cls(
             nodes=nodes,
+            other_nodes=other_nodes,
             transport=transport,
         )
 

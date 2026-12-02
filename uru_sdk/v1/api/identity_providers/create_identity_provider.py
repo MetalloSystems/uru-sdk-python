@@ -58,6 +58,11 @@ def _parse_response(
 
         return response_409
 
+    if response.status_code == 413:
+        response_413 = ErrorResponse.from_dict(response.json())
+
+        return response_413
+
     if response.status_code == 422:
         response_422 = ErrorResponse.from_dict(response.json())
 
@@ -92,7 +97,8 @@ def sync_detailed(
 ) -> Response[ErrorResponse | IdentityProviderEnvelope]:
     """Create identity provider
 
-     Requires the admin role. Always created disabled.
+     Requires the admin role. Always created disabled. A request made with an API token answers 403: sign
+    in to do it.
 
     Args:
         body (CreateIdentityProviderRequest):
@@ -123,7 +129,8 @@ def sync(
 ) -> ErrorResponse | IdentityProviderEnvelope | None:
     """Create identity provider
 
-     Requires the admin role. Always created disabled.
+     Requires the admin role. Always created disabled. A request made with an API token answers 403: sign
+    in to do it.
 
     Args:
         body (CreateIdentityProviderRequest):
@@ -149,7 +156,8 @@ async def asyncio_detailed(
 ) -> Response[ErrorResponse | IdentityProviderEnvelope]:
     """Create identity provider
 
-     Requires the admin role. Always created disabled.
+     Requires the admin role. Always created disabled. A request made with an API token answers 403: sign
+    in to do it.
 
     Args:
         body (CreateIdentityProviderRequest):
@@ -178,7 +186,8 @@ async def asyncio(
 ) -> ErrorResponse | IdentityProviderEnvelope | None:
     """Create identity provider
 
-     Requires the admin role. Always created disabled.
+     Requires the admin role. Always created disabled. A request made with an API token answers 403: sign
+    in to do it.
 
     Args:
         body (CreateIdentityProviderRequest):

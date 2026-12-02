@@ -16,22 +16,20 @@ T = TypeVar("T", bound="CreateFolderRequest")
 class CreateFolderRequest:
     """
     Attributes:
-        cluster_id (str): The UUID of the cluster the folder belongs to.
-        name (str): The folder's display name, 1 to 100 characters.
-        resource_type (CreateFolderRequestResourceType): What the folder holds: vm or datastore.
+        name (str): The folder's display name, 1 to 100 characters, unique among the folders of its resource_type under
+            its parent.
+        resource_type (CreateFolderRequestResourceType): What the folder holds: vm, datastore, network (networks,
+            routers and security groups) or image.
         parent_id (str | Unset): The UUID of the folder to create this one inside. Null or omitted creates it at the
-            root. The parent must have the same resource_type and cluster_id.
+            root. The parent must have the same resource_type.
     """
 
-    cluster_id: str
     name: str
     resource_type: CreateFolderRequestResourceType
     parent_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        cluster_id = self.cluster_id
-
         name = self.name
 
         resource_type = self.resource_type.value
@@ -42,7 +40,6 @@ class CreateFolderRequest:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "cluster_id": cluster_id,
                 "name": name,
                 "resource_type": resource_type,
             }
@@ -55,8 +52,6 @@ class CreateFolderRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        cluster_id = d.pop("cluster_id")
-
         name = d.pop("name")
 
         resource_type = CreateFolderRequestResourceType(d.pop("resource_type"))
@@ -64,7 +59,6 @@ class CreateFolderRequest:
         parent_id = d.pop("parent_id", UNSET)
 
         create_folder_request = cls(
-            cluster_id=cluster_id,
             name=name,
             resource_type=resource_type,
             parent_id=parent_id,

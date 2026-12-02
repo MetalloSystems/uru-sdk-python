@@ -68,6 +68,11 @@ def _parse_response(
 
         return response_409
 
+    if response.status_code == 413:
+        response_413 = ErrorResponse.from_dict(response.json())
+
+        return response_413
+
     if response.status_code == 422:
         response_422 = ErrorResponse.from_dict(response.json())
 
@@ -104,7 +109,7 @@ def sync_detailed(
     """Update identity provider
 
      Requires the admin role. provider_type cannot be changed. An empty client_secret keeps the currently
-    stored one.
+    stored one. A request made with an API token answers 403: sign in to do it.
 
     Args:
         id (UUID):
@@ -139,7 +144,7 @@ def sync(
     """Update identity provider
 
      Requires the admin role. provider_type cannot be changed. An empty client_secret keeps the currently
-    stored one.
+    stored one. A request made with an API token answers 403: sign in to do it.
 
     Args:
         id (UUID):
@@ -169,7 +174,7 @@ async def asyncio_detailed(
     """Update identity provider
 
      Requires the admin role. provider_type cannot be changed. An empty client_secret keeps the currently
-    stored one.
+    stored one. A request made with an API token answers 403: sign in to do it.
 
     Args:
         id (UUID):
@@ -202,7 +207,7 @@ async def asyncio(
     """Update identity provider
 
      Requires the admin role. provider_type cannot be changed. An empty client_secret keeps the currently
-    stored one.
+    stored one. A request made with an API token answers 403: sign in to do it.
 
     Args:
         id (UUID):
