@@ -25,7 +25,8 @@ class DatastoreConfigResponse:
             of the cluster's SAN datastores always does.
         lun_wwid (str | Unset): The WWID of the LUN a san datastore is built on.
         monitors (list[str] | Unset): The addresses of the Ceph monitors, each as host:port, for rbd.
-        path (str | Unset): The directory on the node that a dir datastore uses.
+        path (str | Unset): The directory on each node that a dir datastore uses, set only on one made with a path of
+            its own before paths were refused. Empty means its default directory.
         raid_level (DatastoreConfigResponseRaidLevel | Unset): How an lvmthin datastore spreads its data across devices:
             none (no redundancy), raid1, raid5, raid6 or raid10.
         rbd_pool (str | Unset): The name of the Ceph pool, for rbd.

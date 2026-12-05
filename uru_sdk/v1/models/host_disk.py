@@ -20,9 +20,11 @@ T = TypeVar("T", bound="HostDisk")
 class HostDisk:
     """
     Attributes:
-        datastore_id (str | Unset): Name the lvmthin datastore already built on the disk, if any.
+        datastore_id (str | Unset): Name the datastore already built on the disk, if any. Left out, with its name, for a
+            datastore the caller may not read, and the reason then says only that a datastore uses the disk.
         datastore_name (str | Unset): The name of that datastore.
-        findings (list[HostDiskFinding] | Unset): Everything found on the disk.
+        findings (list[HostDiskFinding] | Unset): Everything found on the disk. A finding that names a datastore the
+            caller may not read is listed without its detail, which carries the datastore's id.
         kname (str | Unset): The kernel's name for the disk, which can change at boot.
         leftover_datastore_id (str | Unset): Set instead when the disk is in the volume group of an lvmthin datastore
             that no longer exists. The disk stays in_use until it is wiped (POST /nodes/{id}/disks/wipe) or the datastore

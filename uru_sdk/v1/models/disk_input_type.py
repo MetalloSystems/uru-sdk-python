@@ -2,9 +2,7 @@ from enum import Enum
 
 
 class DiskInputType(str, Enum):
-    BLOCK = "block"
     CDROM = "cdrom"
-    FILE = "file"
     RBD = "rbd"
     VOLUME = "volume"
 

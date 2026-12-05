@@ -78,6 +78,11 @@ def _parse_response(
 
         return response_500
 
+    if response.status_code == 503:
+        response_503 = ErrorResponse.from_dict(response.json())
+
+        return response_503
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -101,6 +106,10 @@ def sync_detailed(
     body: CreateVMRequest,
 ) -> Response[ErrorResponse | TaskRefEnvelope]:
     """Create VM
+
+     A disk is a new volume (type volume with size_gb and datastore_id), a CD-ROM drive (cdrom) or a Ceph
+    image (rbd). A file or a block device of the node cannot be attached (422). An rbd disk needs the
+    node.passthrough privilege on the fleet (403).
 
     Args:
         body (CreateVMRequest):
@@ -131,6 +140,10 @@ def sync(
 ) -> ErrorResponse | TaskRefEnvelope | None:
     """Create VM
 
+     A disk is a new volume (type volume with size_gb and datastore_id), a CD-ROM drive (cdrom) or a Ceph
+    image (rbd). A file or a block device of the node cannot be attached (422). An rbd disk needs the
+    node.passthrough privilege on the fleet (403).
+
     Args:
         body (CreateVMRequest):
 
@@ -154,6 +167,10 @@ async def asyncio_detailed(
     body: CreateVMRequest,
 ) -> Response[ErrorResponse | TaskRefEnvelope]:
     """Create VM
+
+     A disk is a new volume (type volume with size_gb and datastore_id), a CD-ROM drive (cdrom) or a Ceph
+    image (rbd). A file or a block device of the node cannot be attached (422). An rbd disk needs the
+    node.passthrough privilege on the fleet (403).
 
     Args:
         body (CreateVMRequest):
@@ -181,6 +198,10 @@ async def asyncio(
     body: CreateVMRequest,
 ) -> ErrorResponse | TaskRefEnvelope | None:
     """Create VM
+
+     A disk is a new volume (type volume with size_gb and datastore_id), a CD-ROM drive (cdrom) or a Ceph
+    image (rbd). A file or a block device of the node cannot be attached (422). An rbd disk needs the
+    node.passthrough privilege on the fleet (403).
 
     Args:
         body (CreateVMRequest):

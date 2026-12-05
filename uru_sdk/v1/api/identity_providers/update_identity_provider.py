@@ -109,7 +109,9 @@ def sync_detailed(
     """Update identity provider
 
      Requires the admin role. provider_type cannot be changed. An empty client_secret keeps the currently
-    stored one. A request made with an API token answers 403: sign in to do it.
+    stored one, unless config.issuer, config.host, config.security, config.insecure_skip_verify or
+    config.ca_cert changes, which needs it again (422 without). A request made with an API token answers
+    403: sign in to do it.
 
     Args:
         id (UUID):
@@ -144,7 +146,9 @@ def sync(
     """Update identity provider
 
      Requires the admin role. provider_type cannot be changed. An empty client_secret keeps the currently
-    stored one. A request made with an API token answers 403: sign in to do it.
+    stored one, unless config.issuer, config.host, config.security, config.insecure_skip_verify or
+    config.ca_cert changes, which needs it again (422 without). A request made with an API token answers
+    403: sign in to do it.
 
     Args:
         id (UUID):
@@ -174,7 +178,9 @@ async def asyncio_detailed(
     """Update identity provider
 
      Requires the admin role. provider_type cannot be changed. An empty client_secret keeps the currently
-    stored one. A request made with an API token answers 403: sign in to do it.
+    stored one, unless config.issuer, config.host, config.security, config.insecure_skip_verify or
+    config.ca_cert changes, which needs it again (422 without). A request made with an API token answers
+    403: sign in to do it.
 
     Args:
         id (UUID):
@@ -207,7 +213,9 @@ async def asyncio(
     """Update identity provider
 
      Requires the admin role. provider_type cannot be changed. An empty client_secret keeps the currently
-    stored one. A request made with an API token answers 403: sign in to do it.
+    stored one, unless config.issuer, config.host, config.security, config.insecure_skip_verify or
+    config.ca_cert changes, which needs it again (422 without). A request made with an API token answers
+    403: sign in to do it.
 
     Args:
         id (UUID):

@@ -22,7 +22,9 @@ class SANLUN:
     Attributes:
         datastore_id (str | Unset): Name the SAN datastore built on it.
         datastore_name (str | Unset): The name of that datastore.
-        findings (list[HostDiskFinding] | Unset): Everything found on it, as the first node that sees it reports.
+        findings (list[HostDiskFinding] | Unset): Everything found on it, as the first node that sees it reports. A
+            volume group of a datastore the caller may not read is listed without its name, which carries the datastore's
+            id.
         leftover_datastore_id (str | Unset): Set instead when the LUN holds the volume group of a SAN datastore that no
             longer exists. The LUN stays in_use until the datastore is imported (POST /datastores with import_id) or the LUN
             cleared on the array.

@@ -106,7 +106,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: OpenImageUploadRequest,
 ) -> Response[DatastoreUploadEnvelope | ErrorResponse]:
-    """Start an image upload into a block datastore
+    """Start an image upload
 
     Args:
         id (UUID):
@@ -138,7 +138,7 @@ def sync(
     client: AuthenticatedClient,
     body: OpenImageUploadRequest,
 ) -> DatastoreUploadEnvelope | ErrorResponse | None:
-    """Start an image upload into a block datastore
+    """Start an image upload
 
     Args:
         id (UUID):
@@ -165,7 +165,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: OpenImageUploadRequest,
 ) -> Response[DatastoreUploadEnvelope | ErrorResponse]:
-    """Start an image upload into a block datastore
+    """Start an image upload
 
     Args:
         id (UUID):
@@ -195,7 +195,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: OpenImageUploadRequest,
 ) -> DatastoreUploadEnvelope | ErrorResponse | None:
-    """Start an image upload into a block datastore
+    """Start an image upload
 
     Args:
         id (UUID):

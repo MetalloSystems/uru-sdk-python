@@ -21,7 +21,8 @@ class DiskRecord:
             added without one: scsi, or sata for a cdrom.
         datastore_id (str | Unset): The UUID of the datastore a volume lives on, or that holds a cdrom's ISO. Empty for
             the other types.
-        id (str | Unset): The platform's UUID of this disk. Use it to keep the disk on a reconfigure.
+        id (str | Unset): The platform's UUID of this disk. Send it back as the disk's id to keep the disk on a
+            reconfigure.
         image_id (str | Unset): The ISO image (GET /images/{id}) a cdrom holds. Empty for any other disk and for a drive
             holding no ISO image.
         inaccessible (bool | Unset): True when no online node reaches the disk's datastore. Deleting the VM then leaves
@@ -33,7 +34,8 @@ class DiskRecord:
         rbd_secret_uuid (str | Unset): The UUID of the Ceph secret, defined on the node, that holds the key of
             rbd_auth_username. Used by rbd disks only.
         read_only (bool | Unset): True when the disk is attached read-only to the guest.
-        serial (str | Unset): Names the disk within its VM. It is unique in the VM.
+        serial (str | Unset): Names the disk within its VM. Disks of a VM from before serials had to be unique may share
+            one.
         size_gb (int | Unset): The size of a volume disk in GiB. Other types do not use it.
         source (str | Unset): What the disk opens: for a cdrom with no datastore_id, the path of the Uru Tools disc or
             of the Windows VirtIO driver ISO a node image carries, or for one from before ISOs were images, its ISO file's
@@ -42,7 +44,8 @@ class DiskRecord:
         throughput_limit_mbs (int | Unset): The most MB a second (1 MB is 1048576 bytes) the guest may read and write on
             the disk together. 0 is no limit.
         type_ (DiskRecordType | Unset): What the disk is: volume (a disk the platform created and owns), cdrom (a CD-ROM
-            drive), file (an image file on the node), block (a block device of the node) or rbd (a Ceph image).
+            drive), rbd (a Ceph image), or, on a VM made before they were retired, file (an image file on the node) or block
+            (a block device of the node). A request can no longer add a file or block disk.
     """
 
     bus: DiskRecordBus | Unset = UNSET

@@ -32,18 +32,19 @@ class CreateImageRequest:
             except that raw takes any disk image as the disk's bytes. An ISO is
             never taken as a disk, nor a disk as an ISO, and an ISO takes no
             cloud_init or windows_setup default.
-        node_id (str | Unset): The node of a Directory datastore whose copy holds the upload and the
-            image, or the node a SAN or Ceph RBD upload was staged on. Leave it
-            out otherwise.
-        path (str | Unset): A file already uploaded to a Directory or NFS datastore, relative to
-            it, such as uploads/noble.img (POST /datastores/{id}/files/uploads),
-            which also needs datastore.files. Give one of path, upload_id, url and
-            vm_id.
-        remove_source (bool | Unset): Delete the uploaded file once the image is written. Refused while a
-            VM's CD/DVD drive holds it.
+        node_id (str | Unset): The node the upload was staged on, which upload_id needs on any
+            datastore but an LVM-Thin one, and the node of a Directory datastore
+            whose copy holds the image. Leave it out otherwise.
+        path (str | Unset): Deprecated. Deprecated, and refused (422) when set: a file already on a datastore is
+            no longer an image's source. Leave it out, then stage the file with POST
+            /datastores/{id}/image-uploads and give its upload_id.
+        remove_source (bool | Unset): Deprecated. Deprecated, and refused (422) when set: an upload is taken whole by
+            the
+            image, so no source file is left to remove. Leave it out.
         sha256 (str | Unset): The download's SHA-256, checked before it is read. Optional.
-        upload_id (str | Unset): An upload staged in a volume of an LVM-Thin, SAN or Ceph RBD
-            datastore (POST /datastores/{id}/image-uploads).
+        upload_id (str | Unset): An upload staged on a node of the datastore (POST
+            /datastores/{id}/image-uploads), with the node_id it answered for any
+            datastore but an LVM-Thin one. Give one of upload_id, url and vm_id.
         url (str | Unset): An http(s) URL the node downloads the image from instead.
         vm_id (str | Unset): A stopped VM saved as the image, which needs vm.clone on it: its
             volume disks become the image's, copied on its node, and its hardware

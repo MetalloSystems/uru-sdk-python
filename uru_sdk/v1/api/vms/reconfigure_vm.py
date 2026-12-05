@@ -94,6 +94,11 @@ def _parse_response(
 
         return response_500
 
+    if response.status_code == 503:
+        response_503 = ErrorResponse.from_dict(response.json())
+
+        return response_503
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -129,14 +134,22 @@ def sync_detailed(
     changing efi, tpm, secure_boot, video_model, nested_virtualization, hotplug or a NIC's model, and
     adding or removing a sata/ide disk or a CD-ROM drive. A setting left out (efi, tpm, secure_boot,
     nested_virtualization, hotplug, video_model, cpu_limit_mhz) keeps the VM's current value. Send false
-    to turn one off, or a cpu_limit_mhz of 0 to remove the limit. disks is the VM's whole disk set. A
-    disk sent with the serial, type and datastore it has is kept, and a kept disk's datastore or type
-    cannot change (422). A larger size_gb grows a volume disk, and 0 or none keeps its size. A kept disk
-    sent without iops_limit or throughput_limit_mbs keeps its limit, and 0 removes it. A disk never
-    shrinks and only a volume disk grows (422), and none grows while the VM has snapshots (409). A new
-    disk or ISO, or a grown disk, must be on a datastore of the VM's cluster that its node has mounted
-    (422). A change the running guest could not take after all is written for its next start, and the
-    task ends with a warning naming it.
+    to turn one off, or a cpu_limit_mhz of 0 to remove the limit. disks is the VM's whole disk set, and
+    interfaces its whole NIC set: leaving either out (or null) keeps every disk or NIC the VM has,
+    written nowhere, and an empty list removes them all. A disk sent with its id is kept as that disk,
+    and an id that is none of the VM's disks, or one sent twice, is a 422. A disk sent without an id is
+    kept by its serial, disks sharing a serial in their order, and is otherwise new. A disk added takes
+    a serial no other disk sent has (422). A kept disk's datastore, type or serial cannot change (422),
+    and a disk taken over (volume_id) is sent without an id (422). A larger size_gb grows a volume disk,
+    and 0 or none keeps its size. A kept disk sent without iops_limit or throughput_limit_mbs keeps its
+    limit, and 0 removes it. A disk never shrinks and only a volume disk grows (422), and none grows
+    while the VM has snapshots (409). A new disk or ISO, or a grown disk, must be on a datastore of the
+    VM's cluster that its node has mounted (422). A file or block disk the VM has, from before they were
+    retired, is kept only when sent back with the serial, type, source and read_only it has, in any
+    state, and no file or block disk is added (422). An rbd disk added, or one whose image, rbd_* fields
+    or read_only change, needs the node.passthrough privilege on the fleet (403). A change the running
+    guest could not take after all is written for its next start, and the task ends with a warning
+    naming it.
 
     Args:
         id (UUID):
@@ -184,14 +197,22 @@ def sync(
     changing efi, tpm, secure_boot, video_model, nested_virtualization, hotplug or a NIC's model, and
     adding or removing a sata/ide disk or a CD-ROM drive. A setting left out (efi, tpm, secure_boot,
     nested_virtualization, hotplug, video_model, cpu_limit_mhz) keeps the VM's current value. Send false
-    to turn one off, or a cpu_limit_mhz of 0 to remove the limit. disks is the VM's whole disk set. A
-    disk sent with the serial, type and datastore it has is kept, and a kept disk's datastore or type
-    cannot change (422). A larger size_gb grows a volume disk, and 0 or none keeps its size. A kept disk
-    sent without iops_limit or throughput_limit_mbs keeps its limit, and 0 removes it. A disk never
-    shrinks and only a volume disk grows (422), and none grows while the VM has snapshots (409). A new
-    disk or ISO, or a grown disk, must be on a datastore of the VM's cluster that its node has mounted
-    (422). A change the running guest could not take after all is written for its next start, and the
-    task ends with a warning naming it.
+    to turn one off, or a cpu_limit_mhz of 0 to remove the limit. disks is the VM's whole disk set, and
+    interfaces its whole NIC set: leaving either out (or null) keeps every disk or NIC the VM has,
+    written nowhere, and an empty list removes them all. A disk sent with its id is kept as that disk,
+    and an id that is none of the VM's disks, or one sent twice, is a 422. A disk sent without an id is
+    kept by its serial, disks sharing a serial in their order, and is otherwise new. A disk added takes
+    a serial no other disk sent has (422). A kept disk's datastore, type or serial cannot change (422),
+    and a disk taken over (volume_id) is sent without an id (422). A larger size_gb grows a volume disk,
+    and 0 or none keeps its size. A kept disk sent without iops_limit or throughput_limit_mbs keeps its
+    limit, and 0 removes it. A disk never shrinks and only a volume disk grows (422), and none grows
+    while the VM has snapshots (409). A new disk or ISO, or a grown disk, must be on a datastore of the
+    VM's cluster that its node has mounted (422). A file or block disk the VM has, from before they were
+    retired, is kept only when sent back with the serial, type, source and read_only it has, in any
+    state, and no file or block disk is added (422). An rbd disk added, or one whose image, rbd_* fields
+    or read_only change, needs the node.passthrough privilege on the fleet (403). A change the running
+    guest could not take after all is written for its next start, and the task ends with a warning
+    naming it.
 
     Args:
         id (UUID):
@@ -234,14 +255,22 @@ async def asyncio_detailed(
     changing efi, tpm, secure_boot, video_model, nested_virtualization, hotplug or a NIC's model, and
     adding or removing a sata/ide disk or a CD-ROM drive. A setting left out (efi, tpm, secure_boot,
     nested_virtualization, hotplug, video_model, cpu_limit_mhz) keeps the VM's current value. Send false
-    to turn one off, or a cpu_limit_mhz of 0 to remove the limit. disks is the VM's whole disk set. A
-    disk sent with the serial, type and datastore it has is kept, and a kept disk's datastore or type
-    cannot change (422). A larger size_gb grows a volume disk, and 0 or none keeps its size. A kept disk
-    sent without iops_limit or throughput_limit_mbs keeps its limit, and 0 removes it. A disk never
-    shrinks and only a volume disk grows (422), and none grows while the VM has snapshots (409). A new
-    disk or ISO, or a grown disk, must be on a datastore of the VM's cluster that its node has mounted
-    (422). A change the running guest could not take after all is written for its next start, and the
-    task ends with a warning naming it.
+    to turn one off, or a cpu_limit_mhz of 0 to remove the limit. disks is the VM's whole disk set, and
+    interfaces its whole NIC set: leaving either out (or null) keeps every disk or NIC the VM has,
+    written nowhere, and an empty list removes them all. A disk sent with its id is kept as that disk,
+    and an id that is none of the VM's disks, or one sent twice, is a 422. A disk sent without an id is
+    kept by its serial, disks sharing a serial in their order, and is otherwise new. A disk added takes
+    a serial no other disk sent has (422). A kept disk's datastore, type or serial cannot change (422),
+    and a disk taken over (volume_id) is sent without an id (422). A larger size_gb grows a volume disk,
+    and 0 or none keeps its size. A kept disk sent without iops_limit or throughput_limit_mbs keeps its
+    limit, and 0 removes it. A disk never shrinks and only a volume disk grows (422), and none grows
+    while the VM has snapshots (409). A new disk or ISO, or a grown disk, must be on a datastore of the
+    VM's cluster that its node has mounted (422). A file or block disk the VM has, from before they were
+    retired, is kept only when sent back with the serial, type, source and read_only it has, in any
+    state, and no file or block disk is added (422). An rbd disk added, or one whose image, rbd_* fields
+    or read_only change, needs the node.passthrough privilege on the fleet (403). A change the running
+    guest could not take after all is written for its next start, and the task ends with a warning
+    naming it.
 
     Args:
         id (UUID):
@@ -287,14 +316,22 @@ async def asyncio(
     changing efi, tpm, secure_boot, video_model, nested_virtualization, hotplug or a NIC's model, and
     adding or removing a sata/ide disk or a CD-ROM drive. A setting left out (efi, tpm, secure_boot,
     nested_virtualization, hotplug, video_model, cpu_limit_mhz) keeps the VM's current value. Send false
-    to turn one off, or a cpu_limit_mhz of 0 to remove the limit. disks is the VM's whole disk set. A
-    disk sent with the serial, type and datastore it has is kept, and a kept disk's datastore or type
-    cannot change (422). A larger size_gb grows a volume disk, and 0 or none keeps its size. A kept disk
-    sent without iops_limit or throughput_limit_mbs keeps its limit, and 0 removes it. A disk never
-    shrinks and only a volume disk grows (422), and none grows while the VM has snapshots (409). A new
-    disk or ISO, or a grown disk, must be on a datastore of the VM's cluster that its node has mounted
-    (422). A change the running guest could not take after all is written for its next start, and the
-    task ends with a warning naming it.
+    to turn one off, or a cpu_limit_mhz of 0 to remove the limit. disks is the VM's whole disk set, and
+    interfaces its whole NIC set: leaving either out (or null) keeps every disk or NIC the VM has,
+    written nowhere, and an empty list removes them all. A disk sent with its id is kept as that disk,
+    and an id that is none of the VM's disks, or one sent twice, is a 422. A disk sent without an id is
+    kept by its serial, disks sharing a serial in their order, and is otherwise new. A disk added takes
+    a serial no other disk sent has (422). A kept disk's datastore, type or serial cannot change (422),
+    and a disk taken over (volume_id) is sent without an id (422). A larger size_gb grows a volume disk,
+    and 0 or none keeps its size. A kept disk sent without iops_limit or throughput_limit_mbs keeps its
+    limit, and 0 removes it. A disk never shrinks and only a volume disk grows (422), and none grows
+    while the VM has snapshots (409). A new disk or ISO, or a grown disk, must be on a datastore of the
+    VM's cluster that its node has mounted (422). A file or block disk the VM has, from before they were
+    retired, is kept only when sent back with the serial, type, source and read_only it has, in any
+    state, and no file or block disk is added (422). An rbd disk added, or one whose image, rbd_* fields
+    or read_only change, needs the node.passthrough privilege on the fleet (403). A change the running
+    guest could not take after all is written for its next start, and the task ends with a warning
+    naming it.
 
     Args:
         id (UUID):

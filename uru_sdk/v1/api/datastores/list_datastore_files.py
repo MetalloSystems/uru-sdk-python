@@ -1,3 +1,5 @@
+import sys
+import warnings
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
@@ -12,12 +14,28 @@ from ...models.error_response import ErrorResponse
 from ...types import UNSET, Response, Unset
 
 
+def _caller_level() -> int:
+    """The stacklevel, seen from _get_kwargs, of the first frame outside this package."""
+    package = __name__.split(".api.")[0]
+    frame = sys._getframe(1)
+    level = 1
+    while frame.f_back is not None and frame.f_globals.get("__name__", "").startswith(package):
+        frame = frame.f_back
+        level += 1
+    return level
+
+
 def _get_kwargs(
     id: UUID,
     *,
     path: str | Unset = UNSET,
     node_id: UUID | Unset = UNSET,
 ) -> dict[str, Any]:
+    warnings.warn(
+        "GET /datastores/{id}/files is deprecated and will be removed from the API",
+        DeprecationWarning,
+        stacklevel=_caller_level(),
+    )
 
     params: dict[str, Any] = {}
 
@@ -49,40 +67,15 @@ def _parse_response(
 
         return response_200
 
-    if response.status_code == 400:
-        response_400 = ErrorResponse.from_dict(response.json())
-
-        return response_400
-
     if response.status_code == 401:
         response_401 = ErrorResponse.from_dict(response.json())
 
         return response_401
 
-    if response.status_code == 403:
-        response_403 = ErrorResponse.from_dict(response.json())
-
-        return response_403
-
-    if response.status_code == 404:
-        response_404 = ErrorResponse.from_dict(response.json())
-
-        return response_404
-
-    if response.status_code == 409:
-        response_409 = ErrorResponse.from_dict(response.json())
-
-        return response_409
-
     if response.status_code == 422:
         response_422 = ErrorResponse.from_dict(response.json())
 
         return response_422
-
-    if response.status_code == 500:
-        response_500 = ErrorResponse.from_dict(response.json())
-
-        return response_500
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -108,7 +101,11 @@ def sync_detailed(
     path: str | Unset = UNSET,
     node_id: UUID | Unset = UNSET,
 ) -> Response[DatastoreFileListEnvelope | ErrorResponse]:
-    """List datastore files
+    """List datastore files (refused)
+
+     Deprecated. Always refused (422): datastore files are no longer served. An image is added from a
+    file staged with POST /datastores/{id}/image-uploads, then POST /images with its upload_id. The
+    answer is the same whether or not the datastore exists or the caller can read it.
 
     Args:
         id (UUID):
@@ -143,7 +140,11 @@ def sync(
     path: str | Unset = UNSET,
     node_id: UUID | Unset = UNSET,
 ) -> DatastoreFileListEnvelope | ErrorResponse | None:
-    """List datastore files
+    """List datastore files (refused)
+
+     Deprecated. Always refused (422): datastore files are no longer served. An image is added from a
+    file staged with POST /datastores/{id}/image-uploads, then POST /images with its upload_id. The
+    answer is the same whether or not the datastore exists or the caller can read it.
 
     Args:
         id (UUID):
@@ -173,7 +174,11 @@ async def asyncio_detailed(
     path: str | Unset = UNSET,
     node_id: UUID | Unset = UNSET,
 ) -> Response[DatastoreFileListEnvelope | ErrorResponse]:
-    """List datastore files
+    """List datastore files (refused)
+
+     Deprecated. Always refused (422): datastore files are no longer served. An image is added from a
+    file staged with POST /datastores/{id}/image-uploads, then POST /images with its upload_id. The
+    answer is the same whether or not the datastore exists or the caller can read it.
 
     Args:
         id (UUID):
@@ -206,7 +211,11 @@ async def asyncio(
     path: str | Unset = UNSET,
     node_id: UUID | Unset = UNSET,
 ) -> DatastoreFileListEnvelope | ErrorResponse | None:
-    """List datastore files
+    """List datastore files (refused)
+
+     Deprecated. Always refused (422): datastore files are no longer served. An image is added from a
+    file staged with POST /datastores/{id}/image-uploads, then POST /images with its upload_id. The
+    answer is the same whether or not the datastore exists or the caller can read it.
 
     Args:
         id (UUID):

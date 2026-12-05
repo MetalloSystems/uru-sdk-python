@@ -11,7 +11,10 @@ T = TypeVar("T", bound="TaskResultType0")
 
 @_attrs_define
 class TaskResultType0:
-    """The operation's own result, a JSON object whose shape depends on Type. Null when the task has none."""
+    """The operation's own result, a JSON object whose shape depends on Type. Null when the task has none, and for a
+    vm.exec task (what the command printed) to a caller without vm.guest.write on its VM.
+
+    """
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

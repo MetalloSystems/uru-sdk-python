@@ -117,6 +117,10 @@ def sync_detailed(
 ) -> Response[ErrorResponse | TaskRefEnvelope]:
     """Attach host device
 
+     The VM takes the device from its node, so attaching one needs the node.passthrough privilege on the
+    fleet as well as vm.reconfigure on the VM (403). Listing a VM's devices needs vm.read and detaching
+    one vm.reconfigure, on the VM alone.
+
     Args:
         id (UUID):
         include_system (bool | Unset):
@@ -152,6 +156,10 @@ def sync(
 ) -> ErrorResponse | TaskRefEnvelope | None:
     """Attach host device
 
+     The VM takes the device from its node, so attaching one needs the node.passthrough privilege on the
+    fleet as well as vm.reconfigure on the VM (403). Listing a VM's devices needs vm.read and detaching
+    one vm.reconfigure, on the VM alone.
+
     Args:
         id (UUID):
         include_system (bool | Unset):
@@ -181,6 +189,10 @@ async def asyncio_detailed(
     include_system: bool | Unset = UNSET,
 ) -> Response[ErrorResponse | TaskRefEnvelope]:
     """Attach host device
+
+     The VM takes the device from its node, so attaching one needs the node.passthrough privilege on the
+    fleet as well as vm.reconfigure on the VM (403). Listing a VM's devices needs vm.read and detaching
+    one vm.reconfigure, on the VM alone.
 
     Args:
         id (UUID):
@@ -214,6 +226,10 @@ async def asyncio(
     include_system: bool | Unset = UNSET,
 ) -> ErrorResponse | TaskRefEnvelope | None:
     """Attach host device
+
+     The VM takes the device from its node, so attaching one needs the node.passthrough privilege on the
+    fleet as well as vm.reconfigure on the VM (403). Listing a VM's devices needs vm.read and detaching
+    one vm.reconfigure, on the VM alone.
 
     Args:
         id (UUID):

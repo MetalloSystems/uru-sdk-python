@@ -15,70 +15,69 @@ T = TypeVar("T", bound="ImportDatastoreFileRequest")
 class ImportDatastoreFileRequest:
     """
     Attributes:
-        path (str): Where the file is stored, relative to the datastore, such as iso/debian-13.iso.
-        url (str): The http or https address the node downloads the file from.
         node_id (str | Unset): The UUID of the node that downloads the file. Required for a node-local (dir) datastore.
             For a shared datastore it is optional and an online node is picked when omitted.
         overwrite (bool | Unset): Replaces a file that already exists at path. False (the default) refuses the import
             when it exists.
+        path (str | Unset): Where the file is stored, relative to the datastore, such as iso/debian-13.iso.
         sha256 (str | Unset): The expected SHA-256 of the file as 64 hexadecimal characters. When given, the import
             fails if the download does not match.
+        url (str | Unset): The http or https address the node downloads the file from.
     """
 
-    path: str
-    url: str
     node_id: str | Unset = UNSET
     overwrite: bool | Unset = UNSET
+    path: str | Unset = UNSET
     sha256: str | Unset = UNSET
+    url: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        path = self.path
-
-        url = self.url
-
         node_id = self.node_id
 
         overwrite = self.overwrite
 
+        path = self.path
+
         sha256 = self.sha256
+
+        url = self.url
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "path": path,
-                "url": url,
-            }
-        )
+        field_dict.update({})
         if node_id is not UNSET:
             field_dict["node_id"] = node_id
         if overwrite is not UNSET:
             field_dict["overwrite"] = overwrite
+        if path is not UNSET:
+            field_dict["path"] = path
         if sha256 is not UNSET:
             field_dict["sha256"] = sha256
+        if url is not UNSET:
+            field_dict["url"] = url
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        path = d.pop("path")
-
-        url = d.pop("url")
-
         node_id = d.pop("node_id", UNSET)
 
         overwrite = d.pop("overwrite", UNSET)
 
+        path = d.pop("path", UNSET)
+
         sha256 = d.pop("sha256", UNSET)
 
+        url = d.pop("url", UNSET)
+
         import_datastore_file_request = cls(
-            path=path,
-            url=url,
             node_id=node_id,
             overwrite=overwrite,
+            path=path,
             sha256=sha256,
+            url=url,
         )
 
         import_datastore_file_request.additional_properties = d

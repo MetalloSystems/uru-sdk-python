@@ -34,10 +34,12 @@ class WindowsSetup:
             handed it over, then as the guest reports: accepted, generalizing (sysprep runs), specializing (Windows applies
             the setup across its restarts), running_script, and done or failed.
         phase_since (str | Unset): When the setup entered its phase.
-        script (str | Unset): The script the tools run after the setup.
+        script (str | Unset): The script the tools run after the setup. Empty when script_hidden.
         script_exit_code (int | Unset): The script's exit code, -1 when the guest restarted while it ran. 0 until it
             ran.
-        script_output (str | Unset): The end of what the script wrote, at most 2 KiB.
+        script_hidden (bool | Unset): True when the caller may not change the VM's settings (vm.reconfigure): the script
+            and what it wrote, which may hold passwords and keys, are then left out.
+        script_output (str | Unset): The end of what the script wrote, at most 2 KiB. Empty when script_hidden.
         script_ran (bool | Unset): True once the script ran.
         steps (list[WindowsSetupStep] | Unset): What the guest found of each part of the setup once Windows applied it.
         updated_at (str | Unset): When the setup or its status last changed.
@@ -55,6 +57,7 @@ class WindowsSetup:
     phase_since: str | Unset = UNSET
     script: str | Unset = UNSET
     script_exit_code: int | Unset = UNSET
+    script_hidden: bool | Unset = UNSET
     script_output: str | Unset = UNSET
     script_ran: bool | Unset = UNSET
     steps: list[WindowsSetupStep] | Unset = UNSET
@@ -100,6 +103,8 @@ class WindowsSetup:
 
         script_exit_code = self.script_exit_code
 
+        script_hidden = self.script_hidden
+
         script_output = self.script_output
 
         script_ran = self.script_ran
@@ -140,6 +145,8 @@ class WindowsSetup:
             field_dict["script"] = script
         if script_exit_code is not UNSET:
             field_dict["script_exit_code"] = script_exit_code
+        if script_hidden is not UNSET:
+            field_dict["script_hidden"] = script_hidden
         if script_output is not UNSET:
             field_dict["script_output"] = script_output
         if script_ran is not UNSET:
@@ -209,6 +216,8 @@ class WindowsSetup:
 
         script_exit_code = d.pop("script_exit_code", UNSET)
 
+        script_hidden = d.pop("script_hidden", UNSET)
+
         script_output = d.pop("script_output", UNSET)
 
         script_ran = d.pop("script_ran", UNSET)
@@ -238,6 +247,7 @@ class WindowsSetup:
             phase_since=phase_since,
             script=script,
             script_exit_code=script_exit_code,
+            script_hidden=script_hidden,
             script_output=script_output,
             script_ran=script_ran,
             steps=steps,

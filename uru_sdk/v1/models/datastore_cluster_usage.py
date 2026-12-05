@@ -22,7 +22,8 @@ class DatastoreClusterUsage:
         cluster_id (str | Unset): The cluster.
         system_vms (int | Unset): How many of the platform's own VMs there (a VPN gateway) the caller reads have a disk
             or an ISO on the datastore. They are never named, and those the caller may not read are told by vms.others.
-        vms (UsageNames | Unset): The reserved IPs of the cluster associated through the router, named by address.
+        vms (UsageNames | Unset): The router's load balancers whose address its gateway in the cluster serves from
+            outside.
     """
 
     cluster_id: str | Unset = UNSET

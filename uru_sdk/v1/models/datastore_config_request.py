@@ -27,8 +27,9 @@ class DatastoreConfigRequest:
                 /clusters/{id}/san/luns) reports.
             monitors (list[str] | Unset): The addresses of the Ceph monitors, each as host:port, for rbd. At least one is
                 required.
-            path (str | Unset): The absolute directory on the node that a dir datastore uses. Empty means a default
-                directory named after the datastore.
+            path (str | Unset): Leave empty. A dir datastore always uses a default directory named after the datastore on
+                each node, so a create giving a path is refused, and an update may only send back the path the datastore already
+                has.
             raid_level (DatastoreConfigRequestRaidLevel | Unset): How an lvmthin datastore spreads its data across Devices:
                 none (no redundancy, at least 1 disk), raid1 (2), raid5 (3), raid6 (5) or raid10 (an even number, at least 4).
             rbd_pool (str | Unset): The name of the Ceph pool, for rbd.

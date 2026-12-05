@@ -28,14 +28,15 @@ class ReconfigureVMRequest:
         cpu_limit_mhz (int | Unset): The CPU limit, as in createVMRequest. It changes while the VM runs, applied at
             once. Leaving it out keeps the VM's limit, and 0 removes it.
         disks (list[DiskInput] | Unset): Disks, as in createVMRequest: a kept disk is named by its serial, and a larger
-            size_gb grows a kept volume (0 keeps its size).
+            size_gb grows a kept volume (0 keeps its size). Leaving it out (or null) keeps every disk the VM has, and an
+            empty list removes them all.
         efi (bool | Unset): EFI is UEFI firmware. It changes only while the VM is stopped (409
             while it runs); leaving it out keeps the VM's setting.
         hotplug (bool | Unset): Hotplug, as in createVMRequest. It changes only while the VM is stopped (409 while it
             runs); leaving it out keeps the VM's setting.
         interfaces (list[IfaceInput] | Unset): Interfaces, as in createVMRequest: a NIC keeping its port_id keeps its
             port, one with only network_id gets a new one, and a port no longer listed is released once the reconfigure
-            succeeds.
+            succeeds. Leaving it out (or null) keeps every NIC the VM has, and an empty list removes them all.
         nested_virtualization (bool | Unset): NestedVirtualization exposes the host's virtualization extensions to
             the guest. It changes only while the VM is stopped (409 while it runs);
             leaving it out keeps the VM's setting.

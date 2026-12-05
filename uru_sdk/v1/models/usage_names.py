@@ -13,7 +13,7 @@ T = TypeVar("T", bound="UsageNames")
 
 @_attrs_define
 class UsageNames:
-    """The reserved IPs of the cluster associated through the router, named by address.
+    """The router's load balancers whose address its gateway in the cluster serves from outside.
 
     Attributes:
         count (int | Unset): How many of them the caller reads.

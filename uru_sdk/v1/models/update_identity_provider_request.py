@@ -23,7 +23,8 @@ class UpdateIdentityProviderRequest:
         client_id (str | Unset): The OIDC client id registered for this deployment at the provider. Required for every
             type but ldap and active_directory.
         client_secret (str | Unset): The new OIDC client secret, or bind password for ldap and active_directory. Empty
-            keeps the stored one. It is never returned.
+            keeps the stored one, except when config.issuer, config.host, config.security, config.insecure_skip_verify or
+            config.ca_cert changes, which needs it again (422 without). It is never returned.
         config (IdentityProviderConfigRequest | Unset): Holds the settings that depend on the provider type: issuer and
             groups_claim, tenant, hosted_domain or the directory settings.
     """

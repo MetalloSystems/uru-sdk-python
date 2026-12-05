@@ -30,10 +30,9 @@ class Task:
         datastore_id (None | str | Unset): The datastore a datastore task acts on. Null otherwise.
         dest_node_id (None | str | Unset): The destination node of a migration. Null otherwise.
         id (str | Unset): The task's UUID. Poll it with GET /tasks/{id}.
-        initiator (None | TaskInitiatorType0 | Unset): Who started the task. Served to any holder of task.read on it, as
-            vSphere shows who started a task, so the name reaches MCP clients' read tools too. Null for a task whose
-            initiator is unknown: one started before initiators were recorded, with no audit entry to recover it from, or
-            one still running when they began to be.
+        initiator (None | TaskInitiatorType0 | Unset): Who started the task. Served to any holder of task.read on it, so
+            the name reaches MCP clients' read tools too. Null for a task whose initiator is unknown: one started before
+            initiators were recorded, with no audit entry to recover it from, or one still running when they began to be.
         message (str | Unset): Why a task ended with a warning or an error.
         node_id (None | str | Unset): The node a node-level task (maintenance, an update) acts on. Null otherwise.
         object_id (None | str | Unset): The object the task acts on. Null for a task on no object.
@@ -49,7 +48,8 @@ class Task:
         resource_type (TaskResourceType | Unset): The kind of that resource: vm, node, datastore or cluster. Empty for a
             task on none of them.
         result (None | TaskResultType0 | Unset): The operation's own result, a JSON object whose shape depends on Type.
-            Null when the task has none.
+            Null when the task has none, and for a vm.exec task (what the command printed) to a caller without
+            vm.guest.write on its VM.
         status (TaskStatus | Unset): Where the task stands: running, then done or failed, which are final.
         type_ (str | Unset): Names the operation, such as vm.start.
         updated_at (str | Unset): When its status, progress or outcome last changed.

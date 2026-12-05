@@ -23,9 +23,12 @@ class DiskInput:
             disk on scsi. A cdrom is on sata or ide, and a UEFI VM has no ide.
         datastore_id (str | Unset): The datastore a volume is created on, or the one holding a cdrom's ISO: an ISO
             image's own, which may be left out. Its id is in the datastore list.
-        format_ (DiskInputFormat | Unset): The image format of a file or block disk: qcow2 or raw. Empty, or any other
-            value, is read as raw.
-        id (str | Unset): The platform's id of an existing disk. Leave it out when creating.
+        format_ (DiskInputFormat | Unset): Not used: it was the image format of a file or block disk, which a request
+            can no longer add, and it is not stored.
+        id (str | Unset): The platform's id of a disk the VM has, its disk record's id. A reconfigure keeps that disk,
+            and refuses (422) an id that is none of the VM's disks, one sent twice, or one sent with another serial than its
+            disk's: a kept disk keeps its serial, so to give a disk another one, remove it and add a new disk. Leave it out
+            when creating and for a disk a reconfigure adds, a disk taken over (volume_id) among them.
         image_disk (int | Unset): Which of the image's disks, its index from 0. Left out is the first.
         image_id (str | Unset): On a new volume disk, a disk image of the library (GET /images?kind=disk) one of whose
             disks it is copied from, instead of created empty: the VM's own copy, which the image's later changes or
@@ -42,27 +45,29 @@ class DiskInput:
         rbd_secret_uuid (str | Unset): The UUID of the Ceph secret, already defined on the node, that holds the key of
             rbd_auth_username. Used by rbd disks only.
         read_only (bool | Unset): Attaches the disk read-only to the guest. Omitted is false (read-write).
-        serial (str | Unset): Names the disk within its VM, and is how a reconfigure tells which disk is which. It must
-            be unique in the VM.
+        serial (str | Unset): Names the disk within its VM. It must be unique in the VM: a create with two disks sharing
+            one, or a disk a reconfigure adds under one another disk of the request has, is refused (422). A reconfigure
+            keeps a disk sent without an id by its serial: of the VM's disks no id names, the first with that serial, so
+            disks sharing one, from before serials were unique, pair in their order.
         size_gb (int | Unset): The size of a volume in GiB (1 GiB is 1024 MiB), which must be above 0 on a create. A
             reconfigure grows a kept volume with a larger value, and 0 keeps its size. It is ignored for the other types.
         source (str | Unset): What the disk opens, by type: /usr/share/uru/media/uru-tools.iso with no datastore_id for
             a cdrom holding the Uru Tools disc with the Windows VirtIO drivers (/usr/share/uru/media/virtio-win.iso, their
-            older path, is still accepted), the absolute path of a file or block disk on the node, or the image of an rbd
-            disk. Empty for a volume and for a cdrom holding an ISO image. A cdrom that already holds a datastore's ISO file
-            keeps its path here, relative to the datastore.
+            older path, is still accepted), or the image of an rbd disk. Empty for a volume and for a cdrom holding an ISO
+            image. A cdrom that already holds a datastore's ISO file keeps its path here, relative to the datastore, and a
+            file or block disk a VM already has its absolute path on the node.
         throughput_limit_mbs (int | Unset): The most MB a second the guest may read and write on the disk together, 1 MB
             being 1048576 bytes: 0 is no limit, else 1 to 100000. A cdrom takes none. It changes while the VM runs, applied
             at once. Omitted is no limit on a new disk, and keeps a kept disk's limit on reconfigure. It caps the guest's
             own I/O, never the platform's copies of the disk (backups, clones, moves).
-        type_ (DiskInputType | Unset): What the disk is: volume, cdrom, file, block or rbd. It decides which of the
-            other fields apply.
+        type_ (DiskInputType | Unset): What the disk is: volume, cdrom or rbd. It decides which of the other fields
+            apply. A file or block disk a VM already has is sent back as it is on a reconfigure.
         volume_id (str | Unset): Takes over a disk no VM uses on datastore_id (as GET /datastores/{id}/volumes lists
             it), a disk made before any VM or one a deleted VM left, instead of creating one: the disk keeps its id, its
-            size and what it holds. Only a volume disk takes one over, on create or as a disk a reconfigure adds, and only
-            one with no snapshots. size_gb may be left out. A disk on a Directory datastore is on one node, which the VM is
-            created on, and a reconfigure takes it over only for a VM on that node. Needs datastore.allocate on the
-            datastore.
+            size and what it holds. Only a volume disk takes one over, on create or as a disk a reconfigure adds, so one
+            sent with an id is refused (422), and only one with no snapshots. size_gb may be left out. A disk on a Directory
+            datastore is on one node, which the VM is created on, and a reconfigure takes it over only for a VM on that
+            node. Needs datastore.allocate on the datastore.
     """
 
     bus: DiskInputBus | Unset = UNSET

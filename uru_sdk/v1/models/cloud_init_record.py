@@ -20,7 +20,9 @@ class CloudInitRecord:
             instance-id.
         network_config (str | Unset): The cloud-init network-config document. Absent when none was set.
         updated_at (str | Unset): When the config was last replaced.
-        user_data (str | Unset): The cloud-init user-data document.
+        user_data (str | Unset): The cloud-init user-data document. Empty when user_data_hidden.
+        user_data_hidden (bool | Unset): True when the caller may not change the VM's settings (vm.reconfigure): the
+            user data, which often holds passwords and keys, is then left out.
         vm_id (str | Unset): The UUID of the VM the config belongs to.
     """
 
@@ -29,6 +31,7 @@ class CloudInitRecord:
     network_config: str | Unset = UNSET
     updated_at: str | Unset = UNSET
     user_data: str | Unset = UNSET
+    user_data_hidden: bool | Unset = UNSET
     vm_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -42,6 +45,8 @@ class CloudInitRecord:
         updated_at = self.updated_at
 
         user_data = self.user_data
+
+        user_data_hidden = self.user_data_hidden
 
         vm_id = self.vm_id
 
@@ -58,6 +63,8 @@ class CloudInitRecord:
             field_dict["updated_at"] = updated_at
         if user_data is not UNSET:
             field_dict["user_data"] = user_data
+        if user_data_hidden is not UNSET:
+            field_dict["user_data_hidden"] = user_data_hidden
         if vm_id is not UNSET:
             field_dict["vm_id"] = vm_id
 
@@ -76,6 +83,8 @@ class CloudInitRecord:
 
         user_data = d.pop("user_data", UNSET)
 
+        user_data_hidden = d.pop("user_data_hidden", UNSET)
+
         vm_id = d.pop("vm_id", UNSET)
 
         cloud_init_record = cls(
@@ -84,6 +93,7 @@ class CloudInitRecord:
             network_config=network_config,
             updated_at=updated_at,
             user_data=user_data,
+            user_data_hidden=user_data_hidden,
             vm_id=vm_id,
         )
 

@@ -20,9 +20,9 @@ T = TypeVar("T", bound="TaskInitiatorType0")
 
 @_attrs_define
 class TaskInitiatorType0:
-    """Who started the task. Served to any holder of task.read on it, as vSphere shows who started a task, so the name
-    reaches MCP clients' read tools too. Null for a task whose initiator is unknown: one started before initiators were
-    recorded, with no audit entry to recover it from, or one still running when they began to be.
+    """Who started the task. Served to any holder of task.read on it, so the name reaches MCP clients' read tools too. Null
+    for a task whose initiator is unknown: one started before initiators were recorded, with no audit entry to recover
+    it from, or one still running when they began to be.
 
         Attributes:
             channel (TaskInitiatorType0Channel | Unset): The surface the request came in through: ui, api or mcp. Empty for

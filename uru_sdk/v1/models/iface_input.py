@@ -28,7 +28,8 @@ class IfaceInput:
             allocates the NIC's port and derives tap_dev and port_id from it. A NIC that carries its existing port_id
             (reconfigure) keeps that port, and a port_id on a different network is a 422; a NIC with neither is a 422.
         port_id (str | Unset): The UUID of the network port the NIC uses (see the network's ports). Leave it out when
-            creating: it is allocated from network_id. Send it back unchanged on a reconfigure to keep the NIC's port.
+            creating: it is allocated from network_id. Send it back unchanged on a reconfigure to keep the NIC's port. A
+            port the VM does not have needs network_id beside it, naming its network (422 without).
         security_group_ids (list[str] | Unset): Attached to the NIC's port once it exists. A NIC with no IP (a network
             without a managed subnet) cannot join a group a remote_group rule names (422).
         tap_dev (str | Unset): The name of the virtual device on the node that carries the NIC's traffic. Leave it out:
