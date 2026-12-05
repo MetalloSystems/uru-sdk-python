@@ -11,6 +11,11 @@ dependencies = [
     "attrs>=22.2.0",
 ]
 
+[project.urls]
+Repository = "https://github.com/MetalloSystems/uru-sdk-python"
+Issues = "https://github.com/MetalloSystems/uru-sdk-python/issues"
+Changelog = "https://github.com/MetalloSystems/uru-sdk-python/blob/main/CHANGELOG.md"
+
 [project.optional-dependencies]
 test = ["pytest"]
 
