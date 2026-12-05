@@ -42,8 +42,9 @@ jobs:
         run: |
           version=$(cat spec/VERSION)
           [ "$version" != 0.0.0 ] || exit 0
-          git checkout -q "v$version"
-          scripts/dist.sh dist
+          src=$(mktemp -d)
+          git archive "v$version" | tar -x -C "$src"
+          scripts/dist.sh dist "$src"
           ls dist
           echo built=true >>"$GITHUB_OUTPUT"
       - if: steps.dist.outputs.built == 'true'
