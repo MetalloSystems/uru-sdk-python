@@ -11,6 +11,7 @@ oasdiff_image=tufin/oasdiff:v1.33.0@sha256:6263a96dd2ef0726c54e21fea9b8e1607eac4
 python311_image=python:3.11.17-slim@sha256:b7a9e5f6a93d6d4a31f129bbd4bdee69efccb6ded0fb230d78aafaf37af98377
 openapi_python_client=0.29.0
 ruff=0.17.2
+build=1.6.1
 
 # An SDK version is a Uru release version: MAJOR.MINOR.PATCH, or a release
 # candidate MAJOR.MINOR.PATCH-rc.N.

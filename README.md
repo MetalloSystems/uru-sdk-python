@@ -10,10 +10,10 @@ Client for the Uru HTTP API: a client generated from its OpenAPI specification, 
 ## Install
 
 ```sh
-pip install "git+https://github.com/MetalloSystems/uru-sdk-python@vX.Y.Z"
+pip install uru-sdk
 ```
 
-Replace `X.Y.Z` with a version from this repository's tags. The repository is private, so pip needs access to it: an SSH key (`git+ssh://git@github.com/MetalloSystems/uru-sdk-python@vX.Y.Z`) or a token in the URL.
+Pin the release matching your Uru line, for example `pip install "uru-sdk~=0.7.0"`. Release candidates are pre-releases on PyPI, installed only with `--pre` or an exact version such as `uru-sdk==0.7.0rc2`.
 
 The generated API client lives in the `uru_sdk.v1` package.
 
